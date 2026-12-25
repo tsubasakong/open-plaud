@@ -1,1 +1,1 @@
-5038c4a26c2414402f9b2f38f4b3a61a0dcd30ae5cb8f946c4b479d068b8a46a  VoxCard-RevA-OpenHardware-Release.zip
+d2e5ab767a84e7b40ed450f864809a64643f5027f8bf161065896f3b221b6211  VoxCard-RevA-OpenHardware-Release.zip

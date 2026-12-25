@@ -1,6 +1,8 @@
-# VoxCard Rev A — Open-Source Ultra-Slim Magnetic AI Voice Recorder & Dock
+# VoxCard Rev A (`open-plaud`) — Open-Source Ultra-Slim Magnetic AI Voice Recorder & Dock
 
-> **Clean-Room Open-Source Hardware Concept (`Rev A — Unbuilt Reference Design`)**
+> **Interactive 3D Web Showcase**: https://tsubasakong.github.io/open-plaud/  
+> **Release Download (`v0.1.0-rev-a`)**: https://github.com/tsubasakong/open-plaud/releases/tag/v0.1.0-rev-a  
+> **Clean-Room Open-Source Hardware Concept (`Rev A — Unbuilt Reference Design`)**  
 > Inspired by ultra-slim magnetic card-style AI voice recorders (such as Plaud Note). Independent design — **unaffiliated with Plaud Inc.** or any commercial manufacturer. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
 
 ---

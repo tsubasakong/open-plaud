@@ -266,5 +266,5 @@ window.VOXCARD_DATA = {
     }
   ]
 },
-  release: {"filename": "VoxCard-RevA-OpenHardware-Release.zip", "size_bytes": 3615784, "size_mb": 3.45, "file_count": 135, "sha256": "5038c4a26c2414402f9b2f38f4b3a61a0dcd30ae5cb8f946c4b479d068b8a46a"}
+  release: {"filename": "VoxCard-RevA-OpenHardware-Release.zip", "size_bytes": 3615891, "size_mb": 3.45, "file_count": 135, "sha256": "d2e5ab767a84e7b40ed450f864809a64643f5027f8bf161065896f3b221b6211"}
 };
