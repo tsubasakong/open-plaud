@@ -4,262 +4,535 @@
       "RefDes": "U1",
       "Value": "nRF5340-QKAA",
       "MPN": "nRF5340-QKAA-R",
-      "Package": "aQFN94_7x7mm",
-      "Description": "Dual-Core Arm M33 BLE 5.4 + USB SoC"
+      "Package": "Nordic_AQFN-94-1EP_7x7mm_P0.4mm",
+      "Description": "Dual-Core Arm M33 BLE 5.4 + USB SoC (aQFN-94)"
     },
     {
       "RefDes": "U2",
       "Value": "nPM1300-QEAA",
       "MPN": "nPM1300-QEAA-R",
-      "Package": "QFN32_5x5mm",
-      "Description": "PMIC 800mA LiPo Charger Dual Buck + Fuel Gauge"
+      "Package": "QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm",
+      "Description": "PMIC 800mA LiPo Charger Dual Buck + LED Drivers (QFN-32)"
     },
     {
       "RefDes": "L1",
       "Value": "2.2uH",
       "MPN": "DFE201610E-2R2M",
-      "Package": "IND_2016",
-      "Description": "2.2uH Molded Power Inductor 2.4A Isat"
+      "Package": "L_Murata_DFE201610P",
+      "Description": "Buck1 2.2uH Molded Power Inductor 2.4A"
     },
     {
       "RefDes": "L2",
       "Value": "2.2uH",
       "MPN": "DFE201610E-2R2M",
-      "Package": "IND_2016",
-      "Description": "2.2uH Molded Power Inductor 2.4A Isat"
+      "Package": "L_Murata_DFE201610P",
+      "Description": "Buck2 2.2uH Molded Power Inductor 2.4A"
     },
     {
       "RefDes": "C1",
       "Value": "10uF",
       "MPN": "GRM188R61A106ME69D",
-      "Package": "C_0603",
-      "Description": "10uF 10V X5R Buck1 Output Cap"
+      "Package": "C_0603_1608Metric",
+      "Description": "Buck1 10uF 10V X5R Output Cap"
     },
     {
       "RefDes": "C2",
       "Value": "10uF",
       "MPN": "GRM188R61A106ME69D",
-      "Package": "C_0603",
-      "Description": "10uF 10V X5R Buck2 Output Cap"
+      "Package": "C_0603_1608Metric",
+      "Description": "Buck2 10uF 10V X5R Output Cap"
     },
     {
-      "RefDes": "U5",
-      "Value": "TPS7A2018",
-      "MPN": "TPS7A2018PDBVR",
-      "Package": "SOT23_5",
-      "Description": "1.8V 300mA 75dB PSRR Analog Mic LDO"
+      "RefDes": "C16",
+      "Value": "2.2uF",
+      "MPN": "GRM155R61A225KE95D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nPM1300 VBUS Input Decoupling Cap"
     },
     {
-      "RefDes": "C3",
-      "Value": "4.7uF",
-      "MPN": "GRM155R61A475MEAAD",
-      "Package": "C_0402",
-      "Description": "4.7uF Low-ESR Analog LDO Output Cap"
+      "RefDes": "C17",
+      "Value": "10uF",
+      "MPN": "GRM188R61A106ME69D",
+      "Package": "C_0603_1608Metric",
+      "Description": "nPM1300 VSYS Bulk Cap"
+    },
+    {
+      "RefDes": "C18",
+      "Value": "10uF",
+      "MPN": "GRM188R61A106ME69D",
+      "Package": "C_0603_1608Metric",
+      "Description": "nPM1300 VBAT Bulk Cap"
+    },
+    {
+      "RefDes": "R5",
+      "Value": "47k",
+      "MPN": "RC0402FR-0747KL",
+      "Package": "R_0402_1005Metric",
+      "Description": "nPM1300 VSET1 = 1.8V Boot Config Resistor"
+    },
+    {
+      "RefDes": "R6",
+      "Value": "100k",
+      "MPN": "RC0402FR-07100KL",
+      "Package": "R_0402_1005Metric",
+      "Description": "nPM1300 VSET2 = 2.7V Boot Config Resistor"
     },
     {
       "RefDes": "U3",
       "Value": "W25N04KW",
       "MPN": "W25N04KWZEIR",
-      "Package": "WSON8_8x6mm",
-      "Description": "4Gbit 1.8V QSPI NAND Flash #1"
+      "Package": "WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm",
+      "Description": "4Gbit 1.8V Quad-SPI NAND Flash #1 (WSON-8)"
+    },
+    {
+      "RefDes": "C19",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "U3 VDD_1V8 Decoupling Cap"
     },
     {
       "RefDes": "U4",
       "Value": "W25N04KW",
       "MPN": "W25N04KWZEIR",
-      "Package": "WSON8_8x6mm",
-      "Description": "4Gbit 1.8V QSPI NAND Flash #2"
+      "Package": "WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm",
+      "Description": "4Gbit 1.8V Quad-SPI NAND Flash #2 (WSON-8)"
+    },
+    {
+      "RefDes": "C20",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "U4 VDD_1V8 Decoupling Cap"
+    },
+    {
+      "RefDes": "U5",
+      "Value": "TPS7A2018",
+      "MPN": "TPS7A2018PDBVR",
+      "Package": "SOT-23-5",
+      "Description": "1.8V 300mA 75dB PSRR Analog LDO (SOT-23-5)"
+    },
+    {
+      "RefDes": "C21",
+      "Value": "1.0uF",
+      "MPN": "GRM155R61A105KE15D",
+      "Package": "C_0402_1005Metric",
+      "Description": "U5 LDO Input Decoupling Cap"
+    },
+    {
+      "RefDes": "C3",
+      "Value": "4.7uF",
+      "MPN": "GRM155R61A475MEAAD",
+      "Package": "C_0402_1005Metric",
+      "Description": "U5 LDO Low-ESR Output Cap"
     },
     {
       "RefDes": "MK1",
-      "Value": "ICS-41350",
-      "MPN": "ICS-41350",
-      "Package": "LGA5_3.5x2.65mm",
-      "Description": "Low-Noise Digital PDM MEMS Microphone"
+      "Value": "MP34DT06J",
+      "MPN": "MP34DT06JTR",
+      "Package": "ST_HCLGA-4_3.0x4.0mm_MP34DT06J",
+      "Description": "Top-Port 1.8V Digital PDM MEMS Mic (HCLGA-4)"
+    },
+    {
+      "RefDes": "C25",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "MK1 AVDD Decoupling Cap"
     },
     {
       "RefDes": "MK2",
-      "Value": "ICS-41350",
-      "MPN": "ICS-41350",
-      "Package": "LGA5_3.5x2.65mm",
-      "Description": "Low-Noise Digital PDM MEMS Microphone"
+      "Value": "MP34DT06J",
+      "MPN": "MP34DT06JTR",
+      "Package": "ST_HCLGA-4_3.0x4.0mm_MP34DT06J",
+      "Description": "Top-Port 1.8V Digital PDM MEMS Mic (HCLGA-4)"
+    },
+    {
+      "RefDes": "C26",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "MK2 AVDD Decoupling Cap"
     },
     {
       "RefDes": "U6",
       "Value": "LIS25BA",
-      "MPN": "LIS25BA",
-      "Package": "LGA14_2.5x2.5mm",
-      "Description": "Wideband Bone-Conduction Voice Pickup Unit (VPU)"
+      "MPN": "LIS25BATR",
+      "Package": "ST_LGA-14_2.5x2.5mm_P0.5mm",
+      "Description": "Wideband Bone-Conduction VPU (LGA-14, 4-Wire TDM)"
+    },
+    {
+      "RefDes": "C22",
+      "Value": "10uF",
+      "MPN": "GRM188R61A106ME69D",
+      "Package": "C_0603_1608Metric",
+      "Description": "LIS25BA Required 10uF VDD-GND Cap (AN5169)"
     },
     {
       "RefDes": "U7",
-      "Value": "DRV2605L",
-      "MPN": "DRV2605LYZFR",
-      "Package": "VSSOP_3x3mm",
-      "Description": "I2C LRA Haptic Feedback Actuator Driver"
+      "Value": "DRV2605LDGS",
+      "MPN": "DRV2605LDGSR",
+      "Package": "MSOP-10_3x3mm_P0.5mm",
+      "Description": "I2C LRA Haptic Driver (MSOP-10)"
+    },
+    {
+      "RefDes": "C23",
+      "Value": "1.0uF",
+      "MPN": "GRM155R61A105KE15D",
+      "Package": "C_0402_1005Metric",
+      "Description": "DRV2605L Internal REG 1.0uF Cap"
+    },
+    {
+      "RefDes": "C24",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "DRV2605L VDD Decoupling Cap"
     },
     {
       "RefDes": "U8",
       "Value": "USBLC6-2SC6",
       "MPN": "USBLC6-2SC6",
-      "Package": "SOT23_6",
-      "Description": "Low-Cap USB 2.0 & VBUS ESD TVS Array"
-    },
-    {
-      "RefDes": "ANT1",
-      "Value": "2450AT18D0100",
-      "MPN": "2450AT18D0100",
-      "Package": "ANT_3216",
-      "Description": "2.4 GHz Ceramic Chip Antenna (1.1mm height)"
-    },
-    {
-      "RefDes": "L3",
-      "Value": "2.7nH",
-      "MPN": "LQG15HN2N7S02D",
-      "Package": "L_0402",
-      "Description": "RF Pi-Matching Series Inductor 0402"
+      "Package": "SOT-23-6",
+      "Description": "Low-Cap USB 2.0 & VBUS ESD TVS Array (SOT-23-6)"
     },
     {
       "RefDes": "Y1",
       "Value": "32MHz",
       "MPN": "FA-128-32.0000MF10Z",
-      "Package": "XTAL_2016",
-      "Description": "32MHz 10ppm Main RF Crystal 2016"
+      "Package": "Crystal_SMD_2016-4Pin_2.0x1.6mm",
+      "Description": "32MHz 10ppm Main RF Crystal (2016)"
+    },
+    {
+      "RefDes": "Y2",
+      "Value": "32.768kHz",
+      "MPN": "FC-12M-32.7680KA-A3",
+      "Package": "Crystal_SMD_2012-2Pin_2.0x1.2mm",
+      "Description": "32.768kHz Ultra-Low-Power RTC Crystal (2012)"
+    },
+    {
+      "RefDes": "L4",
+      "Value": "10uH",
+      "MPN": "MLZ1005M100WT",
+      "Package": "L_0402_1005Metric",
+      "Description": "nRF5340 App Core DCCD 10uH Inductor"
+    },
+    {
+      "RefDes": "L5",
+      "Value": "10uH",
+      "MPN": "MLZ1005M100WT",
+      "Package": "L_0402_1005Metric",
+      "Description": "nRF5340 Net Core DCC 10uH Inductor"
+    },
+    {
+      "RefDes": "C9",
+      "Value": "4.7uF",
+      "MPN": "GRM155R61A475MEAAD",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 VBUS Decoupling Cap"
+    },
+    {
+      "RefDes": "C10",
+      "Value": "4.7uF",
+      "MPN": "GRM155R61A475MEAAD",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 DECUSB Regulator Cap"
+    },
+    {
+      "RefDes": "C11",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 DECA Analog Cap"
+    },
+    {
+      "RefDes": "C12",
+      "Value": "1.0uF",
+      "MPN": "GRM155R61A105KE15D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 DECD App Core Cap"
+    },
+    {
+      "RefDes": "C13",
+      "Value": "1.0uF",
+      "MPN": "GRM155R61A105KE15D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 DECN Net Core Cap"
+    },
+    {
+      "RefDes": "C14",
+      "Value": "1.0uF",
+      "MPN": "GRM155R61A105KE15D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 DECR Radio Reg Cap"
+    },
+    {
+      "RefDes": "C15",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 DECRF Radio Cap"
+    },
+    {
+      "RefDes": "C4",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 VDD_1V8 Cap #1"
+    },
+    {
+      "RefDes": "C5",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 VDD_1V8 Cap #2"
+    },
+    {
+      "RefDes": "C6",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 VDD_1V8 Cap #3"
+    },
+    {
+      "RefDes": "C7",
+      "Value": "100nF",
+      "MPN": "GRM155R71C104KA88D",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 VDD_1V8 Cap #4"
+    },
+    {
+      "RefDes": "C8",
+      "Value": "4.7uF",
+      "MPN": "GRM155R61A475MEAAD",
+      "Package": "C_0402_1005Metric",
+      "Description": "nRF5340 VDD_1V8 Bulk Cap"
+    },
+    {
+      "RefDes": "ANT1",
+      "Value": "2450AT18D0100",
+      "MPN": "2450AT18D0100",
+      "Package": "Johanson_2450AT18x100",
+      "Description": "2.4GHz Ceramic Chip Antenna"
+    },
+    {
+      "RefDes": "L3",
+      "Value": "2.7nH",
+      "MPN": "LQG15HN2N7S02D",
+      "Package": "L_0402_1005Metric",
+      "Description": "RF Pi-Match Series Inductor"
+    },
+    {
+      "RefDes": "C27",
+      "Value": "1.0pF",
+      "MPN": "GJM1555C1H1R0BB01D",
+      "Package": "C_0402_1005Metric",
+      "Description": "RF Pi-Match Shunt Cap #1 (Source Side)"
+    },
+    {
+      "RefDes": "C28",
+      "Value": "0.5pF",
+      "MPN": "GJM1555C1HR50BB01D",
+      "Package": "C_0402_1005Metric",
+      "Description": "RF Pi-Match Shunt Cap #2 (Antenna Side)"
     },
     {
       "RefDes": "D1",
-      "Value": "LED_RG",
-      "MPN": "APHB1608LZGKSURKC",
-      "Package": "LED_0603_4P",
-      "Description": "Dual-Color Red/Green Status LED 0603"
+      "Value": "APHBM2012",
+      "MPN": "APHBM2012SURKCGKC",
+      "Package": "LED_Kingbright_APHBM2012_2x1.25mm",
+      "Description": "Dual-Color Red/Green Status LED (nPM1300 Driven)"
     },
     {
       "RefDes": "R3",
       "Value": "470R",
       "MPN": "RC0402FR-07470RL",
-      "Package": "R_0402_V",
-      "Description": "Red LED Current Limit Resistor 470R"
+      "Package": "R_0402_1005Metric",
+      "Description": "Red Status LED Ballast Resistor"
     },
     {
       "RefDes": "R4",
       "Value": "470R",
       "MPN": "RC0402FR-07470RL",
-      "Package": "R_0402_V",
-      "Description": "Green LED Current Limit Resistor 470R"
+      "Package": "R_0402_1005Metric",
+      "Description": "Green Status LED Ballast Resistor"
     },
     {
       "RefDes": "R1",
       "Value": "2.2k",
       "MPN": "RC0402FR-072K2L",
-      "Package": "R_0402_H",
-      "Description": "I2C_SDA 400kHz Pull-Up Resistor (1.8V)"
+      "Package": "R_0402_1005Metric",
+      "Description": "I2C_SDA 1.8V Pull-Up Resistor"
     },
     {
       "RefDes": "R2",
       "Value": "2.2k",
       "MPN": "RC0402FR-072K2L",
-      "Package": "R_0402_H",
-      "Description": "I2C_SCL 400kHz Pull-Up Resistor (1.8V)"
+      "Package": "R_0402_1005Metric",
+      "Description": "I2C_SCL 1.8V Pull-Up Resistor"
     },
     {
       "RefDes": "SW1",
-      "Value": "REC_BTN",
+      "Value": "SKRPABE010",
       "MPN": "SKRPABE010",
-      "Package": "SW_SIDE_TACT",
-      "Description": "Side-Actuated Tactile Record Button"
+      "Package": "SW_Alps_SKRPABE010",
+      "Description": "Side-Actuated Tactile Record/Wake Button"
     },
     {
       "RefDes": "SW2",
-      "Value": "MODE_SLIDE",
+      "Value": "SSSA212000",
       "MPN": "SSSA212000",
-      "Package": "SW_SIDE_SLIDE",
-      "Description": "2-Position Ambient/Bone-Conduction Slide Switch"
+      "Package": "SW_Alps_SSSA212000",
+      "Description": "2-Position Ambient/VPU Slide Switch"
+    },
+    {
+      "RefDes": "ESD1",
+      "Value": "PESD5V0U1UB",
+      "MPN": "PESD5V0U1UB",
+      "Package": "D_0402_1005Metric",
+      "Description": "SW1 Record Button +/-15kV ESD TVS"
+    },
+    {
+      "RefDes": "ESD2",
+      "Value": "PESD5V0U1UB",
+      "MPN": "PESD5V0U1UB",
+      "Package": "D_0402_1005Metric",
+      "Description": "SW2 Mode Slider +/-15kV ESD TVS"
     },
     {
       "RefDes": "J1",
-      "Value": "POGO_4P",
+      "Value": "POGO_4P_BOT",
       "MPN": "ENIG_POGO_PAD_4P",
-      "Package": "POGO_4P_2.54",
-      "Description": "4-Pin Magnetic Dock Contact Pads (VBUS, D-, D+, GND)"
+      "Package": "POGO_Target_4P_2.54mm_Bottom",
+      "Description": "4-Pin Gold Pogo Target Pads (B.Cu Back Facing Dock)"
     },
     {
       "RefDes": "J2",
       "Value": "BAT_LRA_5P",
       "MPN": "PAD_5P_2.0mm",
       "Package": "PAD_5P_2.0mm",
-      "Description": "LiPo Battery (VBAT, NTC, GND) + Coin LRA Pads"
+      "Description": "LiPo (VBAT, NTC, GND) + Coin LRA Pads"
+    },
+    {
+      "RefDes": "TP1",
+      "Value": "SWDIO",
+      "MPN": "TP_1.0mm_ENIG",
+      "Package": "TestPoint_Pad_D1.0mm",
+      "Description": "SWD Bring-Up Test Pad (SWDIO, B.Cu)"
+    },
+    {
+      "RefDes": "TP2",
+      "Value": "SWDCLK",
+      "MPN": "TP_1.0mm_ENIG",
+      "Package": "TestPoint_Pad_D1.0mm",
+      "Description": "SWD Bring-Up Test Pad (SWDCLK, B.Cu)"
+    },
+    {
+      "RefDes": "TP3",
+      "Value": "nRESET",
+      "MPN": "TP_1.0mm_ENIG",
+      "Package": "TestPoint_Pad_D1.0mm",
+      "Description": "SWD Bring-Up Test Pad (nRESET, B.Cu)"
+    },
+    {
+      "RefDes": "TP4",
+      "Value": "VDD_1V8",
+      "MPN": "TP_1.0mm_ENIG",
+      "Package": "TestPoint_Pad_D1.0mm",
+      "Description": "SWD Bring-Up Test Pad (VDD_1V8, B.Cu)"
+    },
+    {
+      "RefDes": "TP5",
+      "Value": "GND",
+      "MPN": "TP_1.0mm_ENIG",
+      "Package": "TestPoint_Pad_D1.0mm",
+      "Description": "SWD Bring-Up Test Pad (GND, B.Cu)"
     }
   ],
   "voxdock": [
     {
       "RefDes": "J1",
-      "Value": "USB_C_2.0",
+      "Value": "TYPE-C-31-M-12",
       "MPN": "TYPE-C-31-M-12",
-      "Package": "USB_C_16P",
-      "Description": "USB-C 2.0 16-Pin Receptacle"
+      "Package": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "Description": "USB-C 2.0 16-Pin Receptacle + 4 Shield Slots"
     },
     {
       "RefDes": "R1",
       "Value": "5.1k",
       "MPN": "RC0603FR-075K1L",
-      "Package": "R_0603",
+      "Package": "R_0603_1608Metric",
       "Description": "USB-C CC1 5.1k Rd Pull-Down"
     },
     {
       "RefDes": "R2",
       "Value": "5.1k",
       "MPN": "RC0603FR-075K1L",
-      "Package": "R_0603",
+      "Package": "R_0603_1608Metric",
       "Description": "USB-C CC2 5.1k Rd Pull-Down"
     },
     {
       "RefDes": "D1",
       "Value": "SMBJ5.0A",
       "MPN": "SMBJ5.0A",
-      "Package": "SMB_DO214AA",
-      "Description": "5V VBUS Surge Protection TVS Diode"
+      "Package": "D_SMB",
+      "Description": "5V VBUS Surge Protection TVS Diode (DO-214AA)"
+    },
+    {
+      "RefDes": "C1",
+      "Value": "10uF",
+      "MPN": "GRM188R61A106ME69D",
+      "Package": "C_0603_1608Metric",
+      "Description": "Dock VBUS Input Decoupling Cap"
     },
     {
       "RefDes": "U1",
       "Value": "USBLC6-2SC6",
       "MPN": "USBLC6-2SC6",
-      "Package": "SOT23_6",
-      "Description": "USB 2.0 ESD Protection Array"
+      "Package": "SOT-23-6",
+      "Description": "USB 2.0 ESD Protection Array (SOT-23-6)"
     },
     {
       "RefDes": "U2",
       "Value": "AP2552W6-7",
       "MPN": "AP2552W6-7",
-      "Package": "SOT23_6",
-      "Description": "500mA Precision Current-Limit USB Power Switch"
+      "Package": "SOT-23-6",
+      "Description": "500mA Precision Current-Limit Switch (Active-Low EN#)"
     },
     {
       "RefDes": "R3",
       "Value": "43k",
       "MPN": "RC0603FR-0743KL",
-      "Package": "R_0603",
-      "Description": "AP2552 500mA Current Limit Set Resistor"
+      "Package": "R_0603_1608Metric",
+      "Description": "AP2552 500mA ILIM Set Resistor"
+    },
+    {
+      "RefDes": "C2",
+      "Value": "10uF",
+      "MPN": "GRM188R61A106ME69D",
+      "Package": "C_0603_1608Metric",
+      "Description": "Dock VBUS_5V Output Bulk Cap"
     },
     {
       "RefDes": "R4",
       "Value": "1.0k",
       "MPN": "RC0603FR-071KL",
-      "Package": "R_0603",
-      "Description": "Dock Status LED Current Limit Resistor"
+      "Package": "R_0603_1608Metric",
+      "Description": "Dock Power LED Resistor"
     },
     {
       "RefDes": "D2",
       "Value": "LED_GRN",
       "MPN": "KT-0603G",
-      "Package": "LED_0603",
+      "Package": "LED_0603_1608Metric",
       "Description": "Emerald Power Ready Status LED 0603"
     },
     {
       "RefDes": "J2",
       "Value": "POGO_HDR_4P",
       "MPN": "0908-0-15-20-75-14-11-0",
-      "Package": "POGO_4P_2.54",
-      "Description": "4-Pin Spring-Loaded Magnetic Pogo Header"
+      "Package": "PinHeader_1x04_P2.54mm_Vertical",
+      "Description": "4-Pin Spring-Loaded Magnetic Pogo Header (X-Axis Mating)"
     }
   ]
 }

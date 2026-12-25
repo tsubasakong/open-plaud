@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-25T15:56:59+08:00"
+    "CreationDate": "2026-12-25T18:11:21+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -17,27 +17,28 @@
       "X": 37.12,
       "Y": 48.12
     },
-    "LayerNumber": 4,
-    "BoardThickness": 0.6,
+    "LayerNumber": 6,
+    "BoardThickness": 0.8,
     "Finish": "ENIG"
   },
   "DesignRules": [
     {
       "Layers": "Outer",
-      "PadToPad": 0.127,
-      "PadToTrack": 0.127,
-      "TrackToTrack": 0.127,
-      "MinLineWidth": 0.15,
-      "TrackToRegion": 0.2,
-      "RegionToRegion": 0.2
+      "PadToPad": 0.092,
+      "PadToTrack": 0.092,
+      "TrackToTrack": 0.092,
+      "MinLineWidth": 0.1,
+      "TrackToRegion": 0.16,
+      "RegionToRegion": 0.16
     },
     {
       "Layers": "Inner",
-      "PadToPad": 0.127,
-      "PadToTrack": 0.127,
-      "TrackToTrack": 0.127,
-      "TrackToRegion": 0.2,
-      "RegionToRegion": 0.2
+      "PadToPad": 0.0,
+      "PadToTrack": 0.0,
+      "TrackToTrack": 0.092,
+      "MinLineWidth": 0.1,
+      "TrackToRegion": 0.14,
+      "RegionToRegion": 0.14
     }
   ],
   "FilesAttributes": [
@@ -57,8 +58,18 @@
       "FilePolarity": "Positive"
     },
     {
+      "Path": "voxcard_main-In3_Cu.g3",
+      "FileFunction": "Copper,L4,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "voxcard_main-In4_Cu.g4",
+      "FileFunction": "Copper,L5,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "voxcard_main-B_Cu.gbl",
-      "FileFunction": "Copper,L4,Bot",
+      "FileFunction": "Copper,L6,Bot",
       "FilePolarity": "Positive"
     },
     {
@@ -138,7 +149,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.11,
+      "Thickness": 0.1,
       "Material": "FR4",
       "Name": "F.Cu/In1.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to In1.Cu)"
@@ -150,7 +161,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.275,
+      "Thickness": 0.14,
       "Material": "FR4",
       "Name": "In1.Cu/In2.Cu",
       "Notes": "Type: dielectric layer 2 (from In1.Cu to In2.Cu)"
@@ -162,10 +173,34 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.11,
+      "Thickness": 0.14,
       "Material": "FR4",
-      "Name": "In2.Cu/B.Cu",
-      "Notes": "Type: dielectric layer 3 (from In2.Cu to B.Cu)"
+      "Name": "In2.Cu/In3.Cu",
+      "Notes": "Type: dielectric layer 3 (from In2.Cu to In3.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0175,
+      "Name": "In3.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.14,
+      "Material": "FR4",
+      "Name": "In3.Cu/In4.Cu",
+      "Notes": "Type: dielectric layer 4 (from In3.Cu to In4.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0175,
+      "Name": "In4.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1,
+      "Material": "FR4",
+      "Name": "In4.Cu/B.Cu",
+      "Notes": "Type: dielectric layer 5 (from In4.Cu to B.Cu)"
     },
     {
       "Type": "Copper",

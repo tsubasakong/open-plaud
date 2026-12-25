@@ -145,6 +145,13 @@ def dist_point_to_pad(px: float, py: float, pad: Dict[str, Any]) -> float:
 # ==============================================================================
 def extract_kicad_board(pcb_path: Path) -> Dict[str, Any]:
     ast = parse_sexpr(pcb_path.read_text(encoding="utf-8"))
+    layers_node = find_child(ast, "layers")
+    copper_layers = 0
+    if layers_node:
+        for item in layers_node[1:]:
+            if isinstance(item, list) and len(item) >= 2 and str(item[1]).endswith(".Cu"):
+                copper_layers += 1
+
     nets: Dict[int, str] = {}
     for n in find_children(ast, "net"):
         nets[int(n[1])] = str(n[2])
@@ -198,9 +205,21 @@ def extract_kicad_board(pcb_path: Path) -> Dict[str, Any]:
             psz = find_child(pd, "size")
             sx, sy = float(psz[1]), float(psz[2])
             pnet_node = find_child(pd, "net")
-            pnet = str(pnet_node[2]) if pnet_node and len(pnet_node) > 2 else ""
+            if pnet_node and len(pnet_node) > 2:
+                pnet = str(pnet_node[2])
+            elif pnet_node and len(pnet_node) == 2:
+                raw_pn = str(pnet_node[1])
+                pnet = nets.get(int(raw_pn), "") if raw_pn.isdigit() else raw_pn
+            else:
+                pnet = ""
             pdrill_node = find_child(pd, "drill")
-            drill = float(pdrill_node[1]) if pdrill_node else 0.0
+            if pdrill_node and len(pdrill_node) >= 2:
+                if str(pdrill_node[1]) == "oval" and len(pdrill_node) >= 3:
+                    drill = float(pdrill_node[2])
+                else:
+                    drill = float(pdrill_node[1])
+            else:
+                drill = 0.0
             if ptype == "np_thru_hole" and drill > 0:
                 npth_drills.append(round(drill, 3))
             elif ptype == "thru_hole" and drill > 0:
@@ -232,6 +251,17 @@ def extract_kicad_board(pcb_path: Path) -> Dict[str, Any]:
             }
         )
 
+    net_name_to_id = {v: k for k, v in nets.items()}
+
+    def resolve_net(nt_node) -> Tuple[int, str]:
+        if not nt_node or len(nt_node) < 2:
+            return (0, "")
+        raw = str(nt_node[1])
+        if raw.isdigit():
+            nid = int(raw)
+            return (nid, nets.get(nid, ""))
+        return (net_name_to_id.get(raw, 0), raw)
+
     segments: List[Dict[str, Any]] = []
     for seg in find_children(ast, "segment"):
         st = find_child(seg, "start")
@@ -241,6 +271,7 @@ def extract_kicad_board(pcb_path: Path) -> Dict[str, Any]:
         nt = find_child(seg, "net")
         x1, y1, x2, y2 = float(st[1]), float(st[2]), float(en[1]), float(en[2])
         length = math.hypot(x2 - x1, y2 - y1)
+        nid, nname = resolve_net(nt)
         segments.append(
             {
                 "x1": x1,
@@ -249,8 +280,8 @@ def extract_kicad_board(pcb_path: Path) -> Dict[str, Any]:
                 "y2": y2,
                 "width": float(wd[1]),
                 "layer": str(ly[1]),
-                "net_id": int(nt[1]),
-                "net": nets.get(int(nt[1]), ""),
+                "net_id": nid,
+                "net": nname,
                 "length_mm": round(length, 4),
                 "angle_deg": round(seg_angle_deg(x1, y1, x2, y2), 3),
             }
@@ -262,14 +293,15 @@ def extract_kicad_board(pcb_path: Path) -> Dict[str, Any]:
         sz = find_child(v, "size")
         dr = find_child(v, "drill")
         nt = find_child(v, "net")
+        nid, nname = resolve_net(nt)
         vias.append(
             {
                 "x": float(at[1]),
                 "y": float(at[2]),
                 "size": float(sz[1]),
                 "drill": float(dr[1]),
-                "net_id": int(nt[1]),
-                "net": nets.get(int(nt[1]), ""),
+                "net_id": nid,
+                "net": nname,
             }
         )
 
@@ -281,6 +313,7 @@ def extract_kicad_board(pcb_path: Path) -> Dict[str, Any]:
 
     return {
         "pcb_path": str(pcb_path),
+        "copper_layers": copper_layers or 2,
         "outline": outline,
         "nets": nets,
         "components": components,
@@ -459,7 +492,7 @@ def audit_board_quality(board: Dict[str, Any]) -> Dict[str, Any]:
 
     # 4. L18: Signal layer-transition via must have a GND return stitching via within <= 1.0 mm
     gnd_vias = [v for v in vias if v["net"] == "GND"]
-    power_nets = {"GND", "VDD_1V8", "VDD_2V8", "AVDD_1V8", "VBAT", "VBUS_5V", "VBUS_IN", ""}
+    power_nets = {"GND", "VDD_1V8", "VDD_2V8", "VDD_2V7", "AVDD_1V8", "VBAT", "VSYS", "VBUS_5V", "VBUS_OUT", "VBUS_IN", ""}
     for v in vias:
         if v["net"] in power_nets:
             continue
@@ -512,15 +545,18 @@ def audit_board_quality(board: Dict[str, Any]) -> Dict[str, Any]:
 # ==============================================================================
 # Gerber & Excellon Consistency Gate (GBR-01)
 # ==============================================================================
-def verify_gerber_dir(board: Dict[str, Any], gerber_dir: Path, is_4layer: bool) -> Dict[str, Any]:
+def verify_gerber_dir(board: Dict[str, Any], gerber_dir: Path, is_4layer: bool = False) -> Dict[str, Any]:
     issues: List[str] = []
     if not gerber_dir.exists():
         return {"passed": False, "issues": [f"Missing gerber directory: {gerber_dir}"]}
 
     files = {p.name: p for p in gerber_dir.iterdir() if p.is_file()}
+    cu_layers = board.get("copper_layers", 4 if is_4layer else 2)
     req_suffixes = [".gtl", ".gbl", ".gts", ".gbs", ".gtp", ".gto", ".gm1", ".drl"]
-    if is_4layer:
+    if cu_layers >= 4:
         req_suffixes += [".g1", ".g2"]
+    if cu_layers >= 6:
+        req_suffixes += [".g3", ".g4"]
     for suf in req_suffixes:
         matches = [p for name, p in files.items() if name.lower().endswith(suf)]
         if not matches:

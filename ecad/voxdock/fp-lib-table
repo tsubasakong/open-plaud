@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "VoxDock")(type "KiCad")(uri "${KIPRJMOD}/VoxDock.pretty")(options "")(descr "Local VoxDock Footprints"))
+  (lib (name "VoxDock")(type "KiCad")(uri "${KIPRJMOD}/VoxDock.pretty")(options "")(descr "VoxDock Rev C Real IPC-7351 Footprints"))
 )

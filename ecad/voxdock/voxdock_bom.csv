@@ -1,11 +1,13 @@
 RefDes,Value,MPN,Package,Description
-J1,USB_C_2.0,TYPE-C-31-M-12,USB_C_16P,USB-C 2.0 16-Pin Receptacle
-R1,5.1k,RC0603FR-075K1L,R_0603,USB-C CC1 5.1k Rd Pull-Down
-R2,5.1k,RC0603FR-075K1L,R_0603,USB-C CC2 5.1k Rd Pull-Down
-D1,SMBJ5.0A,SMBJ5.0A,SMB_DO214AA,5V VBUS Surge Protection TVS Diode
-U1,USBLC6-2SC6,USBLC6-2SC6,SOT23_6,USB 2.0 ESD Protection Array
-U2,AP2552W6-7,AP2552W6-7,SOT23_6,500mA Precision Current-Limit USB Power Switch
-R3,43k,RC0603FR-0743KL,R_0603,AP2552 500mA Current Limit Set Resistor
-R4,1.0k,RC0603FR-071KL,R_0603,Dock Status LED Current Limit Resistor
-D2,LED_GRN,KT-0603G,LED_0603,Emerald Power Ready Status LED 0603
-J2,POGO_HDR_4P,0908-0-15-20-75-14-11-0,POGO_4P_2.54,4-Pin Spring-Loaded Magnetic Pogo Header
+J1,TYPE-C-31-M-12,TYPE-C-31-M-12,USB_C_Receptacle_HRO_TYPE-C-31-M-12,USB-C 2.0 16-Pin Receptacle + 4 Shield Slots
+R1,5.1k,RC0603FR-075K1L,R_0603_1608Metric,USB-C CC1 5.1k Rd Pull-Down
+R2,5.1k,RC0603FR-075K1L,R_0603_1608Metric,USB-C CC2 5.1k Rd Pull-Down
+D1,SMBJ5.0A,SMBJ5.0A,D_SMB,5V VBUS Surge Protection TVS Diode (DO-214AA)
+C1,10uF,GRM188R61A106ME69D,C_0603_1608Metric,Dock VBUS Input Decoupling Cap
+U1,USBLC6-2SC6,USBLC6-2SC6,SOT-23-6,USB 2.0 ESD Protection Array (SOT-23-6)
+U2,AP2552W6-7,AP2552W6-7,SOT-23-6,500mA Precision Current-Limit Switch (Active-Low EN#)
+R3,43k,RC0603FR-0743KL,R_0603_1608Metric,AP2552 500mA ILIM Set Resistor
+C2,10uF,GRM188R61A106ME69D,C_0603_1608Metric,Dock VBUS_5V Output Bulk Cap
+R4,1.0k,RC0603FR-071KL,R_0603_1608Metric,Dock Power LED Resistor
+D2,LED_GRN,KT-0603G,LED_0603_1608Metric,Emerald Power Ready Status LED 0603
+J2,POGO_HDR_4P,0908-0-15-20-75-14-11-0,PinHeader_1x04_P2.54mm_Vertical,4-Pin Spring-Loaded Magnetic Pogo Header (X-Axis Mating)

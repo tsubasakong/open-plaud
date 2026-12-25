@@ -1,4 +1,4 @@
 (sym_lib_table
   (version 7)
-  (lib (name "VoxCard")(type "KiCad")(uri "${KIPRJMOD}/VoxCard.kicad_sym")(options "")(descr "Local VoxCard Symbols"))
+  (lib (name "VoxCard")(type "KiCad")(uri "${KIPRJMOD}/VoxCard.kicad_sym")(options "")(descr "Local VoxCard Rev C Symbols"))
 )

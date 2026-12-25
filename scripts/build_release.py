@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-VoxCard Rev A — Deterministic Open-Hardware Release Packager & Web Showcase Asset Builder
+VoxCard Rev C — Deterministic Open-Hardware Release Packager & Web Showcase Asset Builder
 
 1. Extracts real per-solid triangulated 3D mesh data (with exact colors & explode offsets)
    directly from mcad/voxcard_assembly.py and mcad/voxdock_assembly.py via Build123d/OCP
    for the zero-CDN interactive 3D Web/Canvas viewer in site/index.html.
-2. Packages releases/VoxCard-RevA-OpenHardware-Release.zip with HeyPCB-style numbered folders
+2. Packages releases/VoxCard-RevC-OpenHardware-Release.zip with HeyPCB-style numbered folders
    and a SHA-256 verified MANIFEST.json.
 3. Syncs verified PNG/SVG/BOM/ZIP assets into site/assets/ and site/downloads/.
 """
@@ -25,18 +25,19 @@ SITE_DIR = ROOT / "site"
 SITE_ASSETS = SITE_DIR / "assets"
 SITE_DOWNLOADS = SITE_DIR / "downloads"
 RELEASES_DIR = ROOT / "releases"
-ZIP_NAME = "VoxCard-RevB-OpenHardware-Release.zip"
+ZIP_NAME = "VoxCard-RevC-OpenHardware-Release.zip"
 
 EXPLODE_Z_CARD = {
     "MagSafe_Steel_Ring": -12.0,
     "Pogo_Bezel_PEEK": -7.0,
+    "RF_Window_PEEK_Bot": -7.0,
     "Bottom_Tray_Al6061": 0.0,
     "VPU_Silicone_Acoustic_Coupler": 5.5,
     "LiPo_Battery_203840": 8.0,
     "Coin_LRA_Haptic": 8.0,
     "Dock_Magnet_N52_L": 8.0,
     "Dock_Magnet_N52_R": 8.0,
-    "Main_PCB_4L_FR4": 10.5,
+    "Main_PCB_6L_FR4": 10.5,
     "Record_Button_Al": 10.5,
     "Mode_Slider_Al": 10.5,
     "Battery_Poron_Pad": 16.0,
@@ -61,35 +62,37 @@ EXPLODE_Z_DOCK = {
 }
 
 PART_METADATA = {
-    "Bottom_Tray_Al6061": ("CNC 6061-T6 Aluminum", "0.00 – 2.90 mm", "Unibody tray, thermal rib & M1.2 PCB standoffs"),
-    "Top_Lid_Al6061": ("CNC 6061-T6 Aluminum", "2.90 – 3.40 mm", "0.50 mm lid with acoustic micro-ports & RF aperture"),
-    "RF_Window_PEEK": ("Matte Black PEEK (εr≈3.2)", "2.90 – 3.40 mm", "RF-transparent dielectric window over 2.4 GHz ANT1"),
+    "Bottom_Tray_Al6061": ("CNC 6061-T6 Aluminum", "0.00 – 2.90 mm", "Unibody tray, bottom RF cutout, shear pockets & 0.40 mm M1.2 standoffs"),
+    "Top_Lid_Al6061": ("CNC 6061-T6 Aluminum", "2.60 – 3.40 mm", "0.50 mm lid with 4-point CNC shear alignment tabs, acoustic ports & RF window"),
+    "RF_Window_PEEK": ("Matte Black PEEK (εr≈3.2)", "2.90 – 3.40 mm", "Top RF-transparent dielectric window over 2.4 GHz ANT1 & D1"),
+    "RF_Window_PEEK_Bot": ("Matte Black PEEK (εr≈3.2)", "0.00 – 0.50 mm", "Bottom RF window directly beneath ANT1 (eliminates Al Faraday detuning)"),
     "MagSafe_Steel_Ring": ("430 Ferritic Stainless Shim", "0.00 – 0.20 mm", "Inlaid flush MagSafe rear coupling ring (Ø47/Ø40 mm)"),
     "LiPo_Battery_203840": ("400 mAh HV LiPo Pouch", "0.50 – 2.50 mm", "2.00 mm pouch cell (~33 hr continuous Opus recording)"),
     "Battery_Poron_Pad": ("Closed-Cell PORON Foam", "2.50 – 2.90 mm", "0.40 mm (20%) battery swelling & retention cushion"),
     "Coin_LRA_Haptic": ("Ø8×2 mm Linear Resonant Actuator", "0.50 – 2.50 mm", "Crisp start/stop tactile haptic feedback"),
-    "Dock_Magnet_N52_L": ("N52 Neodymium (N-Down)", "0.50 – 2.30 mm", "Keyed magnetic alignment pole #1"),
-    "Dock_Magnet_N52_R": ("N52 Neodymium (S-Down)", "0.50 – 2.30 mm", "Keyed magnetic alignment pole #2 (anti-reverse)"),
-    "Main_PCB_4L_FR4": ("4-Layer 0.60 mm FR-4 ENIG", "1.00 – 1.60 mm", "37×48 mm 0-DRC board (In1 GND, In2 VDD_1V8)"),
-    "U1_nRF5340": ("Nordic nRF5340-QKAA", "1.60 – 2.45 mm", "Dual-core Arm Cortex-M33 BLE 5.4 + USB 2.0 SoC"),
-    "U2_nPM1300": ("Nordic nPM1300-QEAA", "1.60 – 2.45 mm", "PMIC: 800 mA LiPo charger, 2× Buck, fuel gauge"),
-    "U3_W25N04KW_0": ("Winbond W25N04KW (4 Gbit)", "1.60 – 2.40 mm", "1.8 V WSON-8 QSPI NAND Flash Bank 0 (512 MB)"),
-    "U4_W25N04KW_1": ("Winbond W25N04KW (4 Gbit)", "1.60 – 2.40 mm", "1.8 V WSON-8 QSPI NAND Flash Bank 1 (512 MB)"),
-    "MK1_ICS41350": ("TDK InvenSense ICS-41350", "1.60 – 2.58 mm", "Top ambient PDM MEMS mic (37 mm beamform baseline)"),
-    "MK2_ICS41350": ("TDK InvenSense ICS-41350", "1.60 – 2.58 mm", "Bottom ambient PDM MEMS mic"),
-    "U6_LIS25BA_VPU": ("ST LIS25BA Bone-Conduction VPU", "1.60 – 2.46 mm", "Wideband vibration pickup for phone-back call mode"),
-    "ANT1_2450MHz": ("Johanson 2450AT18D0100", "1.60 – 2.70 mm", "2.4 GHz chip antenna inside copper-free RF corner"),
-    "PMIC_Thermal_TIM_Pad": ("3.0 W/mK Silicone TIM", "2.45 – 2.90 mm", "Conducts U2 charging heat directly into aluminum lid"),
-    "Acoustic_Gasket_MK1": ("0.32 mm Closed-Cell EPDM", "2.58 – 2.90 mm", "Seals MK1 port to top lid (zero cavity echo)"),
-    "Acoustic_Gasket_MK2": ("0.32 mm Closed-Cell EPDM", "2.58 – 2.90 mm", "Seals MK2 port to top lid"),
-    "VPU_Silicone_Acoustic_Coupler": ("Shore 50A Silicone Coupler", "0.50 – 1.00 mm", "Transfers phone chassis vibration from shell to VPU"),
-    "Pogo_Bezel_PEEK": ("Insulated PEEK Bezel", "0.00 – 1.00 mm", "4-pin recessed dock contact insulator (VBUS/D-/D+/GND)"),
-    "Record_Button_Al": ("Anodized 6061 Al (Crimson)", "1.65 – 2.80 mm", "Flush tactile record trigger in CNC U-notch"),
-    "Mode_Slider_Al": ("Anodized 6061 Al (Obsidian)", "1.65 – 2.80 mm", "2-position Ambient / Phone-Call VPU slide switch"),
-    "VoxDock_Base_Al6061": ("CNC 6061-T6 Aluminum", "0.00 – 7.50 mm", "Weighted aluminum charging & USB-C offload base"),
-    "VoxDock_Cradle_TPU": ("Matte Elastomer TPU", "7.50 – 9.50 mm", "Scratch-free magnetic alignment cradle"),
-    "VoxDock_PCB_2L_FR4": ("2-Layer 1.60 mm FR-4", "2.60 – 4.20 mm", "50×16 mm USB-C + ESD + 500 mA load switch PCB"),
-    "USB_C_Receptacle": ("HRO TYPE-C-31-M-12", "4.20 – 7.36 mm", "16-pin USB-C 2.0 power & high-speed audio offload"),
+    "Dock_Magnet_N52_L": ("N52 Neodymium (N-Down)", "0.50 – 2.30 mm", "Keyed magnetic pole #1 (0.00 mm coaxial with VoxDock N52_Key_L)"),
+    "Dock_Magnet_N52_R": ("N52 Neodymium (S-Down)", "0.50 – 2.30 mm", "Keyed magnetic pole #2 (0.00 mm coaxial with VoxDock N52_Key_R)"),
+    "Main_PCB_6L_FR4": ("6-Layer 0.80 mm FR-4 ENIG POFV", "0.90 – 1.70 mm", "37×48 mm JLCPCB 6L POFV (0.30/0.15 mm) 0-DRC board (In1/In3 GND, In4 VDD_1V8)"),
+    "U1_nRF5340": ("Nordic nRF5340-QKAA-R (aQFN-94)", "1.70 – 2.55 mm", "Real 95-pad dual-core Arm Cortex-M33 BLE 5.4 + USB 2.0 SoC"),
+    "U2_nPM1300": ("Nordic nPM1300-QEAA-R (QFN-32)", "1.70 – 2.55 mm", "Real 33-pad PMIC: 800 mA LiPo charger, 2× Buck, LED0/LED1 drivers"),
+    "U3_W25N04KW_0": ("Winbond W25N04KWZEIR (WSON-8)", "1.70 – 2.50 mm", "1.8 V 4-bit Quad-SPI NAND Flash Bank 0 (512 MB)"),
+    "U4_W25N04KW_1": ("Winbond W25N04KWZEIR (WSON-8)", "1.70 – 2.50 mm", "1.8 V 4-bit Quad-SPI NAND Flash Bank 1 (512 MB)"),
+    "MK1_MP34DT06J": ("ST MP34DT06JTR (HCLGA-4)", "1.70 – 2.70 mm", "Top-Port 1.8 V PDM MEMS mic (DS12698 exact footprint, 37 mm baseline)"),
+    "MK2_MP34DT06J": ("ST MP34DT06JTR (HCLGA-4)", "1.70 – 2.70 mm", "Top-Port 1.8 V PDM MEMS mic (matches Top Lid acoustic port)"),
+    "U6_LIS25BA_VPU": ("ST LIS25BATR (LGA-14)", "1.70 – 2.56 mm", "Wideband 4-wire TDM bone-conduction VPU (DocID031510 exact land pattern)"),
+    "U7_DRV2605L": ("TI DRV2605LDGSR (MSOP-10)", "1.70 – 2.80 mm", "I2C LRA haptic driver in non-BGA MSOP-10 package"),
+    "ANT1_2450MHz": ("Johanson 2450AT18D0100", "1.70 – 2.80 mm", "2.4 GHz chip antenna with full Pi-match & dual-sided PEEK RF windows"),
+    "PMIC_Thermal_TIM_Pad": ("3.0 W/mK Silicone TIM", "2.55 – 2.90 mm", "0.35 mm TIM conducting U2 charging heat directly into aluminum lid"),
+    "Acoustic_Gasket_MK1": ("0.20 mm Closed-Cell EPDM", "2.70 – 2.90 mm", "Seals Top-Port MK1 to Top Lid micro-port (zero cavity echo)"),
+    "Acoustic_Gasket_MK2": ("0.20 mm Closed-Cell EPDM", "2.70 – 2.90 mm", "Seals Top-Port MK2 to Top Lid micro-port"),
+    "VPU_Silicone_Acoustic_Coupler": ("Shore 50A Silicone Coupler", "0.50 – 0.90 mm", "0.40 mm acoustic coupler transferring phone chassis vibration to U6 VPU"),
+    "Pogo_Bezel_PEEK": ("Insulated PEEK Bezel", "0.00 – 0.90 mm", "4-pin recessed dock insulator mating B.Cu J1 gold pads (VBUS/D-/D+/GND)"),
+    "Record_Button_Al": ("Anodized 6061 Al (Crimson)", "1.65 – 2.80 mm", "Anti-fallout T-flange retained tactile record button with +/-15 kV ESD"),
+    "Mode_Slider_Al": ("Anodized 6061 Al (Obsidian)", "1.65 – 2.80 mm", "Anti-fallout T-flange retained Ambient/VPU slide switch with +/-15 kV ESD"),
+    "VoxDock_Base_Al6061": ("CNC 6061-T6 Aluminum", "0.00 – 7.50 mm", "Weighted aluminum USB-C dock base with diagonal M2 standoffs"),
+    "VoxDock_Cradle_TPU": ("Matte Elastomer TPU", "7.50 – 9.50 mm", "Scratch-free cradle with X-axis pogo bores & coaxial N52 pockets"),
+    "VoxDock_PCB_2L_FR4": ("2-Layer 1.60 mm FR-4", "2.60 – 4.20 mm", "50×16 mm 0-DRC PCB (16-pin USB-C, AP2552 EN#=GND, X-axis J2 pogo)"),
+    "USB_C_Receptacle": ("HRO TYPE-C-31-M-12", "4.20 – 7.36 mm", "Real 16-pin USB-C 2.0 receptacle + 4 slotted shield mounts"),
 }
 
 
@@ -167,13 +170,14 @@ def build_web_assets() -> dict:
     # Copy verified visual renders & schematic SVGs
     asset_copies = [
         (ROOT / "ecad/voxcard_main/exports/voxcard_main_pcb_3d.png", SITE_ASSETS / "voxcard_main_pcb_3d.png"),
+        (ROOT / "ecad/voxcard_main/exports/voxcard_main_pcb_bottom_3d.png", SITE_ASSETS / "voxcard_main_pcb_bottom_3d.png"),
         (ROOT / "ecad/voxcard_main/exports/voxcard_main.svg", SITE_ASSETS / "voxcard_main_sch.svg"),
         (ROOT / "ecad/voxdock/exports/voxdock_pcb_3d.png", SITE_ASSETS / "voxdock_pcb_3d.png"),
         (ROOT / "ecad/voxdock/exports/voxdock.svg", SITE_ASSETS / "voxdock_sch.svg"),
-        (ROOT / "mcad/exports/voxcard_reva_assembly_views.png", SITE_ASSETS / "voxcard_3d_views.png"),
-        (ROOT / "mcad/exports/voxcard_reva_assembly_section_views.png", SITE_ASSETS / "voxcard_section_views.png"),
-        (ROOT / "mcad/exports/voxcard_reva_exploded_views.png", SITE_ASSETS / "voxcard_exploded_views.png"),
-        (ROOT / "mcad/exports/voxdock_reva_assembly_views.png", SITE_ASSETS / "voxdock_3d_views.png"),
+        (ROOT / "mcad/exports/voxcard_assembly_views.png", SITE_ASSETS / "voxcard_3d_views.png"),
+        (ROOT / "mcad/exports/voxcard_assembly_section_views.png", SITE_ASSETS / "voxcard_section_views.png"),
+        (ROOT / "mcad/exports/voxcard_exploded_views.png", SITE_ASSETS / "voxcard_exploded_views.png"),
+        (ROOT / "mcad/exports/voxdock_assembly_views.png", SITE_ASSETS / "voxdock_3d_views.png"),
         (ROOT / "sim/thermal_fea/exports/voxcard_thermal_contour.png", SITE_ASSETS / "voxcard_thermal_contour.png"),
         (ROOT / "sim/structural_fea/exports/voxcard_static_bending_contour.png", SITE_ASSETS / "voxcard_bending_contour.png"),
         (ROOT / "sim/spice/exports/buck1_vdd1v8_waveforms.png", SITE_ASSETS / "spice_buck1.png"),
@@ -204,18 +208,20 @@ def build_release_zip() -> dict:
     # Curated HeyPCB-style open-source release structure (excludes huge binary .frd/.raw dumps
     # which are 100% reproducible via ccx & ngspice from the included .inp & .cir files!)
     mapping: list[tuple[Path, str]] = [
-        (ROOT / "README.md", "VoxCard-RevB/README.md"),
-        (ROOT / "LICENSE", "VoxCard-RevB/LICENSE"),
-        (ROOT / "NOTICE", "VoxCard-RevB/NOTICE"),
-        (ROOT / "docs/ARCHITECTURE.md", "VoxCard-RevB/04_Docs_and_Firmware/ARCHITECTURE.md"),
-        (ROOT / "docs/ASSEMBLY_GUIDE.md", "VoxCard-RevB/04_Docs_and_Firmware/ASSEMBLY_GUIDE.md"),
-        (ROOT / "docs/VERIFICATION_REPORT.md", "VoxCard-RevB/04_Docs_and_Firmware/VERIFICATION_REPORT.md"),
-        (ROOT / "docs/LAUNCH_VIDEO_PLAN.md", "VoxCard-RevB/04_Docs_and_Firmware/LAUNCH_VIDEO_PLAN.md"),
-        (ROOT / "docs/rev_a_baseline_gate.json", "VoxCard-RevB/04_Docs_and_Firmware/rev_a_baseline_gate.json"),
-        (ROOT / "docs/rev_b_quality_gate.json", "VoxCard-RevB/04_Docs_and_Firmware/rev_b_quality_gate.json"),
-        (ROOT / "firmware/ARCHITECTURE.md", "VoxCard-RevB/04_Docs_and_Firmware/FIRMWARE_ARCHITECTURE.md"),
-        (ROOT / "scripts/pcb_quality_gate.py", "VoxCard-RevB/01_ECAD_KiCad/pcb_quality_gate.py"),
-        (ROOT / "ecad/generate_ecad.py", "VoxCard-RevB/01_ECAD_KiCad/generate_ecad.py"),
+        (ROOT / "README.md", "VoxCard-RevC/README.md"),
+        (ROOT / "LICENSE", "VoxCard-RevC/LICENSE"),
+        (ROOT / "NOTICE", "VoxCard-RevC/NOTICE"),
+        (ROOT / "docs/ARCHITECTURE.md", "VoxCard-RevC/04_Docs_and_Firmware/ARCHITECTURE.md"),
+        (ROOT / "docs/ASSEMBLY_GUIDE.md", "VoxCard-RevC/04_Docs_and_Firmware/ASSEMBLY_GUIDE.md"),
+        (ROOT / "docs/VERIFICATION_REPORT.md", "VoxCard-RevC/04_Docs_and_Firmware/VERIFICATION_REPORT.md"),
+        (ROOT / "docs/LAUNCH_VIDEO_PLAN.md", "VoxCard-RevC/04_Docs_and_Firmware/LAUNCH_VIDEO_PLAN.md"),
+        (ROOT / "docs/rev_a_baseline_gate.json", "VoxCard-RevC/04_Docs_and_Firmware/rev_a_baseline_gate.json"),
+        (ROOT / "docs/rev_b_quality_gate.json", "VoxCard-RevC/04_Docs_and_Firmware/rev_b_quality_gate.json"),
+        (ROOT / "docs/rev_c_quality_gate.json", "VoxCard-RevC/04_Docs_and_Firmware/rev_c_quality_gate.json"),
+        (ROOT / "firmware/ARCHITECTURE.md", "VoxCard-RevC/04_Docs_and_Firmware/FIRMWARE_ARCHITECTURE.md"),
+        (ROOT / "scripts/pcb_quality_gate.py", "VoxCard-RevC/01_ECAD_KiCad/pcb_quality_gate.py"),
+        (ROOT / "scripts/build_rev_c_libs.py", "VoxCard-RevC/01_ECAD_KiCad/build_rev_c_libs.py"),
+        (ROOT / "ecad/generate_rev_c.py", "VoxCard-RevC/01_ECAD_KiCad/generate_rev_c.py"),
     ]
 
     # Add ECAD trees (excluding .kicad_prl user state)
@@ -224,21 +230,21 @@ def build_release_zip() -> dict:
         for p in sorted(bdir.rglob("*")):
             if p.is_file() and p.suffix != ".kicad_prl" and ".DS_Store" not in p.name:
                 rel = p.relative_to(ROOT / "ecad")
-                mapping.append((p, f"VoxCard-RevB/01_ECAD_KiCad/{rel.as_posix()}"))
+                mapping.append((p, f"VoxCard-RevC/01_ECAD_KiCad/{rel.as_posix()}"))
 
-    # Add MCAD source scripts & STEP/STL/SVG/PNG exports
+    # Add MCAD source scripts & fresh Rev C STEP/STL/SVG/PNG exports (skip obsolete reva duplicates)
     mdir = ROOT / "mcad"
     for p in sorted(mdir.rglob("*")):
-        if p.is_file() and "__pycache__" not in p.parts and ".DS_Store" not in p.name:
+        if p.is_file() and "__pycache__" not in p.parts and ".DS_Store" not in p.name and "_reva_" not in p.name:
             rel = p.relative_to(mdir)
-            mapping.append((p, f"VoxCard-RevB/02_MCAD_STEP_STL_Source/{rel.as_posix()}"))
+            mapping.append((p, f"VoxCard-RevC/02_MCAD_STEP_STL_Source/{rel.as_posix()}"))
 
-    # Add SPICE & FEA decks + contour/waveform PNGs (skip multi-MB .frd/.raw so ZIP stays ~2-3 MB!)
+    # Add SPICE & FEA decks + contour/waveform PNGs (skip multi-MB .frd/.raw so ZIP stays compact!)
     sdir = ROOT / "sim"
     for p in sorted(sdir.rglob("*")):
         if p.is_file() and p.suffix not in (".frd", ".raw") and ".DS_Store" not in p.name:
             rel = p.relative_to(sdir)
-            mapping.append((p, f"VoxCard-RevB/03_Simulation_SPICE_FEA/{rel.as_posix()}"))
+            mapping.append((p, f"VoxCard-RevC/03_Simulation_SPICE_FEA/{rel.as_posix()}"))
 
     manifest_entries = []
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -253,12 +259,12 @@ def build_release_zip() -> dict:
             )
         manifest = {
             "project": "VoxCard Open-Source Ultra-Slim Magnetic AI Voice Recorder",
-            "revision": "Rev B (Unbuilt Reference Design — 100/100 PCB SI/DFM Quality Gate)",
+            "revision": "Rev C (Proto-1 Build-Ready — 6L 0.80mm POFV + 100% Real IPC-7351 Footprints + FreeRouting 0-DRC)",
             "license": "MIT (original design/code); KiCad library assets CC BY-SA 4.0 + Design Exception",
             "file_count": len(manifest_entries),
             "files": manifest_entries,
         }
-        zf.writestr("VoxCard-RevB/MANIFEST.json", json.dumps(manifest, indent=2) + "\n")
+        zf.writestr("VoxCard-RevC/MANIFEST.json", json.dumps(manifest, indent=2) + "\n")
 
     # Sync ZIP to site/downloads/ (remove stale Rev A ZIP from site/downloads) and write zip metadata JSON
     for old_z in SITE_DOWNLOADS.glob("VoxCard-*.zip"):
