@@ -1,0 +1,14 @@
+* VoxCard Rev A — I2C0 400 kHz Fast-Mode Pull-Up Rise-Time Verification
+* Connects nRF5340 (U1) <-> nPM1300 (U2) <-> LIS25BA VPU (U6) <-> DRV2605L (U7)
+* Assumptions: VDD_1V8 = 1.80 V, Rp = 2.2 kOhm (R1/R2), C_bus = 45 pF lumped trace + 4 IC pins
+* Target: I2C Fast-Mode 400 kHz t_rise (30% -> 70%, 0.54 V -> 1.26 V) <= 300 ns
+Vdd vdd 0 DC 1.80
+Rp vdd sda 2200
+Cbus sda 0 45p
+Vctrl ctrl 0 PULSE(5 0 20n 2n 2n 10u 20u)
+Sdrv sda 0 ctrl 0 SWMOD
+.model SWMOD SW(Ron=10 Roff=10Meg Vt=2.5)
+.tran 1n 600n
+.meas tran t_rise_s TRIG v(sda) VAL=0.5400 RISE=1 TARG v(sda) VAL=1.2600 RISE=1
+.meas tran v_low MIN v(sda) FROM=0n TO=18n
+.end

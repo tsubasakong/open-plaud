@@ -1,0 +1,19 @@
+* VoxCard Rev A — nPM1300 BUCK1 (VDD_1V8 Digital/SoC Rail) Transient Verification
+* Physics assumptions:
+*   Vin = 3.70 V nominal LiPo (datasheet range 3.10..4.35 V)
+*   f_sw = 2.0 MHz (nPM1300 Buck), L1 = 2.2 uH Murata DFE201610E-2R2M (R_dc = 115 mOhm)
+*   Cout = 10 uF X5R 0603 (derated effective ~7.0 uF at 1.8 V DC bias, ESR = 10 mOhm)
+*   Rload = 9.0 Ohm (200 mA peak active Opus + QSPI burst load)
+Vin in 0 DC 3.7000
+Vpwm sw 0 PULSE(0 3.7000 0 8n 8n 0.2390u 0.5000u)
+L1 sw lx 2.2000u
+Rdcr lx out 0.115
+Resr out c_n 0.010
+Cout c_n 0 7.0000u IC=1.8000
+Rload out 0 9.0000
+.tran 0.0200u 250.00u UIC
+.meas tran vout_avg AVG v(out) FROM=180.00u TO=250.00u
+.meas tran vout_pp PP v(out) FROM=180.00u TO=250.00u
+.meas tran il_peak MAX i(L1) FROM=180.00u TO=250.00u
+.meas tran il_rms RMS i(L1) FROM=180.00u TO=250.00u
+.end

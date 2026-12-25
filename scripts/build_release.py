@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""
+VoxCard Rev A — Deterministic Open-Hardware Release Packager & Web Showcase Asset Builder
+
+1. Extracts real per-solid triangulated 3D mesh data (with exact colors & explode offsets)
+   directly from mcad/voxcard_assembly.py and mcad/voxdock_assembly.py via Build123d/OCP
+   for the zero-CDN interactive 3D Web/Canvas viewer in site/index.html.
+2. Packages releases/VoxCard-RevA-OpenHardware-Release.zip with HeyPCB-style numbered folders
+   and a SHA-256 verified MANIFEST.json.
+3. Syncs verified PNG/SVG/BOM/ZIP assets into site/assets/ and site/downloads/.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path("/Users/frankhe/open-ai-recorder")
+SITE_DIR = ROOT / "site"
+SITE_ASSETS = SITE_DIR / "assets"
+SITE_DOWNLOADS = SITE_DIR / "downloads"
+RELEASES_DIR = ROOT / "releases"
+ZIP_NAME = "VoxCard-RevA-OpenHardware-Release.zip"
+
+EXPLODE_Z_CARD = {
+    "MagSafe_Steel_Ring": -12.0,
+    "Pogo_Bezel_PEEK": -7.0,
+    "Bottom_Tray_Al6061": 0.0,
+    "VPU_Silicone_Acoustic_Coupler": 5.5,
+    "LiPo_Battery_203840": 8.0,
+    "Coin_LRA_Haptic": 8.0,
+    "Dock_Magnet_N52_L": 8.0,
+    "Dock_Magnet_N52_R": 8.0,
+    "Main_PCB_4L_FR4": 10.5,
+    "Record_Button_Al": 10.5,
+    "Mode_Slider_Al": 10.5,
+    "Battery_Poron_Pad": 16.0,
+    "PMIC_Thermal_TIM_Pad": 17.0,
+    "Acoustic_Gasket_MK1": 18.0,
+    "Acoustic_Gasket_MK2": 18.0,
+    "Top_Lid_Al6061": 22.0,
+    "RF_Window_PEEK": 28.0,
+}
+
+EXPLODE_Z_DOCK = {
+    "VoxDock_Base_Al6061": 0.0,
+    "VoxDock_PCB_2L_FR4": 7.5,
+    "USB_C_Receptacle": 7.5,
+    "Pogo_Pin_1": 12.0,
+    "Pogo_Pin_2": 12.0,
+    "Pogo_Pin_3": 12.0,
+    "Pogo_Pin_4": 12.0,
+    "VoxDock_Magnet_N52_Key_L": 17.0,
+    "VoxDock_Magnet_N52_Key_R": 17.0,
+    "VoxDock_Cradle_TPU": 21.0,
+}
+
+PART_METADATA = {
+    "Bottom_Tray_Al6061": ("CNC 6061-T6 Aluminum", "0.00 – 2.90 mm", "Unibody tray, thermal rib & M1.2 PCB standoffs"),
+    "Top_Lid_Al6061": ("CNC 6061-T6 Aluminum", "2.90 – 3.40 mm", "0.50 mm lid with acoustic micro-ports & RF aperture"),
+    "RF_Window_PEEK": ("Matte Black PEEK (εr≈3.2)", "2.90 – 3.40 mm", "RF-transparent dielectric window over 2.4 GHz ANT1"),
+    "MagSafe_Steel_Ring": ("430 Ferritic Stainless Shim", "0.00 – 0.20 mm", "Inlaid flush MagSafe rear coupling ring (Ø47/Ø40 mm)"),
+    "LiPo_Battery_203840": ("400 mAh HV LiPo Pouch", "0.50 – 2.50 mm", "2.00 mm pouch cell (~33 hr continuous Opus recording)"),
+    "Battery_Poron_Pad": ("Closed-Cell PORON Foam", "2.50 – 2.90 mm", "0.40 mm (20%) battery swelling & retention cushion"),
+    "Coin_LRA_Haptic": ("Ø8×2 mm Linear Resonant Actuator", "0.50 – 2.50 mm", "Crisp start/stop tactile haptic feedback"),
+    "Dock_Magnet_N52_L": ("N52 Neodymium (N-Down)", "0.50 – 2.30 mm", "Keyed magnetic alignment pole #1"),
+    "Dock_Magnet_N52_R": ("N52 Neodymium (S-Down)", "0.50 – 2.30 mm", "Keyed magnetic alignment pole #2 (anti-reverse)"),
+    "Main_PCB_4L_FR4": ("4-Layer 0.60 mm FR-4 ENIG", "1.00 – 1.60 mm", "37×48 mm 0-DRC board (In1 GND, In2 VDD_1V8)"),
+    "U1_nRF5340": ("Nordic nRF5340-QKAA", "1.60 – 2.45 mm", "Dual-core Arm Cortex-M33 BLE 5.4 + USB 2.0 SoC"),
+    "U2_nPM1300": ("Nordic nPM1300-QEAA", "1.60 – 2.45 mm", "PMIC: 800 mA LiPo charger, 2× Buck, fuel gauge"),
+    "U3_W25N04KW_0": ("Winbond W25N04KW (4 Gbit)", "1.60 – 2.40 mm", "1.8 V WSON-8 QSPI NAND Flash Bank 0 (512 MB)"),
+    "U4_W25N04KW_1": ("Winbond W25N04KW (4 Gbit)", "1.60 – 2.40 mm", "1.8 V WSON-8 QSPI NAND Flash Bank 1 (512 MB)"),
+    "MK1_ICS41350": ("TDK InvenSense ICS-41350", "1.60 – 2.58 mm", "Top ambient PDM MEMS mic (37 mm beamform baseline)"),
+    "MK2_ICS41350": ("TDK InvenSense ICS-41350", "1.60 – 2.58 mm", "Bottom ambient PDM MEMS mic"),
+    "U6_LIS25BA_VPU": ("ST LIS25BA Bone-Conduction VPU", "1.60 – 2.46 mm", "Wideband vibration pickup for phone-back call mode"),
+    "ANT1_2450MHz": ("Johanson 2450AT18D0100", "1.60 – 2.70 mm", "2.4 GHz chip antenna inside copper-free RF corner"),
+    "PMIC_Thermal_TIM_Pad": ("3.0 W/mK Silicone TIM", "2.45 – 2.90 mm", "Conducts U2 charging heat directly into aluminum lid"),
+    "Acoustic_Gasket_MK1": ("0.32 mm Closed-Cell EPDM", "2.58 – 2.90 mm", "Seals MK1 port to top lid (zero cavity echo)"),
+    "Acoustic_Gasket_MK2": ("0.32 mm Closed-Cell EPDM", "2.58 – 2.90 mm", "Seals MK2 port to top lid"),
+    "VPU_Silicone_Acoustic_Coupler": ("Shore 50A Silicone Coupler", "0.50 – 1.00 mm", "Transfers phone chassis vibration from shell to VPU"),
+    "Pogo_Bezel_PEEK": ("Insulated PEEK Bezel", "0.00 – 1.00 mm", "4-pin recessed dock contact insulator (VBUS/D-/D+/GND)"),
+    "Record_Button_Al": ("Anodized 6061 Al (Crimson)", "1.65 – 2.80 mm", "Flush tactile record trigger in CNC U-notch"),
+    "Mode_Slider_Al": ("Anodized 6061 Al (Obsidian)", "1.65 – 2.80 mm", "2-position Ambient / Phone-Call VPU slide switch"),
+    "VoxDock_Base_Al6061": ("CNC 6061-T6 Aluminum", "0.00 – 7.50 mm", "Weighted aluminum charging & USB-C offload base"),
+    "VoxDock_Cradle_TPU": ("Matte Elastomer TPU", "7.50 – 9.50 mm", "Scratch-free magnetic alignment cradle"),
+    "VoxDock_PCB_2L_FR4": ("2-Layer 1.60 mm FR-4", "2.60 – 4.20 mm", "50×16 mm USB-C + ESD + 500 mA load switch PCB"),
+    "USB_C_Receptacle": ("HRO TYPE-C-31-M-12", "4.20 – 7.36 mm", "16-pin USB-C 2.0 power & high-speed audio offload"),
+}
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def export_web_mesh(solids, explode_map: dict, default_dz: float, out_path: Path) -> dict:
+    """Tessellate each real Build123d solid into compact rounded vertex/face JSON for browser 3D viewer."""
+    parts = []
+    total_tris = 0
+    for idx, s in enumerate(solids):
+        lbl = getattr(s, "label", f"Part_{idx}")
+        col = getattr(s, "color", None)
+        if col is not None:
+            try:
+                rgba = tuple(col)
+                rgb = [int(round(c * 255)) for c in rgba[:3]]
+            except Exception:
+                rgb = [140, 150, 165]
+        else:
+            rgb = [140, 150, 165]
+
+        # Tessellate using OpenCASCADE native tessellator via Build123d (coarse-clean tolerance for fast web render)
+        verts, tris = s.tessellate(tolerance=0.18, angular_tolerance=0.35)
+        v_flat = []
+        for v in verts:
+            v_flat.extend([round(v.X, 2), round(v.Y, 2), round(v.Z, 2)])
+        t_flat = []
+        for tri in tris:
+            t_flat.extend([int(tri[0]), int(tri[1]), int(tri[2])])
+        total_tris += len(tris)
+
+        bb = s.bounding_box()
+        mat, z_rng, note = PART_METADATA.get(
+            lbl, ("Engineering Component", f"{bb.min.Z:.2f} – {bb.max.Z:.2f} mm", "Synchronized assembly solid")
+        )
+        parts.append(
+            {
+                "name": lbl,
+                "rgb": rgb,
+                "dz": float(explode_map.get(lbl, default_dz)),
+                "material": mat,
+                "z_range": z_rng,
+                "note": note,
+                "bbox": [
+                    round(bb.min.X, 2), round(bb.min.Y, 2), round(bb.min.Z, 2),
+                    round(bb.max.X, 2), round(bb.max.Y, 2), round(bb.max.Z, 2),
+                ],
+                "v": v_flat,
+                "t": t_flat,
+            }
+        )
+
+    payload = {"part_count": len(parts), "triangle_count": total_tris, "parts": parts}
+    out_path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    return {"parts": len(parts), "triangles": total_tris, "bytes": out_path.stat().st_size}
+
+
+def build_web_assets() -> dict:
+    SITE_ASSETS.mkdir(parents=True, exist_ok=True)
+    SITE_DOWNLOADS.mkdir(parents=True, exist_ok=True)
+
+    sys.path.insert(0, str(ROOT / "mcad"))
+    import voxcard_assembly as vc
+    import voxdock_assembly as vd
+
+    m_card = export_web_mesh(vc.all_solids, EXPLODE_Z_CARD, 10.5, SITE_ASSETS / "voxcard_3d.json")
+    m_dock = export_web_mesh(vd.all_dock_solids, EXPLODE_Z_DOCK, 7.5, SITE_ASSETS / "voxdock_3d.json")
+
+    # Copy verified visual renders & schematic SVGs
+    asset_copies = [
+        (ROOT / "ecad/voxcard_main/exports/voxcard_main_pcb_3d.png", SITE_ASSETS / "voxcard_main_pcb_3d.png"),
+        (ROOT / "ecad/voxcard_main/exports/voxcard_main.svg", SITE_ASSETS / "voxcard_main_sch.svg"),
+        (ROOT / "ecad/voxdock/exports/voxdock_pcb_3d.png", SITE_ASSETS / "voxdock_pcb_3d.png"),
+        (ROOT / "ecad/voxdock/exports/voxdock.svg", SITE_ASSETS / "voxdock_sch.svg"),
+        (ROOT / "mcad/exports/voxcard_reva_assembly_views.png", SITE_ASSETS / "voxcard_3d_views.png"),
+        (ROOT / "mcad/exports/voxcard_reva_assembly_section_views.png", SITE_ASSETS / "voxcard_section_views.png"),
+        (ROOT / "mcad/exports/voxcard_reva_exploded_views.png", SITE_ASSETS / "voxcard_exploded_views.png"),
+        (ROOT / "mcad/exports/voxdock_reva_assembly_views.png", SITE_ASSETS / "voxdock_3d_views.png"),
+        (ROOT / "sim/thermal_fea/exports/voxcard_thermal_contour.png", SITE_ASSETS / "voxcard_thermal_contour.png"),
+        (ROOT / "sim/structural_fea/exports/voxcard_static_bending_contour.png", SITE_ASSETS / "voxcard_bending_contour.png"),
+        (ROOT / "sim/spice/exports/buck1_vdd1v8_waveforms.png", SITE_ASSETS / "spice_buck1.png"),
+        (ROOT / "sim/spice/exports/ldo_avdd1v8_psrr_waveforms.png", SITE_ASSETS / "spice_ldo_psrr.png"),
+        (ROOT / "sim/spice/exports/i2c0_400khz_rise_waveforms.png", SITE_ASSETS / "spice_i2c_rise.png"),
+    ]
+    for src, dst in asset_copies:
+        shutil.copy2(src, dst)
+
+    # Export combined BOM JSON for interactive table in site/index.html
+    def read_bom(csv_path: Path) -> list[dict]:
+        with csv_path.open("r", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    bom_data = {
+        "voxcard_main": read_bom(ROOT / "ecad/voxcard_main/voxcard_main_bom.csv"),
+        "voxdock": read_bom(ROOT / "ecad/voxdock/voxdock_bom.csv"),
+    }
+    (SITE_ASSETS / "bom.json").write_text(json.dumps(bom_data, indent=2), encoding="utf-8")
+
+    return {"card_mesh": m_card, "dock_mesh": m_dock}
+
+
+def build_release_zip() -> dict:
+    RELEASES_DIR.mkdir(parents=True, exist_ok=True)
+    zip_path = RELEASES_DIR / ZIP_NAME
+
+    # Curated HeyPCB-style open-source release structure (excludes huge binary .frd/.raw dumps
+    # which are 100% reproducible via ccx & ngspice from the included .inp & .cir files!)
+    mapping: list[tuple[Path, str]] = [
+        (ROOT / "README.md", "VoxCard-RevA/README.md"),
+        (ROOT / "LICENSE", "VoxCard-RevA/LICENSE"),
+        (ROOT / "NOTICE", "VoxCard-RevA/NOTICE"),
+        (ROOT / "docs/ARCHITECTURE.md", "VoxCard-RevA/04_Docs_and_Firmware/ARCHITECTURE.md"),
+        (ROOT / "docs/ASSEMBLY_GUIDE.md", "VoxCard-RevA/04_Docs_and_Firmware/ASSEMBLY_GUIDE.md"),
+        (ROOT / "docs/VERIFICATION_REPORT.md", "VoxCard-RevA/04_Docs_and_Firmware/VERIFICATION_REPORT.md"),
+        (ROOT / "docs/LAUNCH_VIDEO_PLAN.md", "VoxCard-RevA/04_Docs_and_Firmware/LAUNCH_VIDEO_PLAN.md"),
+        (ROOT / "firmware/ARCHITECTURE.md", "VoxCard-RevA/04_Docs_and_Firmware/FIRMWARE_ARCHITECTURE.md"),
+        (ROOT / "ecad/generate_ecad.py", "VoxCard-RevA/01_ECAD_KiCad/generate_ecad.py"),
+    ]
+
+    # Add ECAD trees (excluding .kicad_prl user state)
+    for board in ("voxcard_main", "voxdock"):
+        bdir = ROOT / "ecad" / board
+        for p in sorted(bdir.rglob("*")):
+            if p.is_file() and p.suffix != ".kicad_prl" and ".DS_Store" not in p.name:
+                rel = p.relative_to(ROOT / "ecad")
+                mapping.append((p, f"VoxCard-RevA/01_ECAD_KiCad/{rel.as_posix()}"))
+
+    # Add MCAD source scripts & STEP/STL/SVG/PNG exports
+    mdir = ROOT / "mcad"
+    for p in sorted(mdir.rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts and ".DS_Store" not in p.name:
+            rel = p.relative_to(mdir)
+            mapping.append((p, f"VoxCard-RevA/02_MCAD_STEP_STL_Source/{rel.as_posix()}"))
+
+    # Add SPICE & FEA decks + contour/waveform PNGs (skip multi-MB .frd/.raw so ZIP stays ~2-3 MB!)
+    sdir = ROOT / "sim"
+    for p in sorted(sdir.rglob("*")):
+        if p.is_file() and p.suffix not in (".frd", ".raw") and ".DS_Store" not in p.name:
+            rel = p.relative_to(sdir)
+            mapping.append((p, f"VoxCard-RevA/03_Simulation_SPICE_FEA/{rel.as_posix()}"))
+
+    manifest_entries = []
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for src, arcname in mapping:
+            zf.write(src, arcname)
+            manifest_entries.append(
+                {
+                    "path": arcname,
+                    "bytes": src.stat().st_size,
+                    "sha256": sha256_file(src),
+                }
+            )
+        manifest = {
+            "project": "VoxCard Open-Source Ultra-Slim Magnetic AI Voice Recorder",
+            "revision": "Rev A (Unbuilt Reference Design)",
+            "license": "MIT (original design/code); KiCad library assets CC BY-SA 4.0 + Design Exception",
+            "file_count": len(manifest_entries),
+            "files": manifest_entries,
+        }
+        zf.writestr("VoxCard-RevA/MANIFEST.json", json.dumps(manifest, indent=2) + "\n")
+
+    # Sync ZIP to site/downloads/ and write zip metadata JSON
+    dst_zip = SITE_DOWNLOADS / ZIP_NAME
+    shutil.copy2(zip_path, dst_zip)
+    zip_info = {
+        "filename": ZIP_NAME,
+        "size_bytes": zip_path.stat().st_size,
+        "size_mb": round(zip_path.stat().st_size / (1024 * 1024), 2),
+        "file_count": len(manifest_entries) + 1,
+        "sha256": sha256_file(zip_path),
+    }
+    (SITE_ASSETS / "release_info.json").write_text(json.dumps(zip_info, indent=2) + "\n", encoding="utf-8")
+    (RELEASES_DIR / "SHA256SUMS.txt").write_text(f"{zip_info['sha256']}  {ZIP_NAME}\n", encoding="utf-8")
+
+    # Emit offline-safe data_bundle.js so site/index.html works over BOTH file:// and HTTPS GitHub Pages!
+    bundle_js = (
+        "window.VOXCARD_DATA = {\n"
+        f'  cardMesh: {(SITE_ASSETS / "voxcard_3d.json").read_text(encoding="utf-8")},\n'
+        f'  dockMesh: {(SITE_ASSETS / "voxdock_3d.json").read_text(encoding="utf-8")},\n'
+        f'  bom: {(SITE_ASSETS / "bom.json").read_text(encoding="utf-8")},\n'
+        f'  release: {json.dumps(zip_info)}\n'
+        "};\n"
+    )
+    (SITE_ASSETS / "data_bundle.js").write_text(bundle_js, encoding="utf-8")
+    return zip_info
+
+
+if __name__ == "__main__":
+    mesh_info = build_web_assets()
+    zip_info = build_release_zip()
+    print(json.dumps({"meshes": mesh_info, "release_zip": zip_info}, indent=2))

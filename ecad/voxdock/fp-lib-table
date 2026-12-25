@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "VoxDock")(type "KiCad")(uri "${KIPRJMOD}/VoxDock.pretty")(options "")(descr "Local VoxDock Footprints"))
+)

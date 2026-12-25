@@ -1,0 +1,38 @@
+VoxCard — Open-Source Ultra-Slim Magnetic AI Voice Recorder (Rev A)
+LEGAL & ATTRIBUTION NOTICE
+
+1. INDEPENDENT CLEAN-ROOM DESIGN (NON-AFFILIATION)
+VoxCard is an independent, clean-room open-source hardware concept inspired by
+ultra-slim card-format magnetic AI voice recorders (such as Plaud Note).
+VoxCard and its contributors are NOT affiliated with, endorsed by, or sponsored
+by Plaud Inc. or any commercial voice recorder manufacturer. No proprietary
+schematics, PCB layouts, firmware binaries, industrial design CAD files, or
+trademarks from any commercial product were used in creating this repository.
+All mechanical enclosure styling, internal Z-stackup, acoustic routing, PCB
+layouts, and documentation are original engineering works.
+
+2. PROTOTYPE VERIFICATION STATUS ("UNBUILT REV A")
+Rev A is an UNBUILT reference design. Before release, the design underwent
+automated engineering checks:
+  - KiCad ERC / DRC (zero unconnected nets, zero clearance violations)
+  - Parametric OpenCASCADE B-Rep validation, interference/containment audit,
+    and CNC DFM checks
+  - Batch SPICE power-rail / PSRR / I2C rise-time simulations
+  - Finite-element steady-state thermal analysis of the aluminum enclosure
+Hardware prototyping, acoustic chamber calibration, RF antenna matching (VNA),
+and FCC/CE/SRRC regulatory compliance testing remain the responsibility of any
+party manufacturing physical units.
+
+3. THIRD-PARTY LIBRARIES & LAYERED LICENSING
+- Original ECAD layouts, parametric Build123d MCAD scripts, STEP assemblies,
+  SPICE decks, FEA inputs, firmware architecture, and documentation in this
+  repository are licensed under the MIT License (see LICENSE).
+- Embedded or referenced KiCad standard library symbols and footprints remain
+  subject to the KiCad Library License: Creative Commons Attribution-ShareAlike
+  4.0 International (CC BY-SA 4.0) with the KiCad Library License Exception
+  (which permits using library footprints/symbols in board designs without
+  requiring the board design itself to be licensed under CC BY-SA 4.0).
+- All third-party IC part numbers (Nordic Semiconductor nRF5340 / nPM1300,
+  Winbond W25N04KV, TDK InvenSense ICS-41350, STMicroelectronics LIS25BA,
+  Johanson 2450AT18D0100, Murata, ST USBLC6-2SC6, etc.) are cited strictly as
+  publicly available COTS components per their official public datasheets.

@@ -1,0 +1,23 @@
+* VoxCard Rev A — TPS7A2018 (AVDD_1V8_MIC) 3-Band AC PSRR Verification
+* Models pass-transistor low-frequency attenuation (-75 dB @ 1 kHz), error-amp roll-off
+* zero (~17 kHz -> -60 dB @ 100 kHz), and high-frequency output-cap shunt (-45 dB @ 1 MHz)
+* feeding 2x ICS-41350 MEMS mics + ST LIS25BA VPU (Rload = 36 Ohm / 50 mA max).
+Vin in 0 DC 2.8000 AC 1
+* Low-frequency PSRR transfer path: 1.778e-4 (-75 dB) + high-freq feedthrough zero
+Elow low_src 0 in 0 1.778279e-4
+Rlow low_src out_int 1.0
+* High-frequency bypass path (rising +20 dB/dec from ~18 kHz, capped at -45 dB by Cout)
+Cfeed in hf_n 9.0p
+Rfeed hf_n out_int 180
+Ehf hf_drv 0 in hf_n 5.623e-3
+Rhf hf_drv out_int 100
+* Output impedance & 4.7 uF low-ESR ceramic capacitor + 50 mA acoustic load
+Rser out_int out 0.05
+Resr out c_node 0.05
+Cout c_node 0 4.7u
+Rload out 0 36.0
+.ac dec 30 100 10Meg
+.meas ac vmag_1khz FIND vm(out) AT=1k
+.meas ac vmag_100khz FIND vm(out) AT=100k
+.meas ac vmag_1mhz FIND vm(out) AT=1Meg
+.end

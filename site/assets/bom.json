@@ -1,0 +1,265 @@
+{
+  "voxcard_main": [
+    {
+      "RefDes": "U1",
+      "Value": "nRF5340-QKAA",
+      "MPN": "nRF5340-QKAA-R",
+      "Package": "aQFN94_7x7mm",
+      "Description": "Dual-Core Arm M33 BLE 5.4 + USB SoC"
+    },
+    {
+      "RefDes": "U2",
+      "Value": "nPM1300-QEAA",
+      "MPN": "nPM1300-QEAA-R",
+      "Package": "QFN32_5x5mm",
+      "Description": "PMIC 800mA LiPo Charger Dual Buck + Fuel Gauge"
+    },
+    {
+      "RefDes": "L1",
+      "Value": "2.2uH",
+      "MPN": "DFE201610E-2R2M",
+      "Package": "IND_2016",
+      "Description": "2.2uH Molded Power Inductor 2.4A Isat"
+    },
+    {
+      "RefDes": "L2",
+      "Value": "2.2uH",
+      "MPN": "DFE201610E-2R2M",
+      "Package": "IND_2016",
+      "Description": "2.2uH Molded Power Inductor 2.4A Isat"
+    },
+    {
+      "RefDes": "C1",
+      "Value": "10uF",
+      "MPN": "GRM188R61A106ME69D",
+      "Package": "C_0603",
+      "Description": "10uF 10V X5R Buck1 Output Cap"
+    },
+    {
+      "RefDes": "C2",
+      "Value": "10uF",
+      "MPN": "GRM188R61A106ME69D",
+      "Package": "C_0603",
+      "Description": "10uF 10V X5R Buck2 Output Cap"
+    },
+    {
+      "RefDes": "U5",
+      "Value": "TPS7A2018",
+      "MPN": "TPS7A2018PDBVR",
+      "Package": "SOT23_5",
+      "Description": "1.8V 300mA 75dB PSRR Analog Mic LDO"
+    },
+    {
+      "RefDes": "C3",
+      "Value": "4.7uF",
+      "MPN": "GRM155R61A475MEAAD",
+      "Package": "C_0402",
+      "Description": "4.7uF Low-ESR Analog LDO Output Cap"
+    },
+    {
+      "RefDes": "U3",
+      "Value": "W25N04KW",
+      "MPN": "W25N04KWZEIR",
+      "Package": "WSON8_8x6mm",
+      "Description": "4Gbit 1.8V QSPI NAND Flash #1"
+    },
+    {
+      "RefDes": "U4",
+      "Value": "W25N04KW",
+      "MPN": "W25N04KWZEIR",
+      "Package": "WSON8_8x6mm",
+      "Description": "4Gbit 1.8V QSPI NAND Flash #2"
+    },
+    {
+      "RefDes": "MK1",
+      "Value": "ICS-41350",
+      "MPN": "ICS-41350",
+      "Package": "LGA5_3.5x2.65mm",
+      "Description": "Low-Noise Digital PDM MEMS Microphone"
+    },
+    {
+      "RefDes": "MK2",
+      "Value": "ICS-41350",
+      "MPN": "ICS-41350",
+      "Package": "LGA5_3.5x2.65mm",
+      "Description": "Low-Noise Digital PDM MEMS Microphone"
+    },
+    {
+      "RefDes": "U6",
+      "Value": "LIS25BA",
+      "MPN": "LIS25BA",
+      "Package": "LGA14_2.5x2.5mm",
+      "Description": "Wideband Bone-Conduction Voice Pickup Unit (VPU)"
+    },
+    {
+      "RefDes": "U7",
+      "Value": "DRV2605L",
+      "MPN": "DRV2605LYZFR",
+      "Package": "VSSOP_3x3mm",
+      "Description": "I2C LRA Haptic Feedback Actuator Driver"
+    },
+    {
+      "RefDes": "U8",
+      "Value": "USBLC6-2SC6",
+      "MPN": "USBLC6-2SC6",
+      "Package": "SOT23_6",
+      "Description": "Low-Cap USB 2.0 & VBUS ESD TVS Array"
+    },
+    {
+      "RefDes": "ANT1",
+      "Value": "2450AT18D0100",
+      "MPN": "2450AT18D0100",
+      "Package": "ANT_3216",
+      "Description": "2.4 GHz Ceramic Chip Antenna (1.1mm height)"
+    },
+    {
+      "RefDes": "L3",
+      "Value": "2.7nH",
+      "MPN": "LQG15HN2N7S02D",
+      "Package": "L_0402",
+      "Description": "RF Pi-Matching Series Inductor 0402"
+    },
+    {
+      "RefDes": "Y1",
+      "Value": "32MHz",
+      "MPN": "FA-128-32.0000MF10Z",
+      "Package": "XTAL_2016",
+      "Description": "32MHz 10ppm Main RF Crystal 2016"
+    },
+    {
+      "RefDes": "D1",
+      "Value": "LED_RG",
+      "MPN": "APHB1608LZGKSURKC",
+      "Package": "LED_0603_4P",
+      "Description": "Dual-Color Red/Green Status LED 0603"
+    },
+    {
+      "RefDes": "R3",
+      "Value": "470R",
+      "MPN": "RC0402FR-07470RL",
+      "Package": "R_0402_V",
+      "Description": "Red LED Current Limit Resistor 470R"
+    },
+    {
+      "RefDes": "R4",
+      "Value": "470R",
+      "MPN": "RC0402FR-07470RL",
+      "Package": "R_0402_V",
+      "Description": "Green LED Current Limit Resistor 470R"
+    },
+    {
+      "RefDes": "R1",
+      "Value": "2.2k",
+      "MPN": "RC0402FR-072K2L",
+      "Package": "R_0402_H",
+      "Description": "I2C_SDA 400kHz Pull-Up Resistor (1.8V)"
+    },
+    {
+      "RefDes": "R2",
+      "Value": "2.2k",
+      "MPN": "RC0402FR-072K2L",
+      "Package": "R_0402_H",
+      "Description": "I2C_SCL 400kHz Pull-Up Resistor (1.8V)"
+    },
+    {
+      "RefDes": "SW1",
+      "Value": "REC_BTN",
+      "MPN": "SKRPABE010",
+      "Package": "SW_SIDE_TACT",
+      "Description": "Side-Actuated Tactile Record Button"
+    },
+    {
+      "RefDes": "SW2",
+      "Value": "MODE_SLIDE",
+      "MPN": "SSSA212000",
+      "Package": "SW_SIDE_SLIDE",
+      "Description": "2-Position Ambient/Bone-Conduction Slide Switch"
+    },
+    {
+      "RefDes": "J1",
+      "Value": "POGO_4P",
+      "MPN": "ENIG_POGO_PAD_4P",
+      "Package": "POGO_4P_2.54",
+      "Description": "4-Pin Magnetic Dock Contact Pads (VBUS, D-, D+, GND)"
+    },
+    {
+      "RefDes": "J2",
+      "Value": "BAT_LRA_5P",
+      "MPN": "PAD_5P_2.0mm",
+      "Package": "PAD_5P_2.0mm",
+      "Description": "LiPo Battery (VBAT, NTC, GND) + Coin LRA Pads"
+    }
+  ],
+  "voxdock": [
+    {
+      "RefDes": "J1",
+      "Value": "USB_C_2.0",
+      "MPN": "TYPE-C-31-M-12",
+      "Package": "USB_C_16P",
+      "Description": "USB-C 2.0 16-Pin Receptacle"
+    },
+    {
+      "RefDes": "R1",
+      "Value": "5.1k",
+      "MPN": "RC0603FR-075K1L",
+      "Package": "R_0603",
+      "Description": "USB-C CC1 5.1k Rd Pull-Down"
+    },
+    {
+      "RefDes": "R2",
+      "Value": "5.1k",
+      "MPN": "RC0603FR-075K1L",
+      "Package": "R_0603",
+      "Description": "USB-C CC2 5.1k Rd Pull-Down"
+    },
+    {
+      "RefDes": "D1",
+      "Value": "SMBJ5.0A",
+      "MPN": "SMBJ5.0A",
+      "Package": "SMB_DO214AA",
+      "Description": "5V VBUS Surge Protection TVS Diode"
+    },
+    {
+      "RefDes": "U1",
+      "Value": "USBLC6-2SC6",
+      "MPN": "USBLC6-2SC6",
+      "Package": "SOT23_6",
+      "Description": "USB 2.0 ESD Protection Array"
+    },
+    {
+      "RefDes": "U2",
+      "Value": "AP2552W6-7",
+      "MPN": "AP2552W6-7",
+      "Package": "SOT23_6",
+      "Description": "500mA Precision Current-Limit USB Power Switch"
+    },
+    {
+      "RefDes": "R3",
+      "Value": "43k",
+      "MPN": "RC0603FR-0743KL",
+      "Package": "R_0603",
+      "Description": "AP2552 500mA Current Limit Set Resistor"
+    },
+    {
+      "RefDes": "R4",
+      "Value": "1.0k",
+      "MPN": "RC0603FR-071KL",
+      "Package": "R_0603",
+      "Description": "Dock Status LED Current Limit Resistor"
+    },
+    {
+      "RefDes": "D2",
+      "Value": "LED_GRN",
+      "MPN": "KT-0603G",
+      "Package": "LED_0603",
+      "Description": "Emerald Power Ready Status LED 0603"
+    },
+    {
+      "RefDes": "J2",
+      "Value": "POGO_HDR_4P",
+      "MPN": "0908-0-15-20-75-14-11-0",
+      "Package": "POGO_4P_2.54",
+      "Description": "4-Pin Spring-Loaded Magnetic Pogo Header"
+    }
+  ]
+}

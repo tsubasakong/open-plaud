@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "VoxCard")(type "KiCad")(uri "${KIPRJMOD}/VoxCard.pretty")(options "")(descr "Local VoxCard Footprints"))
+)
