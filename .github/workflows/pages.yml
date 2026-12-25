@@ -27,9 +27,7 @@ jobs:
       - name: Copy release archive into site downloads
         run: |
           mkdir -p site/downloads
-          if [ -f releases/VoxCard-RevA-OpenHardware-Release.zip ]; then
-            cp releases/VoxCard-RevA-OpenHardware-Release.zip site/downloads/
-          fi
+          cp releases/VoxCard-*.zip site/downloads/ 2>/dev/null || true
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

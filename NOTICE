@@ -1,4 +1,4 @@
-VoxCard — Open-Source Ultra-Slim Magnetic AI Voice Recorder (Rev A)
+VoxCard — Open-Source Ultra-Slim Magnetic AI Voice Recorder (Rev B)
 LEGAL & ATTRIBUTION NOTICE
 
 1. INDEPENDENT CLEAN-ROOM DESIGN (NON-AFFILIATION)
@@ -11,28 +11,36 @@ trademarks from any commercial product were used in creating this repository.
 All mechanical enclosure styling, internal Z-stackup, acoustic routing, PCB
 layouts, and documentation are original engineering works.
 
-2. PROTOTYPE VERIFICATION STATUS ("UNBUILT REV A")
-Rev A is an UNBUILT reference design. Before release, the design underwent
+2. PROTOTYPE VERIFICATION STATUS ("UNBUILT REV B")
+Rev B is an UNBUILT reference design. Before release, the design underwent
 automated engineering checks:
-  - KiCad ERC / DRC (zero unconnected nets, zero clearance violations)
+  - KiCad 10 ERC / DRC (zero unconnected nets, zero clearance/via violations)
+  - Quantitative PCB Routing, SI & Gerber Consistency Gate (`scripts/pcb_quality_gate.py`:
+    RT-11/11B/25/26/31/33/34 octilinear cleanliness, L18 return-path GND vias,
+    2.4 GHz RF via fence, and Gerber/Excellon drill/outline consistency)
   - Parametric OpenCASCADE B-Rep validation, interference/containment audit,
     and CNC DFM checks
-  - Batch SPICE power-rail / PSRR / I2C rise-time simulations
-  - Finite-element steady-state thermal analysis of the aluminum enclosure
+  - Batch SPICE power-rail / PSRR / I2C rise-time simulations (Ngspice 47)
+  - 3D Finite-element steady-state thermal & static bending FEA (CalculiX 2.24)
 Hardware prototyping, acoustic chamber calibration, RF antenna matching (VNA),
 and FCC/CE/SRRC regulatory compliance testing remain the responsibility of any
 party manufacturing physical units.
 
-3. THIRD-PARTY LIBRARIES & LAYERED LICENSING
+3. THIRD-PARTY LIBRARIES, METHODOLOGY & LAYERED LICENSING
 - Original ECAD layouts, parametric Build123d MCAD scripts, STEP assemblies,
-  SPICE decks, FEA inputs, firmware architecture, and documentation in this
-  repository are licensed under the MIT License (see LICENSE).
+  SPICE decks, FEA inputs, verification scripts, firmware architecture, and
+  documentation in this repository are licensed under the MIT License (see LICENSE).
 - Embedded or referenced KiCad standard library symbols and footprints remain
   subject to the KiCad Library License: Creative Commons Attribution-ShareAlike
   4.0 International (CC BY-SA 4.0) with the KiCad Library License Exception
   (which permits using library footprints/symbols in board designs without
   requiring the board design itself to be licensed under CC BY-SA 4.0).
+- The quantitative PCB routing cleanliness and signal-integrity criteria
+  implemented in `scripts/pcb_quality_gate.py` (RT-11, RT-11B, RT-25, RT-26,
+  RT-31, RT-33, RT-34, L18, RF-01, GBR-01) are independently ported to native
+  KiCad S-expressions and Gerber/Excellon files with inspiration from
+  `staystrongluo-eng/lceda-layout-skill` (v0.6.0).
 - All third-party IC part numbers (Nordic Semiconductor nRF5340 / nPM1300,
-  Winbond W25N04KV, TDK InvenSense ICS-41350, STMicroelectronics LIS25BA,
+  Winbond W25N04KW, TDK InvenSense ICS-41350, STMicroelectronics LIS25BA,
   Johanson 2450AT18D0100, Murata, ST USBLC6-2SC6, etc.) are cited strictly as
   publicly available COTS components per their official public datasheets.

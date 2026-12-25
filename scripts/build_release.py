@@ -25,7 +25,7 @@ SITE_DIR = ROOT / "site"
 SITE_ASSETS = SITE_DIR / "assets"
 SITE_DOWNLOADS = SITE_DIR / "downloads"
 RELEASES_DIR = ROOT / "releases"
-ZIP_NAME = "VoxCard-RevA-OpenHardware-Release.zip"
+ZIP_NAME = "VoxCard-RevB-OpenHardware-Release.zip"
 
 EXPLODE_Z_CARD = {
     "MagSafe_Steel_Ring": -12.0,
@@ -204,15 +204,18 @@ def build_release_zip() -> dict:
     # Curated HeyPCB-style open-source release structure (excludes huge binary .frd/.raw dumps
     # which are 100% reproducible via ccx & ngspice from the included .inp & .cir files!)
     mapping: list[tuple[Path, str]] = [
-        (ROOT / "README.md", "VoxCard-RevA/README.md"),
-        (ROOT / "LICENSE", "VoxCard-RevA/LICENSE"),
-        (ROOT / "NOTICE", "VoxCard-RevA/NOTICE"),
-        (ROOT / "docs/ARCHITECTURE.md", "VoxCard-RevA/04_Docs_and_Firmware/ARCHITECTURE.md"),
-        (ROOT / "docs/ASSEMBLY_GUIDE.md", "VoxCard-RevA/04_Docs_and_Firmware/ASSEMBLY_GUIDE.md"),
-        (ROOT / "docs/VERIFICATION_REPORT.md", "VoxCard-RevA/04_Docs_and_Firmware/VERIFICATION_REPORT.md"),
-        (ROOT / "docs/LAUNCH_VIDEO_PLAN.md", "VoxCard-RevA/04_Docs_and_Firmware/LAUNCH_VIDEO_PLAN.md"),
-        (ROOT / "firmware/ARCHITECTURE.md", "VoxCard-RevA/04_Docs_and_Firmware/FIRMWARE_ARCHITECTURE.md"),
-        (ROOT / "ecad/generate_ecad.py", "VoxCard-RevA/01_ECAD_KiCad/generate_ecad.py"),
+        (ROOT / "README.md", "VoxCard-RevB/README.md"),
+        (ROOT / "LICENSE", "VoxCard-RevB/LICENSE"),
+        (ROOT / "NOTICE", "VoxCard-RevB/NOTICE"),
+        (ROOT / "docs/ARCHITECTURE.md", "VoxCard-RevB/04_Docs_and_Firmware/ARCHITECTURE.md"),
+        (ROOT / "docs/ASSEMBLY_GUIDE.md", "VoxCard-RevB/04_Docs_and_Firmware/ASSEMBLY_GUIDE.md"),
+        (ROOT / "docs/VERIFICATION_REPORT.md", "VoxCard-RevB/04_Docs_and_Firmware/VERIFICATION_REPORT.md"),
+        (ROOT / "docs/LAUNCH_VIDEO_PLAN.md", "VoxCard-RevB/04_Docs_and_Firmware/LAUNCH_VIDEO_PLAN.md"),
+        (ROOT / "docs/rev_a_baseline_gate.json", "VoxCard-RevB/04_Docs_and_Firmware/rev_a_baseline_gate.json"),
+        (ROOT / "docs/rev_b_quality_gate.json", "VoxCard-RevB/04_Docs_and_Firmware/rev_b_quality_gate.json"),
+        (ROOT / "firmware/ARCHITECTURE.md", "VoxCard-RevB/04_Docs_and_Firmware/FIRMWARE_ARCHITECTURE.md"),
+        (ROOT / "scripts/pcb_quality_gate.py", "VoxCard-RevB/01_ECAD_KiCad/pcb_quality_gate.py"),
+        (ROOT / "ecad/generate_ecad.py", "VoxCard-RevB/01_ECAD_KiCad/generate_ecad.py"),
     ]
 
     # Add ECAD trees (excluding .kicad_prl user state)
@@ -221,21 +224,21 @@ def build_release_zip() -> dict:
         for p in sorted(bdir.rglob("*")):
             if p.is_file() and p.suffix != ".kicad_prl" and ".DS_Store" not in p.name:
                 rel = p.relative_to(ROOT / "ecad")
-                mapping.append((p, f"VoxCard-RevA/01_ECAD_KiCad/{rel.as_posix()}"))
+                mapping.append((p, f"VoxCard-RevB/01_ECAD_KiCad/{rel.as_posix()}"))
 
     # Add MCAD source scripts & STEP/STL/SVG/PNG exports
     mdir = ROOT / "mcad"
     for p in sorted(mdir.rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts and ".DS_Store" not in p.name:
             rel = p.relative_to(mdir)
-            mapping.append((p, f"VoxCard-RevA/02_MCAD_STEP_STL_Source/{rel.as_posix()}"))
+            mapping.append((p, f"VoxCard-RevB/02_MCAD_STEP_STL_Source/{rel.as_posix()}"))
 
     # Add SPICE & FEA decks + contour/waveform PNGs (skip multi-MB .frd/.raw so ZIP stays ~2-3 MB!)
     sdir = ROOT / "sim"
     for p in sorted(sdir.rglob("*")):
         if p.is_file() and p.suffix not in (".frd", ".raw") and ".DS_Store" not in p.name:
             rel = p.relative_to(sdir)
-            mapping.append((p, f"VoxCard-RevA/03_Simulation_SPICE_FEA/{rel.as_posix()}"))
+            mapping.append((p, f"VoxCard-RevB/03_Simulation_SPICE_FEA/{rel.as_posix()}"))
 
     manifest_entries = []
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -250,14 +253,17 @@ def build_release_zip() -> dict:
             )
         manifest = {
             "project": "VoxCard Open-Source Ultra-Slim Magnetic AI Voice Recorder",
-            "revision": "Rev A (Unbuilt Reference Design)",
+            "revision": "Rev B (Unbuilt Reference Design — 100/100 PCB SI/DFM Quality Gate)",
             "license": "MIT (original design/code); KiCad library assets CC BY-SA 4.0 + Design Exception",
             "file_count": len(manifest_entries),
             "files": manifest_entries,
         }
-        zf.writestr("VoxCard-RevA/MANIFEST.json", json.dumps(manifest, indent=2) + "\n")
+        zf.writestr("VoxCard-RevB/MANIFEST.json", json.dumps(manifest, indent=2) + "\n")
 
-    # Sync ZIP to site/downloads/ and write zip metadata JSON
+    # Sync ZIP to site/downloads/ (remove stale Rev A ZIP from site/downloads) and write zip metadata JSON
+    for old_z in SITE_DOWNLOADS.glob("VoxCard-*.zip"):
+        if old_z.name != ZIP_NAME:
+            old_z.unlink()
     dst_zip = SITE_DOWNLOADS / ZIP_NAME
     shutil.copy2(zip_path, dst_zip)
     zip_info = {

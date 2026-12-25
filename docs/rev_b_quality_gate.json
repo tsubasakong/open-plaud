@@ -1,0 +1,88 @@
+{
+  "boards": {
+    "voxcard_main": {
+      "passed": true,
+      "quality_gate": {
+        "score": 100.0,
+        "passed": true,
+        "total_issues": 0,
+        "segment_count": 198,
+        "via_count": 125,
+        "rule_counts": {
+          "RT-11": 0,
+          "RT-11B": 0,
+          "RT-25": 0,
+          "RT-26": 0,
+          "RT-31": 0,
+          "RT-33": 0,
+          "RT-34": 0,
+          "L18": 0,
+          "RF-01": 0
+        },
+        "sample_findings": {}
+      },
+      "gerber_gate": {
+        "passed": true,
+        "gerber_file_count": 20,
+        "gerber_bbox_mm": {
+          "width_mm": 37.0,
+          "height_mm": 48.0
+        },
+        "pcb_bbox_mm": {
+          "width_mm": 37.0,
+          "height_mm": 48.0
+        },
+        "drl_total_hits": 129,
+        "pcb_expected_hits": 129,
+        "drl_by_tool": {
+          "0.20mm": 125,
+          "1.40mm": 4
+        },
+        "issues": []
+      }
+    },
+    "voxdock": {
+      "passed": true,
+      "quality_gate": {
+        "score": 100.0,
+        "passed": true,
+        "total_issues": 0,
+        "segment_count": 42,
+        "via_count": 21,
+        "rule_counts": {
+          "RT-11": 0,
+          "RT-11B": 0,
+          "RT-25": 0,
+          "RT-26": 0,
+          "RT-31": 0,
+          "RT-33": 0,
+          "RT-34": 0,
+          "L18": 0,
+          "RF-01": 0
+        },
+        "sample_findings": {}
+      },
+      "gerber_gate": {
+        "passed": true,
+        "gerber_file_count": 16,
+        "gerber_bbox_mm": {
+          "width_mm": 50.0,
+          "height_mm": 16.0
+        },
+        "pcb_bbox_mm": {
+          "width_mm": 50.0,
+          "height_mm": 16.0
+        },
+        "drl_total_hits": 27,
+        "pcb_expected_hits": 27,
+        "drl_by_tool": {
+          "0.20mm": 21,
+          "0.90mm": 4,
+          "2.20mm": 2
+        },
+        "issues": []
+      }
+    }
+  },
+  "all_passed": true
+}

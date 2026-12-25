@@ -1,0 +1,589 @@
+{
+  "revision": "Rev A (Baseline)",
+  "boards": {
+    "voxcard_main": {
+      "passed": false,
+      "quality_gate": {
+        "score": 0.0,
+        "passed": false,
+        "total_issues": 1136,
+        "segment_count": 882,
+        "via_count": 75,
+        "rule_counts": {
+          "RT-11": 104,
+          "RT-11B": 12,
+          "RT-25": 490,
+          "RT-26": 467,
+          "RT-31": 31,
+          "RT-33": 0,
+          "RT-34": 0,
+          "L18": 32,
+          "RF-01": 0
+        },
+        "sample_findings": {
+          "RT-11": [
+            {
+              "seg_idx": 3,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 63.435,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 6,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 153.435,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 7,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 63.435,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 10,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 153.435,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 11,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 26.565,
+              "reason": "non_standard_angle"
+            }
+          ],
+          "RT-11B": [
+            {
+              "seg_idx": 201,
+              "net": "VBUS_5V",
+              "layer": "B.Cu",
+              "length_mm": 10.1823
+            },
+            {
+              "seg_idx": 311,
+              "net": "VDD_2V8",
+              "layer": "F.Cu",
+              "length_mm": 3.677
+            },
+            {
+              "seg_idx": 361,
+              "net": "AVDD_1V8",
+              "layer": "F.Cu",
+              "length_mm": 4.2426
+            },
+            {
+              "seg_idx": 394,
+              "net": "AVDD_1V8",
+              "layer": "B.Cu",
+              "length_mm": 4.8083
+            },
+            {
+              "seg_idx": 525,
+              "net": "SW_MODE",
+              "layer": "F.Cu",
+              "length_mm": 5.6569
+            }
+          ],
+          "RT-25": [
+            {
+              "net": "GND",
+              "layer": "F.Cu",
+              "dist_mm": 1.697,
+              "p1": [
+                32.8,
+                5.6
+              ],
+              "p2": [
+                31.6,
+                6.8
+              ]
+            },
+            {
+              "net": "VDD_1V8",
+              "layer": "F.Cu",
+              "dist_mm": 0.4,
+              "p1": [
+                18.8,
+                28.8
+              ],
+              "p2": [
+                18.8,
+                28.4
+              ]
+            },
+            {
+              "net": "VDD_1V8",
+              "layer": "F.Cu",
+              "dist_mm": 0.283,
+              "p1": [
+                18.8,
+                28.4
+              ],
+              "p2": [
+                18.6,
+                28.2
+              ]
+            },
+            {
+              "net": "VDD_1V8",
+              "layer": "F.Cu",
+              "dist_mm": 0.2,
+              "p1": [
+                18.6,
+                28.2
+              ],
+              "p2": [
+                18.6,
+                28.0
+              ]
+            },
+            {
+              "net": "VDD_1V8",
+              "layer": "F.Cu",
+              "dist_mm": 0.566,
+              "p1": [
+                18.6,
+                28.0
+              ],
+              "p2": [
+                18.2,
+                27.6
+              ]
+            }
+          ],
+          "RT-26": [
+            {
+              "seg_idx": 39,
+              "net": "RF_ANT",
+              "layer": "F.Cu",
+              "length_mm": 0.2
+            },
+            {
+              "seg_idx": 40,
+              "net": "RF_ANT",
+              "layer": "F.Cu",
+              "length_mm": 0.2828
+            },
+            {
+              "seg_idx": 41,
+              "net": "RF_ANT",
+              "layer": "F.Cu",
+              "length_mm": 0.2
+            },
+            {
+              "seg_idx": 42,
+              "net": "RF_ANT",
+              "layer": "F.Cu",
+              "length_mm": 0.2828
+            },
+            {
+              "seg_idx": 48,
+              "net": "RF_FEED",
+              "layer": "F.Cu",
+              "length_mm": 0.2828
+            }
+          ],
+          "RT-31": [
+            {
+              "net": "VDD_1V8",
+              "layer": "F.Cu",
+              "bend_count": 7,
+              "start": [
+                19.0,
+                29.0
+              ],
+              "end": [
+                18.0,
+                26.8
+              ]
+            },
+            {
+              "net": "BUCK2_SW",
+              "layer": "F.Cu",
+              "bend_count": 6,
+              "start": [
+                14.2,
+                32.6
+              ],
+              "end": [
+                17.2,
+                34.0
+              ]
+            },
+            {
+              "net": "VDD_2V8",
+              "layer": "F.Cu",
+              "bend_count": 10,
+              "start": [
+                17.6,
+                37.2
+              ],
+              "end": [
+                4.8,
+                34.4
+              ]
+            },
+            {
+              "net": "VDD_2V8",
+              "layer": "F.Cu",
+              "bend_count": 39,
+              "start": [
+                10.8,
+                12.8
+              ],
+              "end": [
+                23.4,
+                5.2
+              ]
+            },
+            {
+              "net": "VBAT",
+              "layer": "F.Cu",
+              "bend_count": 40,
+              "start": [
+                2.8,
+                20.2
+              ],
+              "end": [
+                9.0,
+                30.2
+              ]
+            }
+          ],
+          "L18": [
+            {
+              "net": "USB_DM",
+              "via_xy": [
+                14.6,
+                44.0
+              ],
+              "nearest_gnd_via_mm": 2.807
+            },
+            {
+              "net": "USB_DM",
+              "via_xy": [
+                14.8,
+                42.4
+              ],
+              "nearest_gnd_via_mm": 1.2
+            },
+            {
+              "net": "USB_DM",
+              "via_xy": [
+                16.8,
+                42.4
+              ],
+              "nearest_gnd_via_mm": 2.332
+            },
+            {
+              "net": "USB_DP",
+              "via_xy": [
+                17.2,
+                43.2
+              ],
+              "nearest_gnd_via_mm": 2.691
+            },
+            {
+              "net": "USB_DP",
+              "via_xy": [
+                17.4,
+                40.2
+              ],
+              "nearest_gnd_via_mm": 2.786
+            }
+          ]
+        }
+      },
+      "gerber_gate": {
+        "passed": true,
+        "gerber_file_count": 20,
+        "gerber_bbox_mm": {
+          "width_mm": 37.0,
+          "height_mm": 48.0
+        },
+        "pcb_bbox_mm": {
+          "width_mm": 37.0,
+          "height_mm": 48.0
+        },
+        "drl_total_hits": 79,
+        "pcb_expected_hits": 79,
+        "drl_by_tool": {
+          "0.20mm": 75,
+          "1.40mm": 4
+        },
+        "issues": []
+      }
+    },
+    "voxdock": {
+      "passed": false,
+      "quality_gate": {
+        "score": 0.0,
+        "passed": false,
+        "total_issues": 167,
+        "segment_count": 161,
+        "via_count": 11,
+        "rule_counts": {
+          "RT-11": 31,
+          "RT-11B": 0,
+          "RT-25": 62,
+          "RT-26": 64,
+          "RT-31": 8,
+          "RT-33": 0,
+          "RT-34": 0,
+          "L18": 2,
+          "RF-01": 0
+        },
+        "sample_findings": {
+          "RT-11": [
+            {
+              "seg_idx": 3,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 8.13,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 4,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 153.435,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 6,
+              "net": "GND",
+              "layer": "F.Cu",
+              "angle_deg": 153.435,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 19,
+              "net": "VBUS_IN",
+              "layer": "F.Cu",
+              "angle_deg": 9.462,
+              "reason": "non_standard_angle"
+            },
+            {
+              "seg_idx": 32,
+              "net": "VBUS_IN",
+              "layer": "F.Cu",
+              "angle_deg": 165.964,
+              "reason": "non_standard_angle"
+            }
+          ],
+          "RT-25": [
+            {
+              "net": "CC2",
+              "layer": "F.Cu",
+              "dist_mm": 0.2,
+              "p1": [
+                14.6,
+                12.6
+              ],
+              "p2": [
+                14.6,
+                12.8
+              ]
+            },
+            {
+              "net": "CC2",
+              "layer": "F.Cu",
+              "dist_mm": 0.283,
+              "p1": [
+                14.6,
+                12.8
+              ],
+              "p2": [
+                14.8,
+                13.0
+              ]
+            },
+            {
+              "net": "CC2",
+              "layer": "F.Cu",
+              "dist_mm": 0.2,
+              "p1": [
+                14.8,
+                13.0
+              ],
+              "p2": [
+                14.8,
+                13.2
+              ]
+            },
+            {
+              "net": "CC2",
+              "layer": "F.Cu",
+              "dist_mm": 0.283,
+              "p1": [
+                14.8,
+                13.2
+              ],
+              "p2": [
+                15.0,
+                13.4
+              ]
+            },
+            {
+              "net": "VBUS_IN",
+              "layer": "F.Cu",
+              "dist_mm": 1.414,
+              "p1": [
+                13.6,
+                6.8
+              ],
+              "p2": [
+                14.6,
+                5.8
+              ]
+            }
+          ],
+          "RT-26": [
+            {
+              "seg_idx": 12,
+              "net": "CC2",
+              "layer": "F.Cu",
+              "length_mm": 0.2
+            },
+            {
+              "seg_idx": 13,
+              "net": "CC2",
+              "layer": "F.Cu",
+              "length_mm": 0.2828
+            },
+            {
+              "seg_idx": 14,
+              "net": "CC2",
+              "layer": "F.Cu",
+              "length_mm": 0.2
+            },
+            {
+              "seg_idx": 15,
+              "net": "CC2",
+              "layer": "F.Cu",
+              "length_mm": 0.2828
+            },
+            {
+              "seg_idx": 16,
+              "net": "CC2",
+              "layer": "F.Cu",
+              "length_mm": 0.2
+            }
+          ],
+          "RT-31": [
+            {
+              "net": "CC2",
+              "layer": "F.Cu",
+              "bend_count": 5,
+              "start": [
+                12.5,
+                10.5
+              ],
+              "end": [
+                15.0,
+                13.6
+              ]
+            },
+            {
+              "net": "VBUS_IN",
+              "layer": "F.Cu",
+              "bend_count": 8,
+              "start": [
+                9.8,
+                6.8
+              ],
+              "end": [
+                16.2,
+                5.2
+              ]
+            },
+            {
+              "net": "VBUS_IN",
+              "layer": "F.Cu",
+              "bend_count": 11,
+              "start": [
+                17.8,
+                4.8
+              ],
+              "end": [
+                28.8,
+                4.0
+              ]
+            },
+            {
+              "net": "VBUS_IN",
+              "layer": "F.Cu",
+              "bend_count": 10,
+              "start": [
+                28.4,
+                4.4
+              ],
+              "end": [
+                26.0,
+                9.4
+              ]
+            },
+            {
+              "net": "ILIM_SET",
+              "layer": "F.Cu",
+              "bend_count": 5,
+              "start": [
+                31.4,
+                6.6
+              ],
+              "end": [
+                29.6,
+                9.8
+              ]
+            }
+          ],
+          "L18": [
+            {
+              "net": "USB_DP",
+              "via_xy": [
+                25.8,
+                8.4
+              ],
+              "nearest_gnd_via_mm": 3.353
+            },
+            {
+              "net": "USB_DM",
+              "via_xy": [
+                28.8,
+                7.6
+              ],
+              "nearest_gnd_via_mm": 2.474
+            }
+          ]
+        }
+      },
+      "gerber_gate": {
+        "passed": true,
+        "gerber_file_count": 16,
+        "gerber_bbox_mm": {
+          "width_mm": 50.0,
+          "height_mm": 16.0
+        },
+        "pcb_bbox_mm": {
+          "width_mm": 50.0,
+          "height_mm": 16.0
+        },
+        "drl_total_hits": 17,
+        "pcb_expected_hits": 17,
+        "drl_by_tool": {
+          "0.20mm": 11,
+          "0.90mm": 4,
+          "2.20mm": 2
+        },
+        "issues": []
+      }
+    }
+  },
+  "all_passed": false
+}

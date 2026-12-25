@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VoxCard · Rev A — Open-Source Ultra-Slim AI Voice Recorder (ECAD + MCAD + FEA)</title>
-<meta name="description" content="Clean-room open-source 3.4 mm CNC aluminum magnetic AI voice recorder & USB-C dock. 0-DRC KiCad 10 PCB, Build123d STEP assembly, Ngspice SPICE, and CalculiX 3D Thermal FEA. MIT License." />
+<title>VoxCard · Rev B — Open-Source Ultra-Slim AI Voice Recorder (ECAD + MCAD + FEA)</title>
+<meta name="description" content="Clean-room open-source 3.4 mm CNC aluminum magnetic AI voice recorder & USB-C dock. 100/100 SI/DFM 0-DRC KiCad 10 PCB, Build123d STEP assembly, Ngspice SPICE, and CalculiX 3D Thermal FEA. MIT License." />
 <style>
   :root {
     --bg: #080b12;
@@ -282,19 +282,20 @@
     <div class="brand">
       <span class="brand-dot"></span>
       <span>VoxCard</span>
-      <span class="pill">REV A</span>
+      <span class="pill ok">REV B</span>
       <span class="pill warn">UNBUILT CONCEPT</span>
       <span class="pill ok">MIT LICENSE</span>
     </div>
     <nav class="nav-links">
       <a href="#viewer">3D Assembly</a>
+      <a href="#quality">Rev B SI Gate</a>
       <a href="#proof">ECAD / FEA / SPICE</a>
       <a href="#bom">BOM</a>
       <a href="#assembly">Assembly</a>
       <a href="#notice">License &amp; Notice</a>
       <a href="https://github.com/tsubasakong/open-plaud" target="_blank" rel="noopener">GitHub Repo</a>
-      <a class="btn primary" id="navDownloadBtn" href="downloads/VoxCard-RevA-OpenHardware-Release.zip" download>
-        ↓ Download ZIP (<span id="navZipSize">3.45 MB</span>)
+      <a class="btn primary" id="navDownloadBtn" href="downloads/VoxCard-RevB-OpenHardware-Release.zip" download>
+        ↓ Download ZIP (<span id="navZipSize">3.5 MB</span>)
       </a>
     </nav>
   </div>
@@ -315,12 +316,12 @@
         <strong>Ngspice power/PSRR verification</strong>, and <strong>CalculiX 3D thermal &amp; structural FEA</strong> — ready to fork, mill, and flash with open-source AI pipelines.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" id="heroDownloadBtn" href="downloads/VoxCard-RevA-OpenHardware-Release.zip" download>
-          ↓ Download Full Release Package (ZIP)
+        <a class="btn primary" id="heroDownloadBtn" href="downloads/VoxCard-RevB-OpenHardware-Release.zip" download>
+          ↓ Download Rev B Release Package (ZIP)
         </a>
         <a class="btn" href="https://github.com/tsubasakong/open-plaud" target="_blank" rel="noopener">View / Fork on GitHub</a>
         <a class="btn" href="#viewer">Inspect 3D Stackup</a>
-        <a class="btn" href="#bom">Explore BOM (37 Parts)</a>
+        <a class="btn" href="#quality">Rev A → Rev B Gate</a>
       </div>
     </div>
     <div class="release-meta">
@@ -328,19 +329,19 @@
       <div class="row"><span>SoC / PMIC</span><strong>nRF5340 + nPM1300</strong></div>
       <div class="row"><span>Acoustics</span><strong>2× ICS-41350 + LIS25BA VPU</strong></div>
       <div class="row"><span>On-Board Flash</span><strong>1 GB QSPI NAND (~140h Opus)</strong></div>
-      <div class="row"><span>Archive Files</span><strong id="metaFileCount">135 files · 3.45 MB</strong></div>
-      <div class="row"><span>SHA-256</span><strong id="metaSha" style="font-size:10.5px;">9efd9432…400febdd</strong></div>
+      <div class="row"><span>Archive Files</span><strong id="metaFileCount">138 files · 3.47 MB</strong></div>
+      <div class="row"><span>SHA-256</span><strong id="metaSha" style="font-size:10.5px;">b7874fc6a5…f94626</strong></div>
     </div>
   </section>
 
   <!-- VERIFIED KPI PROOF BAR -->
   <div class="kpis">
-    <div class="kpi"><div class="val ok">0 / 0</div><div class="lbl">KiCad 10 ERC &amp; DRC</div></div>
+    <div class="kpi"><div class="val ok">0 / 0 / 0</div><div class="lbl">KiCad 10 ERC · DRC · Parity</div></div>
+    <div class="kpi"><div class="val ok">100 / 100</div><div class="lbl">Rev B PCB SI &amp; Gerber Gate</div></div>
     <div class="kpi"><div class="val ok">0.0 mm³</div><div class="lbl">B-Rep Interference (35 Solids)</div></div>
     <div class="kpi"><div class="val cyan">28.47 °C</div><div class="lbl">CalculiX Thermal Peak (0.65W)</div></div>
     <div class="kpi"><div class="val cyan">11.97×</div><div class="lbl">Bending Safety Factor (15N)</div></div>
     <div class="kpi"><div class="val">2.69 mVpp</div><div class="lbl">Ngspice 1.8V Buck Ripple</div></div>
-    <div class="kpi"><div class="val">83.9 ns</div><div class="lbl">Ngspice I2C0 400kHz Rise</div></div>
   </div>
 
   <!-- INTERACTIVE ZERO-CDN 3D VIEWER -->
@@ -383,6 +384,81 @@
       <div class="part-list" id="partList"></div>
     </aside>
   </div>
+
+  <!-- REV A -> REV B PCB QUALITY GATE SCORECARD -->
+  <section id="quality">
+    <div class="sec-head">
+      <div>
+        <h2>Rev A → Rev B Production PCB SI &amp; DFM Quality Gate</h2>
+        <p>Automated native KiCad S-expression + Gerber/Excellon audit (<code>scripts/pcb_quality_gate.py</code>) — zero staircase traces, <code>L18</code> return-path GND vias (<code>≤ 0.94 mm</code>), 2.4 GHz RF via fence, and <code>0</code> schematic-parity drift.</p>
+      </div>
+      <span class="pill ok">ALL 10 RULES · 100.0 / 100 PASS</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Engineering Rule / Gate</th>
+            <th>voxcard_main Rev A</th>
+            <th>voxcard_main Rev B</th>
+            <th>voxdock Rev A</th>
+            <th>voxdock Rev B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KiCad 10 ERC / DRC / Schematic Parity</strong></td>
+            <td class="mono" style="color:var(--amber)">0 / 0 / 62</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 / 0 / 0 (drc_clean)</strong></td>
+            <td class="mono" style="color:var(--amber)">0 / 0 / 22</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 / 0 / 0 (drc_clean)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Quantitative Quality Gate Score</strong></td>
+            <td class="mono" style="color:var(--accent)">0.0 / 100 (1,136 issues)</td>
+            <td class="mono" style="color:var(--emerald)"><strong>100.0 / 100 (0 issues)</strong></td>
+            <td class="mono" style="color:var(--accent)">0.0 / 100 (167 issues)</td>
+            <td class="mono" style="color:var(--emerald)"><strong>100.0 / 100 (0 issues)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Track Segments (Staircase Elimination)</strong></td>
+            <td class="mono" style="color:var(--muted)">882 segs</td>
+            <td class="mono" style="color:var(--cyan)"><strong>198 segs (-77.6%)</strong></td>
+            <td class="mono" style="color:var(--muted)">161 segs</td>
+            <td class="mono" style="color:var(--cyan)"><strong>42 segs (-73.9%)</strong></td>
+          </tr>
+          <tr>
+            <td><code>RT-11 / RT-11B</code> Non-0/45/90°, 90° Turns, &gt;3mm 45°</td>
+            <td class="mono" style="color:var(--amber)">104 / 12</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 / 0</strong></td>
+            <td class="mono" style="color:var(--amber)">31 / 0</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 / 0</strong></td>
+          </tr>
+          <tr>
+            <td><code>RT-25 / RT-26 / RT-31</code> Staircases, &lt;0.5mm Slivers, &gt;4 Bends</td>
+            <td class="mono" style="color:var(--amber)">490 / 467 / 31</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 / 0 / 0</strong></td>
+            <td class="mono" style="color:var(--amber)">62 / 64 / 8</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 / 0 / 0</strong></td>
+          </tr>
+          <tr>
+            <td><code>L18</code> Signal Transition Vias Missing GND Return (≤1.0mm)</td>
+            <td class="mono" style="color:var(--amber)">32 missing</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 missing (+RF fence)</strong></td>
+            <td class="mono" style="color:var(--amber)">2 missing</td>
+            <td class="mono" style="color:var(--emerald)"><strong>0 missing</strong></td>
+          </tr>
+          <tr>
+            <td><code>GBR-01</code> Gerber Outline &amp; Excellon Drill Match</td>
+            <td class="mono" style="color:var(--muted)">PASS (79 hits)</td>
+            <td class="mono" style="color:var(--emerald)"><strong>PASS (129/129 hits)</strong></td>
+            <td class="mono" style="color:var(--muted)">PASS (17 hits)</td>
+            <td class="mono" style="color:var(--emerald)"><strong>PASS (27/27 hits)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <!-- MULTIDISCIPLINARY PROOF GALLERY -->
   <section id="proof">
@@ -433,7 +509,7 @@
     <div class="sec-head">
       <div>
         <h2>Assembly Sequence &amp; Release Package Layout</h2>
-        <p>Unzip <code>VoxCard-RevA-OpenHardware-Release.zip</code> to open directly in KiCad, FreeCAD, SolidWorks, Fusion, Ngspice, or CalculiX.</p>
+        <p>Unzip <code>VoxCard-RevB-OpenHardware-Release.zip</code> to open directly in KiCad, FreeCAD, SolidWorks, Fusion, Ngspice, or CalculiX.</p>
       </div>
     </div>
     <div class="two-col">
@@ -450,14 +526,15 @@
         </ol>
       </div>
       <div class="info-panel">
-        <h3>Release Package Structure (135 Files)</h3>
-        <pre class="tree">VoxCard-RevA/
+        <h3>Release Package Structure (Rev B Archive)</h3>
+        <pre class="tree">VoxCard-RevB/
 ├── README.md · LICENSE (MIT) · NOTICE
 ├── MANIFEST.json                 # Full SHA-256 verification table
 ├── 01_ECAD_KiCad/
-│   ├── generate_ecad.py          # Reproducible KiCad 10 A* router
+│   ├── generate_ecad.py          # Rev B continuous octilinear router
+│   ├── pcb_quality_gate.py       # 10-rule SI/DFM + Gerber gate
 │   ├── voxcard_main/             # 4L .kicad_sch/.kicad_pcb + local libs
-│   │   ├── exports/gerbers/      # Ready-to-fab Gerbers &amp; Drill
+│   │   ├── exports/gerbers/      # Ready-to-fab Gerbers &amp; Drill (129 hits)
 │   │   └── voxcard_main_{bom,pnp}.csv
 │   └── voxdock/                  # 2L USB-C Magnetic Dock + Gerbers/BOM
 ├── 02_MCAD_STEP_STL_Source/
@@ -470,6 +547,7 @@
 │   └── structural_fea/exports/   # CalculiX .inp + 11.97× SF contour
 └── 04_Docs_and_Firmware/
     ├── ARCHITECTURE.md · ASSEMBLY_GUIDE.md · VERIFICATION_REPORT.md
+    ├── rev_a_baseline_gate.json · rev_b_quality_gate.json
     ├── FIRMWARE_ARCHITECTURE.md  # Dual-core nRF5340 Zephyr + Opus
     └── LAUNCH_VIDEO_PLAN.md      # 30s vertical film storyboard</pre>
       </div>
@@ -479,13 +557,13 @@
   <!-- LEGAL & CLEAN-ROOM NOTICE -->
   <footer id="notice">
     <div class="notice-box">
-      <strong>Independent Clean-Room Notice (Unbuilt Rev A):</strong>
+      <strong>Independent Clean-Room Notice (Unbuilt Rev B):</strong>
       VoxCard is an independent, clean-room open-source hardware concept inspired by ultra-slim magnetic AI voice recorders.
       This project is <strong>not affiliated with, endorsed by, or sponsored by Plaud Inc.</strong> or any commercial voice recorder vendor.
-      No proprietary schematics, CAD files, firmware binaries, or trademarks were used. Rev A is an <strong>unbuilt reference design</strong> verified via automated ECAD ERC/DRC, OpenCASCADE B-Rep/DFM, Ngspice 47, and CalculiX 2.24 FEA; physical prototype bring-up (RF VNA matching, acoustic tuning, and regulatory compliance) remains the responsibility of any manufacturer.
+      No proprietary schematics, CAD files, firmware binaries, or trademarks were used. Rev B is an <strong>unbuilt reference design</strong> verified via automated KiCad 10 ERC/DRC/Parity, 100/100 PCB SI &amp; Gerber Quality Gate, OpenCASCADE B-Rep/DFM, Ngspice 47, and CalculiX 2.24 FEA; physical prototype bring-up (RF VNA matching, acoustic tuning, and regulatory compliance) remains the responsibility of any manufacturer.
     </div>
     <div>
-      <strong>Layered Licensing:</strong> Original ECAD layouts, parametric Build123d scripts, STEP/STL assemblies, SPICE/FEA decks, and documentation are licensed under the <strong>MIT License</strong>. Referenced KiCad standard library symbols/footprints remain subject to <strong>CC BY-SA 4.0 + KiCad Library License Exception</strong>.
+      <strong>Layered Licensing &amp; Attribution:</strong> Original ECAD layouts, parametric Build123d scripts, STEP/STL assemblies, SPICE/FEA decks, verification scripts, and documentation are licensed under the <strong>MIT License</strong>. Referenced KiCad standard library symbols/footprints remain subject to <strong>CC BY-SA 4.0 + KiCad Library License Exception</strong>. Quantitative PCB routing/SI quality criteria in <code>scripts/pcb_quality_gate.py</code> are independently ported to native KiCad/Gerber with inspiration from <code>staystrongluo-eng/lceda-layout-skill</code> (v0.6.0).
     </div>
   </footer>
 </main>
@@ -814,10 +892,10 @@
   // =========================================================================
   const GALLERIES = {
     ecad: [
-      { img: "assets/voxcard_main_pcb_3d.png", title: "VoxCard Main 4-Layer 0.60 mm PCB", badge: "0 DRC · 0 Unconnected", desc: "37.0 × 48.0 mm ENIG FR-4 hosting nRF5340, nPM1300, 2× W25N04KW (1 GB), 2× ICS-41350 MEMS mics, LIS25BA VPU, and copper-free 2.4 GHz RF keepout." },
-      { img: "assets/voxdock_pcb_3d.png", title: "VoxDock 2-Layer 1.60 mm USB-C Dock PCB", badge: "0 DRC · 0 Unconnected", desc: "50.0 × 16.0 mm board with 16-pin USB-C (5.1 kΩ CC), USBLC6-2SC6 ESD, SMBJ5.0A surge TVS, AP2552 500 mA current-limit switch, and 4-pin spring pogo header." },
-      { img: "assets/voxcard_main_sch.svg", title: "VoxCard Main Schematic (KiCad 10 SVG)", badge: "0 ERC Errors/Warnings", desc: "Unified 1.8 V digital domain (zero level-shifting hazards) + dedicated 75 dB PSRR AVDD_1V8 analog microphone rail." },
-      { img: "assets/voxdock_sch.svg", title: "VoxDock Companion Schematic (KiCad 10 SVG)", badge: "0 ERC Errors/Warnings", desc: "Complete power-protection & high-speed USB 2.0 offload path for rapid 10-hour recording transfers." }
+      { img: "assets/voxcard_main_pcb_3d.png", title: "VoxCard Main 4-Layer 0.60 mm PCB (Rev B)", badge: "0 DRC · 100/100 SI Gate", desc: "37.0 × 48.0 mm ENIG FR-4 with zero-staircase 45° routing (198 segs), L18 return GND vias (≤0.94 mm), 2.4 GHz RF via fence, stitched outer GND pours, and 0 schematic-parity warnings." },
+      { img: "assets/voxdock_pcb_3d.png", title: "VoxDock 2-Layer 1.60 mm USB-C Dock PCB (Rev B)", badge: "0 DRC · 100/100 SI Gate", desc: "50.0 × 16.0 mm board (42 clean octilinear segments) with 16-pin USB-C (5.1 kΩ CC), USBLC6-2SC6 ESD, SMBJ5.0A surge TVS, AP2552 500 mA load switch, stitched GND pours, and 4-pin pogo header." },
+      { img: "assets/voxcard_main_sch.svg", title: "VoxCard Main Schematic (KiCad 10 SVG · Rev B)", badge: "0 ERC · 0 Parity Drift", desc: "100% pin-for-pin & footprint-verified schematic synced directly to PCB; unified 1.8 V digital domain + dedicated 75 dB PSRR AVDD_1V8 analog microphone rail." },
+      { img: "assets/voxdock_sch.svg", title: "VoxDock Companion Schematic (KiCad 10 SVG · Rev B)", badge: "0 ERC · 0 Parity Drift", desc: "100% parity-verified USB-C power-protection & high-speed USB 2.0 offload path for rapid audio transfers." }
     ],
     fea: [
       { img: "assets/voxcard_thermal_contour.png", title: "CalculiX 2.24 Steady-State Thermal FEA", badge: "T_max = 28.47 °C (+3.47 °C)", desc: "45,797 nodes / 23,266 C3D10 tetrahedra. Worst-case 0.65 W 500 mA charging heat injected at U2 nPM1300 TIM pad; spreads across 6061-T6 aluminum lid well below 43 °C skin comfort limit." },

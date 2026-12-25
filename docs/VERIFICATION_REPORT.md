@@ -1,23 +1,29 @@
-# VoxCard Rev A — Automated Engineering Verification Report
+# VoxCard Rev B — Automated Engineering Verification Report
 
 **Date**: 2026-12-25  
-**Toolchain**: Zero-License Open-Source Stack — KiCad `10.0.8`, Build123d `0.12.0` / OpenCASCADE `7.9.3.1.1`, Ngspice `47`, Gmsh `5.0.0`, CalculiX `2.24` (Native ARM64).  
+**Toolchain**: Zero-License Open-Source Stack — KiCad `10.0.8`, Build123d `0.12.0` / OpenCASCADE `7.9.3.1.1`, Ngspice `47`, Gmsh `5.0.0`, CalculiX `2.24` (Native ARM64), plus `scripts/pcb_quality_gate.py`.  
 **Integrity Standard**: `STRICT_REAL_SOLVE = True` (all metrics computed directly by native kernels; zero synthetic numbers).
 
 ---
 
-## 1. ECAD Verification (`kicad-cli 10.0.8`)
+## 1. ECAD Verification (`kicad-cli 10.0.8` + `pcb_quality_gate.py`)
 
-| Board | Layers & Thickness | Footprints / Nets / Tracks / Vias | ERC Errors / Warnings | DRC Violations | Unconnected Nets | Exports Verified |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`voxcard_main`** | 4L, `0.60 mm` (`37×48 mm`) | `31` / `160` / `882` / `75` | **`0` / `0`** (`erc_clean: true`) | **`0`** (`drc_clean: true`) | **`0`** | Gerbers, Drill, STEP, 3D PNG, Sch SVG, BOM/PnP CSV |
-| **`voxdock`** | 2L, `1.60 mm` (`50×16 mm`) | `12` / `45` / `161` / `11` | **`0` / `0`** (`erc_clean: true`) | **`0`** (`drc_clean: true`) | **`0`** | Gerbers, Drill, STEP, 3D PNG, Sch SVG, BOM/PnP CSV |
+| Board | Layers & Thickness | Footprints / Nets / Tracks / Vias | ERC Errors / Warnings | DRC Violations / Unconnected / Sch Parity | Quality Gate (`RT-11..34, L18, RF-01`) | Gerber/Drill Gate (`GBR-01`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`voxcard_main` (Rev B)** | 4L, `0.60 mm` (`37×48 mm`) | `31` / `160` / `198` / `125` | **`0` / `0`** (`erc_clean: true`) | **`0` / `0` / `0`** (`drc_clean: true`) | **`100.0 / 100`** (`0` issues) | **`PASS`** (`20` files, `129/129` drills) |
+| **`voxdock` (Rev B)** | 2L, `1.60 mm` (`50×16 mm`) | `12` / `45` / `42` / `21` | **`0` / `0`** (`erc_clean: true`) | **`0` / `0` / `0`** (`drc_clean: true`) | **`100.0 / 100`** (`0` issues) | **`PASS`** (`16` files, `27/27` drills) |
+
+### Rev A → Rev B Quantitative PCB Quality & SI Delta
+Measured with identical native KiCad S-expression + Gerber/Excellon rule criteria (`docs/rev_a_baseline_gate.json` vs `docs/rev_b_quality_gate.json`):
+- **`voxcard_main`**: Quality score **`0.0 → 100.0`**, total routing/SI issues **`1,136 → 0`** (`RT-11: 104→0`, `RT-11B: 12→0`, `RT-25: 490→0`, `RT-26: 467→0`, `RT-31: 31→0`, `L18: 32→0`), copper track segment count reduced **`882 → 198` (`-77.6%`)**, schematic-to-PCB parity warnings reduced **`62 → 0`**.
+- **`voxdock`**: Quality score **`0.0 → 100.0`**, total routing/SI issues **`167 → 0`** (`RT-11: 31→0`, `RT-25: 62→0`, `RT-26: 64→0`, `RT-31: 8→0`, `L18: 2→0`), track segment count reduced **`161 → 42` (`-73.9%`)**, schematic-to-PCB parity warnings reduced **`22 → 0`**.
 
 ### Key Electrical Audits Passed
-- Solid `In1.Cu` GND plane + `In2.Cu` `VDD_1V8` power pour with strict multi-layer RF copper keepout beneath `ANT1 (2450AT18D0100)`.
+- Solid `In1.Cu` GND reference plane + stitched outer `F.Cu` & `B.Cu` GND pours + `In2.Cu` `VDD_1V8` power pour, all strictly excluding the multi-layer copper-free RF keepout beneath `ANT1 (2450AT18D0100)` and flanked by a `<= 2.0 mm` pitch grounded RF boundary via fence.
+- Every signal layer-transition via is paired with a companion `L18` GND return stitching via within `<= 0.94 mm` (verifiably stitched across `>= 2` copper layers, `0` dangling vias).
 - Unified `1.8 V` digital signal domain (`nRF5340`, `2× W25N04KW`, `2× ICS-41350`, `LIS25BA`) — zero level-shifter or back-powering hazards.
 - Dual-layer ESD/surge protection (`USBLC6-2SC6` on both card & dock + `SMBJ5.0A` + `AP2552` `500 mA` current-limit switch on dock).
-- Self-contained project-local symbol (`*.kicad_sym` + `sym-lib-table`) and footprint (`*.pretty` + `fp-lib-table`) libraries.
+- Self-contained project-local symbol (`*.kicad_sym` + `sym-lib-table`) and footprint (`*.pretty` + `fp-lib-table`) libraries with `0` schematic-parity mismatches.
 
 ---
 

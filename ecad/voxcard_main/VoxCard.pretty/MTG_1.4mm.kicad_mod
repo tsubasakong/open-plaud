@@ -4,4 +4,5 @@
   (fp_rect (start -0.900 -0.900) (end 0.900 0.900) (stroke (width 0.10) (type solid)) (fill none) (layer "F.Fab"))
   (fp_rect (start -1.000 -1.000) (end 1.000 1.000) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
   (pad "" np_thru_hole circle (at 0.000 0.000) (size 1.400 1.400) (drill 1.400) (layers "*.Cu" "*.Mask"))
+  (attr board_only exclude_from_bom)
 )
