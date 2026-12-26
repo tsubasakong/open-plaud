@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-25T18:11:21+08:00"
+    "CreationDate": "2026-12-26T09:08:26+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -14,8 +14,8 @@
       "Revision": "rev?"
     },
     "Size": {
-      "X": 37.12,
-      "Y": 48.12
+      "X": 37.05,
+      "Y": 48.05
     },
     "LayerNumber": 6,
     "BoardThickness": 0.8,
@@ -24,21 +24,21 @@
   "DesignRules": [
     {
       "Layers": "Outer",
-      "PadToPad": 0.092,
-      "PadToTrack": 0.092,
-      "TrackToTrack": 0.092,
+      "PadToPad": 0.095,
+      "PadToTrack": 0.095,
+      "TrackToTrack": 0.095,
       "MinLineWidth": 0.1,
-      "TrackToRegion": 0.16,
-      "RegionToRegion": 0.16
+      "TrackToRegion": 0.12,
+      "RegionToRegion": 0.12
     },
     {
       "Layers": "Inner",
       "PadToPad": 0.0,
       "PadToTrack": 0.0,
-      "TrackToTrack": 0.092,
+      "TrackToTrack": 0.095,
       "MinLineWidth": 0.1,
-      "TrackToRegion": 0.14,
-      "RegionToRegion": 0.14
+      "TrackToRegion": 0.12,
+      "RegionToRegion": 0.12
     }
   ],
   "FilesAttributes": [
@@ -73,23 +73,8 @@
       "FilePolarity": "Positive"
     },
     {
-      "Path": "voxcard_main-F_Adhesive.gta",
-      "FileFunction": "Glue,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "voxcard_main-B_Adhesive.gba",
-      "FileFunction": "Glue,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
       "Path": "voxcard_main-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "voxcard_main-B_Paste.gbp",
-      "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
@@ -115,16 +100,6 @@
     {
       "Path": "voxcard_main-Edge_Cuts.gm1",
       "FileFunction": "Profile",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "voxcard_main-F_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "voxcard_main-B_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Bot",
       "FilePolarity": "Positive"
     }
   ],

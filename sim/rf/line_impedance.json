@@ -1,0 +1,28 @@
+{
+  "revision": "D",
+  "made_from": {
+    "files": [
+      "ecad/voxcard_main/voxcard_main.kicad_pcb",
+      "ecad/revd/rules.py",
+      "sim/rf/line_impedance.py"
+    ],
+    "sha256": "86a0aacab464f189b1a476c21d9cff24f2ebdb8a722e4b9fca0c5f837fc73386"
+  },
+  "line": {
+    "width": 0.15,
+    "height": 0.1,
+    "copper": 0.035,
+    "epsilon": 4.4,
+    "gap": 0.25
+  },
+  "ohm": {
+    "test: thin line in air, width twice its height; the Hammerstad-Jensen formula gives 89.0": 87.8,
+    "as drawn": 49.1,
+    "board material 4.0 instead of 4.4": 51.0,
+    "insulation 10 % thinner": 46.4,
+    "insulation 10 % thicker": 51.6,
+    "line etched 0.02 mm narrower": 52.4,
+    "line 0.02 mm wider": 46.3,
+    "Rev C's width, 0.19 mm": 43.7
+  }
+}

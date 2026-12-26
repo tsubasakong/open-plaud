@@ -1,0 +1,31 @@
+{
+  "revision": "D",
+  "made_from": {
+    "files": [
+      "ecad/voxcard_main/voxcard_main_bom.csv",
+      "sim/spice/buck_rails.cir",
+      "sim/spice/i2c_rise.cir",
+      "sim/spice/run.py"
+    ],
+    "sha256": "abf6ef685d84a5515131df896d34c1ee551f3f881e7499a64a569e61a67ce058"
+  },
+  "results": {
+    "1.8 V ripple, mV": 1.4,
+    "1.8 V coil peak, mA": 258,
+    "3.0 V ripple, mV": 1.16,
+    "3.0 V coil peak, mA": 233,
+    "bus rise time, ns": 179,
+    "ripple reaching the microphones, uV peak to peak": 8.9,
+    "in the recording, dBFS": -171,
+    "the microphone's own noise, dBFS": -90
+  },
+  "tests": {
+    "1.8 V supply: ripple under 10 mV": true,
+    "1.8 V supply: average within 2 %": true,
+    "3.0 V supply: ripple under 10 mV": true,
+    "3.0 V supply: average within 2 %": true,
+    "coils peak below half of 1.7 A, the lowest rating any seller lists": true,
+    "bus rises within 300 ns": true,
+    "supply noise at least 20 dB below the microphone's own": true
+  }
+}

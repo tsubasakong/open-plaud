@@ -1,0 +1,59 @@
+{
+  "revision": "D",
+  "made_from": {
+    "files": [
+      "ecad/revd/parts.py",
+      "ecad/revd/circuits.py",
+      "ecad/voxcard_main/voxcard_main.kicad_pcb",
+      "mcad/board_data.py",
+      "mcad/voxcard_assembly.py",
+      "sim/card_grid.py",
+      "sim/structural_fea/bending.py"
+    ],
+    "sha256": "1fc9bcfa8ce86a36966df0d783190ed9b54a8b960135be8d6deb5c84afe6486d"
+  },
+  "yield, N/mm2": {
+    "aluminium": 276.0,
+    "plastic": 90.0
+  },
+  "results": {
+    "bending, lid slides": {
+      "bends, mm": 0.57,
+      "stress in aluminium, N/mm2": 135,
+      "stress in plastic, N/mm2": 62.6,
+      "stays elastic up to, N": 144
+    },
+    "bending, lid as if glued": {
+      "bends, mm": 0.21,
+      "stress in aluminium, N/mm2": 48,
+      "stress in plastic, N/mm2": 33.0,
+      "stays elastic up to, N": 273
+    },
+    "bending, lid slides, coarser mesh": {
+      "bends, mm": 0.61,
+      "stress in aluminium, N/mm2": 149,
+      "stress in plastic, N/mm2": 74.0,
+      "stays elastic up to, N": 122
+    },
+    "thumb press, lid slides": {
+      "lid moves down, mm": 0.53,
+      "room above the battery, mm": 0.3,
+      "touches the battery at, N": 28,
+      "stress in lid, N/mm2": 181
+    },
+    "thumb press, lid as if glued": {
+      "lid moves down, mm": 0.33,
+      "room above the battery, mm": 0.3,
+      "touches the battery at, N": 45,
+      "stress in lid, N/mm2": 132
+    },
+    "dock pins, with support pad": {
+      "board bows up at the contacts, mm": 0.026,
+      "stress in board, N/mm2": 5
+    },
+    "dock pins, no support pad": {
+      "board bows up at the contacts, mm": 0.071,
+      "stress in board, N/mm2": 15
+    }
+  }
+}

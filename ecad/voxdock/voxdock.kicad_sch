@@ -1,610 +1,6398 @@
 (kicad_sch
-  (version 20231120)
-  (generator "voxcard_revc")
-  (generator_version "4.0-revc")
-  (uuid "fbb2eb2d-d547-5308-8c2d-c1e1c17094e9")
-  (paper "A1")
-  (title_block
-    (title "VoxDock Companion USB-C Dock Rev C (Real 16-Pin USB-C)")
-    (date "2026-12-25")
-    (rev "C")
-    (company "VoxCard Open Hardware (MIT / Clean-Room Unbuilt Proto-1 Rev C)")
-  )
-  (lib_symbols
-    (symbol "VoxDock:J1_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "J" (at 0 15.24 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "TYPE-C-31-M-12" (at 0 -15.24 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:USB_C_Receptacle_HRO_TYPE-C-31-M-12" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "J1_SYM_0_1"
-        (rectangle (start -12.70 12.70) (end 12.70 -12.70)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "J1_SYM_1_1"
-        (pin passive line (at -17.78 10.16 0) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "A1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 7.62 0) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "A4" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 5.08 0) (length 5.08)
-          (name "CC1" (effects (font (size 1.0 1.0))))
-          (number "A5" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 2.54 0) (length 5.08)
-          (name "USB_DP" (effects (font (size 1.0 1.0))))
-          (number "A6" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 0.00 0) (length 5.08)
-          (name "USB_DM" (effects (font (size 1.0 1.0))))
-          (number "A7" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 -2.54 0) (length 5.08)
-          (name "NC" (effects (font (size 1.0 1.0))))
-          (number "A8" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 -5.08 0) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "A9" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 -7.62 0) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "B1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -17.78 -10.16 0) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "B4" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 10.16 180) (length 5.08)
-          (name "CC2" (effects (font (size 1.0 1.0))))
-          (number "B5" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 7.62 180) (length 5.08)
-          (name "USB_DP" (effects (font (size 1.0 1.0))))
-          (number "B6" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 5.08 180) (length 5.08)
-          (name "USB_DM" (effects (font (size 1.0 1.0))))
-          (number "B7" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 2.54 180) (length 5.08)
-          (name "NC" (effects (font (size 1.0 1.0))))
-          (number "B8" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 0.00 180) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "B9" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 -2.54 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "SH" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 -5.08 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "A12" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 17.78 -7.62 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "B12" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:U1_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "USBLC6-2SC6" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:SOT-23-6" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "U1_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "U1_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "USB_DP" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -15.24 0.00 0) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -15.24 -2.54 0) (length 5.08)
-          (name "USB_DM" (effects (font (size 1.0 1.0))))
-          (number "3" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "USB_DM" (effects (font (size 1.0 1.0))))
-          (number "4" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 0.00 180) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "5" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 -2.54 180) (length 5.08)
-          (name "USB_DP" (effects (font (size 1.0 1.0))))
-          (number "6" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:U2_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "AP2552W6-7" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:SOT-23-6" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "U2_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "U2_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -15.24 0.00 0) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -15.24 -2.54 0) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "3" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "NC" (effects (font (size 1.0 1.0))))
-          (number "4" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 0.00 180) (length 5.08)
-          (name "ILIM_SET" (effects (font (size 1.0 1.0))))
-          (number "5" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 -2.54 180) (length 5.08)
-          (name "VBUS_5V" (effects (font (size 1.0 1.0))))
-          (number "6" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:J2_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "J" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "POGO_HDR_4P" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:PinHeader_1x04_P2.54mm_Vertical" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "J2_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "J2_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "VBUS_5V" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at -15.24 0.00 0) (length 5.08)
-          (name "USB_DM" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "USB_DP" (effects (font (size 1.0 1.0))))
-          (number "3" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 0.00 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "4" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:R1_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "R" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "5.1k" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "R1_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "R1_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "CC1" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:R2_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "R" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "5.1k" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "R2_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "R2_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "CC2" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:D1_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "D" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "SMBJ5.0A" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:D_SMB" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "D1_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "D1_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:C1_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "C" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "10uF" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "C1_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "C1_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "VBUS_IN" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:R3_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "R" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "43k" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "R3_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "R3_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "ILIM_SET" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:C2_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "C" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "10uF" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "C2_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "C2_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "VBUS_5V" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:R4_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "R" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "1.0k" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "R4_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "R4_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "VBUS_5V" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "LED_PWR_A" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-    (symbol "VoxDock:D2_SYM" (in_bom yes) (on_board yes)
-      (property "Reference" "D" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "LED_GRN" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "VoxDock:LED_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-      (symbol "D2_SYM_0_1"
-        (rectangle (start -10.16 5.08) (end 10.16 -5.08)
-          (stroke (width 0.254) (type default)) (fill (type background))
-        )
-      )
-      (symbol "D2_SYM_1_1"
-        (pin passive line (at -15.24 2.54 0) (length 5.08)
-          (name "GND" (effects (font (size 1.0 1.0))))
-          (number "1" (effects (font (size 1.0 1.0))))
-        )
-        (pin passive line (at 15.24 2.54 180) (length 5.08)
-          (name "LED_PWR_A" (effects (font (size 1.0 1.0))))
-          (number "2" (effects (font (size 1.0 1.0))))
-        )
-      )
-    )
-  )
-  (symbol (lib_id "VoxDock:J1_SYM") (at 76.20 106.68 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "2cb9742f-388a-58df-8e9b-31bb2e78c39b")
-    (property "Reference" "J1" (at 76.20 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "TYPE-C-31-M-12" (at 76.20 121.92 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:USB_C_Receptacle_HRO_TYPE-C-31-M-12" (at 76.20 106.68 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 76.20 106.68 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "A1" (uuid "a8df56c6-b085-51c9-99d5-e95e410b93ad"))
-    (pin "A4" (uuid "e3be7f0b-e6dc-5bb4-9db4-606521028e41"))
-    (pin "A5" (uuid "710b1a89-3626-5b0e-ad23-26d4faea71a3"))
-    (pin "A6" (uuid "439b0065-a783-5276-a853-d87dcc791f60"))
-    (pin "A7" (uuid "9f753292-050d-5b16-804a-ceb39771e774"))
-    (pin "A8" (uuid "cc15ca57-aa6e-513b-b28c-c246e29f6001"))
-    (pin "A9" (uuid "695cde3b-a24a-5331-b7ae-9ac6a0bda83a"))
-    (pin "B1" (uuid "57e5fd7d-e705-5ebe-9d8e-77806a194745"))
-    (pin "B4" (uuid "457ea0a0-f3d7-5244-b473-a75cbd858caf"))
-    (pin "B5" (uuid "48adef71-f95d-5e59-b809-7954cb19e5c0"))
-    (pin "B6" (uuid "99ac70f9-8640-530b-9dd5-6973f206018f"))
-    (pin "B7" (uuid "ed4abfcf-3f54-54b6-a30c-59957bfae0ca"))
-    (pin "B8" (uuid "047ac699-dd19-54ef-9bd3-9828e06688d7"))
-    (pin "B9" (uuid "5cfaaa73-f0a3-51d2-a8e9-4934da8aabbc"))
-    (pin "SH" (uuid "e1a2e50d-5dcb-53f6-888f-0afb064114db"))
-    (pin "A12" (uuid "8e743ced-408e-573a-ad2d-bdbb872f70b6"))
-    (pin "B12" (uuid "226ed2f6-7d47-5ca9-bb17-760d254ab985"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "J1") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:U1_SYM") (at 177.80 99.06 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "ce3176e0-2c84-5472-9c33-49874cda62e4")
-    (property "Reference" "U1" (at 177.80 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "USBLC6-2SC6" (at 177.80 106.68 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:SOT-23-6" (at 177.80 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 177.80 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "f3e97e0d-dc5a-5f37-a951-c2aebafdafe1"))
-    (pin "2" (uuid "660fc03b-1c25-52a1-bbd7-56a9a4b838e1"))
-    (pin "3" (uuid "a2d6473d-0dc9-56bc-9c99-7afbda2c3758"))
-    (pin "4" (uuid "0816d1d5-ad86-5544-82ea-2fe53614467e"))
-    (pin "5" (uuid "3814f117-5ee8-5ac1-ac75-133256e861e2"))
-    (pin "6" (uuid "dfa981a7-f52c-516f-9189-339f6110921b"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "U1") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:U2_SYM") (at 279.40 99.06 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "0c874af9-4c4b-5636-8b8f-c23c43674824")
-    (property "Reference" "U2" (at 279.40 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "AP2552W6-7" (at 279.40 106.68 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:SOT-23-6" (at 279.40 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 279.40 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "7bb22e40-550d-5a06-9227-5fa618e4c424"))
-    (pin "2" (uuid "4d844e3d-8a2e-5f19-8c1c-579d3911bcdc"))
-    (pin "3" (uuid "ad35f410-2d35-5a17-9f4a-dec7add8097e"))
-    (pin "4" (uuid "8c8731ce-2568-5ef0-8171-fb3c58c4b022"))
-    (pin "5" (uuid "4c109de3-ded7-5513-8bfb-1043bb4faaea"))
-    (pin "6" (uuid "7367fea6-fbdd-5ef4-99f2-f162e6c200eb"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "U2") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:J2_SYM") (at 381.00 99.06 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "f042c4b0-ead1-5ede-810a-4c55651b9340")
-    (property "Reference" "J2" (at 381.00 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "POGO_HDR_4P" (at 381.00 106.68 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:PinHeader_1x04_P2.54mm_Vertical" (at 381.00 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 381.00 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "270b5ddb-a868-5b0e-9d02-701a2fd961cc"))
-    (pin "2" (uuid "1e8e6f13-0520-5784-a975-1fd991cd5a36"))
-    (pin "3" (uuid "85d889e4-e251-5fb4-a255-a9d07e58802b"))
-    (pin "4" (uuid "40b08b81-9538-5745-97dd-16e6532c78e3"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "J2") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:R1_SYM") (at 482.60 99.06 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "46538128-8e46-5b29-adc9-5cb189e0055c")
-    (property "Reference" "R1" (at 482.60 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "5.1k" (at 482.60 106.68 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:R_0603_1608Metric" (at 482.60 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 482.60 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "3ba4a6cb-10bc-5991-8ac9-5694a29157e9"))
-    (pin "2" (uuid "95f255cf-d0d4-51a9-88b5-5284a20bd495"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "R1") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:R2_SYM") (at 584.20 99.06 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "2a90d428-7f19-5218-ac2c-a4cc5bea567f")
-    (property "Reference" "R2" (at 584.20 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "5.1k" (at 584.20 106.68 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:R_0603_1608Metric" (at 584.20 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 584.20 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "7613d039-c89d-573d-9b23-ddb2f6903fb7"))
-    (pin "2" (uuid "7559ff84-c6c5-5011-b1c4-9f09fb9d101d"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "R2") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:D1_SYM") (at 685.80 99.06 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "866f44f9-b06e-586e-815d-58a5f89262c8")
-    (property "Reference" "D1" (at 685.80 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "SMBJ5.0A" (at 685.80 106.68 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:D_SMB" (at 685.80 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 685.80 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "a260abe4-c3b9-5262-a954-0a6639768379"))
-    (pin "2" (uuid "cae8e7db-ccdf-5f42-8fd9-d08ca595204d"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "D1") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:C1_SYM") (at 787.40 99.06 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "eecacc3a-efa7-5f20-b359-e9d37fcc6ec7")
-    (property "Reference" "C1" (at 787.40 91.44 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "10uF" (at 787.40 106.68 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:C_0603_1608Metric" (at 787.40 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 787.40 99.06 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "2893f5f1-0bff-5703-a94a-7cfa97a0b0ea"))
-    (pin "2" (uuid "66abd899-eeb3-5fef-87db-6dde55aecc34"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "C1") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:R3_SYM") (at 76.20 165.10 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "45a2bcec-e400-585e-9806-1f961ccd3bb5")
-    (property "Reference" "R3" (at 76.20 157.48 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "43k" (at 76.20 172.72 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:R_0603_1608Metric" (at 76.20 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 76.20 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "def0d722-36d0-50f7-aed8-9f034e5d5bf9"))
-    (pin "2" (uuid "21c17e97-f80a-5404-9ab5-82b15887846f"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "R3") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:C2_SYM") (at 177.80 165.10 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "adc1c224-369f-586a-a48e-1964f99da86b")
-    (property "Reference" "C2" (at 177.80 157.48 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "10uF" (at 177.80 172.72 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:C_0603_1608Metric" (at 177.80 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 177.80 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "d92b2a6c-8f79-5a73-9819-06e452e1107a"))
-    (pin "2" (uuid "e265195a-002b-5415-9fc6-e8af8ae35019"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "C2") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:R4_SYM") (at 279.40 165.10 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "009b6822-24c7-5207-bc8a-fa81d9b554f1")
-    (property "Reference" "R4" (at 279.40 157.48 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "1.0k" (at 279.40 172.72 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:R_0603_1608Metric" (at 279.40 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 279.40 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "d76caa0d-fde0-51c7-9530-8795b723f9cc"))
-    (pin "2" (uuid "0586c1d4-3727-5bdc-87ef-e703355dac2a"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "R4") (unit 1))))
-  )
-  (symbol (lib_id "VoxDock:D2_SYM") (at 381.00 165.10 0) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (uuid "75b800ea-8d47-51be-a663-d0673f35c0bc")
-    (property "Reference" "D2" (at 381.00 157.48 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "LED_GRN" (at 381.00 172.72 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "VoxDock:LED_0603_1608Metric" (at 381.00 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 381.00 165.10 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "d718ee91-478a-51fe-aa2a-8840b6ee8500"))
-    (pin "2" (uuid "c9681c58-8026-590e-8ff4-e6c45b9e6623"))
-    (instances (project "voxdock" (path "/fbb2eb2d-d547-5308-8c2d-c1e1c17094e9" (reference "D2") (unit 1))))
-  )
-  (wire (pts (xy 58.42 96.52) (xy 48.26 96.52)) (stroke (width 0) (type default)) (uuid "5bf8a64f-b6dd-5d8d-9c1d-3f0ed2ac1279"))
-  (wire (pts (xy 58.42 99.06) (xy 48.26 99.06)) (stroke (width 0) (type default)) (uuid "730eb1cb-ff81-5740-a4d1-1860876ca87e"))
-  (wire (pts (xy 58.42 101.60) (xy 48.26 101.60)) (stroke (width 0) (type default)) (uuid "545e2f67-4690-5e1b-8ef6-6cfcc8a83754"))
-  (wire (pts (xy 58.42 104.14) (xy 48.26 104.14)) (stroke (width 0) (type default)) (uuid "ca97dfc7-5a62-5afd-a651-7a3d5226d0e6"))
-  (wire (pts (xy 58.42 106.68) (xy 48.26 106.68)) (stroke (width 0) (type default)) (uuid "6a3ce9ba-b94a-5434-9565-1d692fe93636"))
-  (wire (pts (xy 58.42 111.76) (xy 48.26 111.76)) (stroke (width 0) (type default)) (uuid "8b52b01a-6f8a-56f1-a46e-bd78069f412a"))
-  (wire (pts (xy 58.42 114.30) (xy 48.26 114.30)) (stroke (width 0) (type default)) (uuid "819b0a93-d363-5722-a690-32f6c6a830d4"))
-  (wire (pts (xy 58.42 116.84) (xy 48.26 116.84)) (stroke (width 0) (type default)) (uuid "2cbc41f1-5ba2-5ebe-a9a5-f8fa0f594c38"))
-  (wire (pts (xy 93.98 96.52) (xy 104.14 96.52)) (stroke (width 0) (type default)) (uuid "7bdaca3c-2004-51f7-be76-8036a83957b6"))
-  (wire (pts (xy 93.98 99.06) (xy 104.14 99.06)) (stroke (width 0) (type default)) (uuid "e5fb7a8b-2761-5525-b696-fa71a7e49a38"))
-  (wire (pts (xy 93.98 101.60) (xy 104.14 101.60)) (stroke (width 0) (type default)) (uuid "a7b74f9e-ab0d-5c1e-ad21-e797b316a4d5"))
-  (wire (pts (xy 93.98 106.68) (xy 104.14 106.68)) (stroke (width 0) (type default)) (uuid "99690830-6558-5729-ab47-8f2ce0ca2a31"))
-  (wire (pts (xy 93.98 109.22) (xy 104.14 109.22)) (stroke (width 0) (type default)) (uuid "68c096e7-7e14-5c5f-bd67-3fd338b5a3ab"))
-  (wire (pts (xy 93.98 111.76) (xy 104.14 111.76)) (stroke (width 0) (type default)) (uuid "44de32da-00ab-529d-8109-a79e57f41619"))
-  (wire (pts (xy 93.98 114.30) (xy 104.14 114.30)) (stroke (width 0) (type default)) (uuid "095fa8b2-8533-5faf-bc19-23e70f02f31a"))
-  (wire (pts (xy 162.56 96.52) (xy 152.40 96.52)) (stroke (width 0) (type default)) (uuid "a090217e-2c99-5226-af94-21183d2d835f"))
-  (wire (pts (xy 162.56 99.06) (xy 152.40 99.06)) (stroke (width 0) (type default)) (uuid "a65eb03c-f4ed-5589-9609-1a99e0b57cca"))
-  (wire (pts (xy 162.56 101.60) (xy 152.40 101.60)) (stroke (width 0) (type default)) (uuid "0c1c08da-b419-510e-a084-5d39e8af43bc"))
-  (wire (pts (xy 193.04 96.52) (xy 203.20 96.52)) (stroke (width 0) (type default)) (uuid "e47bd9ff-2b43-57c6-96d4-5fc5205a22a5"))
-  (wire (pts (xy 193.04 99.06) (xy 203.20 99.06)) (stroke (width 0) (type default)) (uuid "043b89a9-878a-5d08-beac-2e2f101ff26c"))
-  (wire (pts (xy 193.04 101.60) (xy 203.20 101.60)) (stroke (width 0) (type default)) (uuid "26babc11-08bd-58a4-811b-a042a40e15c7"))
-  (wire (pts (xy 264.16 96.52) (xy 254.00 96.52)) (stroke (width 0) (type default)) (uuid "ba91da65-4ec1-595c-b384-895e562e836e"))
-  (wire (pts (xy 264.16 99.06) (xy 254.00 99.06)) (stroke (width 0) (type default)) (uuid "f2c46ba3-c326-5df4-b44f-ae8b161e3a66"))
-  (wire (pts (xy 264.16 101.60) (xy 254.00 101.60)) (stroke (width 0) (type default)) (uuid "98ddbd8b-0183-5c96-a284-22c836d20a74"))
-  (wire (pts (xy 294.64 99.06) (xy 304.80 99.06)) (stroke (width 0) (type default)) (uuid "7a0da4e2-6e88-5dd6-a367-9dff82bd8408"))
-  (wire (pts (xy 294.64 101.60) (xy 304.80 101.60)) (stroke (width 0) (type default)) (uuid "70c919a8-27fd-53ff-a42c-2a99cb2e2bfb"))
-  (wire (pts (xy 365.76 96.52) (xy 355.60 96.52)) (stroke (width 0) (type default)) (uuid "5cdafc88-25ae-5c1a-bb06-3304c7cd3bd1"))
-  (wire (pts (xy 365.76 99.06) (xy 355.60 99.06)) (stroke (width 0) (type default)) (uuid "22db3e0b-15fe-50bb-99bb-df6f57833ce5"))
-  (wire (pts (xy 396.24 96.52) (xy 406.40 96.52)) (stroke (width 0) (type default)) (uuid "fc00eea6-8499-5456-944c-4a22823cbea7"))
-  (wire (pts (xy 396.24 99.06) (xy 406.40 99.06)) (stroke (width 0) (type default)) (uuid "8f08fb39-267d-5268-af6b-be8fe69abf03"))
-  (wire (pts (xy 467.36 96.52) (xy 457.20 96.52)) (stroke (width 0) (type default)) (uuid "62083620-aadc-5b1a-97a5-909ef29b23a2"))
-  (wire (pts (xy 497.84 96.52) (xy 508.00 96.52)) (stroke (width 0) (type default)) (uuid "94d9466e-f772-59ea-a472-4453c127b4c1"))
-  (wire (pts (xy 568.96 96.52) (xy 558.80 96.52)) (stroke (width 0) (type default)) (uuid "f77491bd-3922-5018-8231-a5b282038d6d"))
-  (wire (pts (xy 599.44 96.52) (xy 609.60 96.52)) (stroke (width 0) (type default)) (uuid "875a1cc5-3a40-5788-9c25-0a268fabe1f6"))
-  (wire (pts (xy 670.56 96.52) (xy 660.40 96.52)) (stroke (width 0) (type default)) (uuid "8e836a32-dacb-57e2-8ab0-a4fb1fde691b"))
-  (wire (pts (xy 701.04 96.52) (xy 711.20 96.52)) (stroke (width 0) (type default)) (uuid "b3e6bc12-5a65-5b77-8d0d-1aaa7217a11a"))
-  (wire (pts (xy 772.16 96.52) (xy 762.00 96.52)) (stroke (width 0) (type default)) (uuid "49f5db0a-18be-5dfd-819e-9e424cc03721"))
-  (wire (pts (xy 802.64 96.52) (xy 812.80 96.52)) (stroke (width 0) (type default)) (uuid "3a719534-dd84-5a32-88e2-22bb8fc85538"))
-  (wire (pts (xy 60.96 162.56) (xy 50.80 162.56)) (stroke (width 0) (type default)) (uuid "5cc411a7-9184-577a-a413-dbcc191dcf95"))
-  (wire (pts (xy 91.44 162.56) (xy 101.60 162.56)) (stroke (width 0) (type default)) (uuid "f436b57b-2827-57a4-a090-564531d080ac"))
-  (wire (pts (xy 162.56 162.56) (xy 152.40 162.56)) (stroke (width 0) (type default)) (uuid "9cb5a675-0cb5-5c81-ae3e-462f4634cc3b"))
-  (wire (pts (xy 193.04 162.56) (xy 203.20 162.56)) (stroke (width 0) (type default)) (uuid "8e21b5ea-ca44-5ee9-9277-77863c6affbc"))
-  (wire (pts (xy 264.16 162.56) (xy 254.00 162.56)) (stroke (width 0) (type default)) (uuid "86415c68-d620-5a7d-a2e6-701496a68861"))
-  (wire (pts (xy 294.64 162.56) (xy 304.80 162.56)) (stroke (width 0) (type default)) (uuid "78bf7e7c-0ac1-57dc-bd09-a720d6fc0515"))
-  (wire (pts (xy 365.76 162.56) (xy 355.60 162.56)) (stroke (width 0) (type default)) (uuid "59693cb8-8a1f-53b5-9fa1-dd98d020d954"))
-  (wire (pts (xy 396.24 162.56) (xy 406.40 162.56)) (stroke (width 0) (type default)) (uuid "74848663-2a11-573a-8f0c-8c9dc9dbf288"))
-  (global_label "GND" (shape passive) (at 48.26 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "68aaf650-79ca-5d9c-8132-33e67a31197b"))
-  (global_label "VBUS_IN" (shape passive) (at 48.26 99.06 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "df428399-2756-504f-b650-4c6e657f7042"))
-  (global_label "CC1" (shape passive) (at 48.26 101.60 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2e0f44d8-2e9e-59ee-9871-45499ba24c37"))
-  (global_label "USB_DP" (shape passive) (at 48.26 104.14 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "62521a6f-af7e-51ea-9628-cd961db6133f"))
-  (global_label "USB_DM" (shape passive) (at 48.26 106.68 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "f81f9e1c-9763-5a67-83bc-ed4ff33f83d0"))
-  (global_label "VBUS_IN" (shape passive) (at 48.26 111.76 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "da8f7aad-544b-5856-b056-8bea82fb9652"))
-  (global_label "GND" (shape passive) (at 48.26 114.30 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "d73b501a-4359-5b69-866b-28df6c7ac919"))
-  (global_label "VBUS_IN" (shape passive) (at 48.26 116.84 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "177e753c-daa6-5d39-a380-6a1135c94713"))
-  (global_label "CC2" (shape passive) (at 104.14 96.52 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "a7bbeb85-ab09-5236-97db-2f997e183954"))
-  (global_label "USB_DP" (shape passive) (at 104.14 99.06 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "eb4e6c8c-30be-50ff-a72c-38dfc4a1b549"))
-  (global_label "USB_DM" (shape passive) (at 104.14 101.60 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "24c57263-8955-5eb0-a43f-2c2c4771231e"))
-  (global_label "VBUS_IN" (shape passive) (at 104.14 106.68 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "2ef8dcf4-9e1d-5cd9-97d1-02f1a1ef1324"))
-  (global_label "GND" (shape passive) (at 104.14 109.22 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "776845ae-bac6-5fd5-883a-24e3accf97e8"))
-  (global_label "GND" (shape passive) (at 104.14 111.76 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "5e3e6a05-0c50-5afd-bcdc-3ae16d77e08e"))
-  (global_label "GND" (shape passive) (at 104.14 114.30 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "32bcec8c-19f8-573a-b7f2-6c0402a95270"))
-  (global_label "USB_DP" (shape passive) (at 152.40 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2d8c5685-bdfe-5503-a9ae-78fd3977d6c0"))
-  (global_label "GND" (shape passive) (at 152.40 99.06 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "cbd62424-3e42-5786-985d-f72d51641d7c"))
-  (global_label "USB_DM" (shape passive) (at 152.40 101.60 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "0737bd87-54c0-5492-970a-04122a1d98ad"))
-  (global_label "USB_DM" (shape passive) (at 203.20 96.52 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "de5a304e-5dc1-5d24-ab87-082f17e6d442"))
-  (global_label "VBUS_IN" (shape passive) (at 203.20 99.06 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "ba8b821f-e234-54fe-9057-121a3fef7c1f"))
-  (global_label "USB_DP" (shape passive) (at 203.20 101.60 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "67ef743e-f3b1-5d96-a577-3ea44be5e07d"))
-  (global_label "VBUS_IN" (shape passive) (at 254.00 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "771e8ca4-b3b3-5565-b9d1-98c49aa621bc"))
-  (global_label "GND" (shape passive) (at 254.00 99.06 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "4722d27c-7394-5b6b-8b81-5e101975cfd4"))
-  (global_label "GND" (shape passive) (at 254.00 101.60 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "a86ee485-b66e-57a5-9f4f-0b7c316186bc"))
-  (global_label "ILIM_SET" (shape passive) (at 304.80 99.06 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "837aa731-b515-5f55-9b2a-899e8454ed91"))
-  (global_label "VBUS_5V" (shape passive) (at 304.80 101.60 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "a27284f4-db06-51cb-a889-cbfb7e8f4fd2"))
-  (global_label "VBUS_5V" (shape passive) (at 355.60 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "ed5b8ca7-e33b-58a0-b536-385bbdf421c8"))
-  (global_label "USB_DM" (shape passive) (at 355.60 99.06 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "9d3aabcd-c5ae-574a-96da-fad63d7b96ec"))
-  (global_label "USB_DP" (shape passive) (at 406.40 96.52 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "8b007e2e-7474-5203-987a-a80e6194f32c"))
-  (global_label "GND" (shape passive) (at 406.40 99.06 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "95330e08-dcd8-52ae-892f-496fc7f119c4"))
-  (global_label "CC1" (shape passive) (at 457.20 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "4ad2d5f4-6efc-5fde-9439-cb43572f085e"))
-  (global_label "GND" (shape passive) (at 508.00 96.52 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "1f0a0a64-0983-506a-afb0-aa77249b751c"))
-  (global_label "CC2" (shape passive) (at 558.80 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "d0307ed7-2ad1-53c4-a1c5-818eb4692692"))
-  (global_label "GND" (shape passive) (at 609.60 96.52 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "d6e7ec2b-3f19-50a1-82bf-ce7501aeea99"))
-  (global_label "VBUS_IN" (shape passive) (at 660.40 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "24468528-0008-5c45-9b5d-8b72551bc545"))
-  (global_label "GND" (shape passive) (at 711.20 96.52 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "36f5b0f1-63e3-5470-911b-31dc91b20294"))
-  (global_label "VBUS_IN" (shape passive) (at 762.00 96.52 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "68fb5fe8-5fa3-58c5-982f-d6dd22374011"))
-  (global_label "GND" (shape passive) (at 812.80 96.52 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "f8b0704b-9a4b-5465-8837-9bfe87c39bd5"))
-  (global_label "ILIM_SET" (shape passive) (at 50.80 162.56 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "65a0efdc-6e9b-5c3c-bef7-e8da13631e1e"))
-  (global_label "GND" (shape passive) (at 101.60 162.56 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "babbd044-a91a-5e23-88a2-2f5c67dd4b2c"))
-  (global_label "VBUS_5V" (shape passive) (at 152.40 162.56 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "61888533-ccff-58b3-9ef6-40dadb29a749"))
-  (global_label "GND" (shape passive) (at 203.20 162.56 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "807c0fb6-0ee9-51ff-a38a-c4fcf0729db8"))
-  (global_label "VBUS_5V" (shape passive) (at 254.00 162.56 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "d05254f8-4b18-50a5-a008-238209971748"))
-  (global_label "LED_PWR_A" (shape passive) (at 304.80 162.56 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "c9451121-1260-5b4a-a21e-a5ec792124f2"))
-  (global_label "GND" (shape passive) (at 355.60 162.56 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "3102f74b-6a97-52be-99f7-7b134183019c"))
-  (global_label "LED_PWR_A" (shape passive) (at 406.40 162.56 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "d233e2a5-0b8f-5479-911b-6a25d57f3f0c"))
-  (no_connect (at 58.42 109.22) (uuid "4e060cac-8055-5ebc-a5de-1836f2450b4f"))
-  (no_connect (at 93.98 104.14) (uuid "6aad9a12-159d-54e5-9d66-fa26b50d476d"))
-  (no_connect (at 294.64 96.52) (uuid "a1771a3a-79da-5037-b658-b946e6afbfa7"))
-  (sheet_instances
-    (path "/" (page "1"))
-  )
+	(version 20260306)
+	(generator "voxcard_revd")
+	(generator_version "10.0")
+	(uuid "0550bcb8-481f-5a61-85c4-8b9ad70cb6a4")
+	(paper "A3")
+	(title_block
+		(title "VoxDock")
+		(date "2026-12-26")
+		(rev "D")
+		(company "VoxCard open hardware")
+	)
+	(lib_symbols
+		(symbol "VoxDock:AP2552W6-7"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -8.89 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AP2552W6-7"
+				(at -8.89 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "VoxDock:SOT-23-6"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP255x.pdf"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Adjustable current-limit USB power switch, SOT-23-6"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AP2552W6-7_0_1"
+				(rectangle
+					(start -8.89 5.08)
+					(end 8.89 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "AP2552W6-7_1_1"
+				(pin power_in line
+					(at -11.43 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -11.43 0 0)
+					(length 2.54)
+					(name "~{EN}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -11.43 -2.54 0)
+					(length 2.54)
+					(name "ILIM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 11.43 2.54 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 11.43 0 180)
+					(length 2.54)
+					(name "~{FAULT}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 11.43 -2.54 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "VoxDock:C_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.254 1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Small"
+				(at 0.254 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor, small symbol"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "capacitor cap"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508)
+						(xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.508)
+						(xy 1.524 -0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:DOCK_PINS"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at -6.35 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "DOCK_PINS"
+				(at -6.35 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "VoxDock:MillMax_0908_4P_2.54mm"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Four Mill-Max 0908-1 spring pins"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DOCK_PINS_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "DOCK_PINS_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -8.89 -5.08 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "VoxDock:D_TVS_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_TVS_Small"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bidirectional transient-voltage-suppression diode, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode TVS thyrector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_TVS_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.016)
+						(xy -1.27 -1.016)
+						(xy 1.27 1.016)
+						(xy 1.27 -1.016)
+						(xy -1.27 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0)
+						(xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.016)
+						(xy 0 1.016)
+						(xy 0 -1.016)
+						(xy -0.508 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_TVS_Small_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:Fiducial"
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "FID"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fiducial"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fiducial Marker"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fiducial marker"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Fiducial*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fiducial_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:LED_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at -1.27 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "LED_Small"
+				(at -4.445 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Light emitting diode, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED diode light-emitting-diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_Small_0_1"
+				(polyline
+					(pts
+						(xy -0.762 -1.016)
+						(xy -0.762 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.762)
+						(xy -0.508 1.27)
+						(xy -0.254 1.27)
+						(xy -0.508 1.27)
+						(xy -0.508 1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.27)
+						(xy 0 1.778)
+						(xy 0.254 1.778)
+						(xy 0 1.778)
+						(xy 0 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.016)
+						(xy -0.762 0)
+						(xy 0.762 1.016)
+						(xy 0.762 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0)
+						(xy -0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_Small_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.778)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.778)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -1.016 1.905)
+						(xy 0 2.54)
+						(xy 1.016 1.905)
+						(xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:R_Small_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0.762 0.508 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "R_Small_US"
+				(at 0.762 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, small US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "r resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Small_US_1_1"
+				(polyline
+					(pts
+						(xy 0 1.524)
+						(xy 1.016 1.143)
+						(xy 0 0.762)
+						(xy -1.016 0.381)
+						(xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 1.016 -0.381)
+						(xy 0 -0.762)
+						(xy -1.016 -1.143)
+						(xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:USBLC6-2SC6"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0.635 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "USBLC6-2SC6"
+				(at 0.635 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+				(at 1.27 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+				(at 1.27 -8.255 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "usb ethernet video"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USBLC6-2SC6_0_0"
+				(circle
+					(center -1.524 0)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -0.508 2.032)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -0.508 -4.572)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0.508 2.032)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0.508 -4.572)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.524 -2.54)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USBLC6-2SC6_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54)
+						(xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 0.508)
+						(xy -1.016 0.508)
+						(xy -1.524 1.524)
+						(xy -2.032 0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -3.048)
+						(xy -1.016 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.524)
+						(xy -2.032 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -4.064)
+						(xy -2.032 -4.064)
+						(xy -1.524 -3.048)
+						(xy -1.016 -4.064)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 -1.143)
+						(xy -0.508 -0.762)
+						(xy 0.508 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy -0.508 2.032)
+						(xy 0.508 2.032)
+						(xy 0 1.524)
+						(xy 0 -4.064)
+						(xy -0.508 -4.572)
+						(xy 0.508 -4.572)
+						(xy 0 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 -1.778)
+						(xy -0.508 -1.778)
+						(xy 0 -0.762)
+						(xy 0.508 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.524)
+						(xy 2.032 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -3.048)
+						(xy 2.032 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.032 0.508)
+						(xy 1.016 0.508)
+						(xy 1.524 1.524)
+						(xy 2.032 0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.032 -4.064)
+						(xy 1.016 -4.064)
+						(xy 1.524 -3.048)
+						(xy 2.032 -4.064)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USBLC6-2SC6_1_1"
+				(rectangle
+					(start -2.54 2.794)
+					(end 2.54 -5.334)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 2.032)
+						(xy -1.524 2.032)
+						(xy -1.524 -4.572)
+						(xy -0.508 -4.572)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 -4.572)
+						(xy 1.524 -4.572)
+						(xy 1.524 2.032)
+						(xy 0.508 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "I/O1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 2.54)
+					(name "I/O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "I/O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "I/O1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "VoxDock:USB_C_Receptacle_USB2.0_16P"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 22.225 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "USB_C_Receptacle_USB2.0_16P"
+				(at 0 19.685 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 3.81 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+				(at 3.81 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "usb universal serial bus type-C USB2.0"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "USB*C*Receptacle*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_USB2.0_16P_0_0"
+				(rectangle
+					(start -0.254 -17.78)
+					(end 0.254 -16.764)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 15.494)
+					(end 9.144 14.986)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 10.414)
+					(end 9.144 9.906)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 7.874)
+					(end 9.144 7.366)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 2.794)
+					(end 9.144 2.286)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 0.254)
+					(end 9.144 -0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -2.286)
+					(end 9.144 -2.794)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -4.826)
+					(end 9.144 -5.334)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -12.446)
+					(end 9.144 -12.954)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -14.986)
+					(end 9.144 -15.494)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_USB2.0_16P_0_1"
+				(rectangle
+					(start -10.16 17.78)
+					(end 10.16 -17.78)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -8.89 -3.81)
+						(xy -8.89 3.81)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -7.62 -3.81)
+					(end -6.35 3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -7.62 3.81)
+					(mid -6.985 4.4423)
+					(end -6.35 3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -7.62 3.81)
+					(mid -6.985 4.4423)
+					(end -6.35 3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -8.89 3.81)
+					(mid -6.985 5.7067)
+					(end -5.08 3.81)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -5.08 -3.81)
+					(mid -6.985 -5.7067)
+					(end -8.89 -3.81)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -3.81)
+					(mid -6.985 -4.4423)
+					(end -7.62 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -3.81)
+					(mid -6.985 -4.4423)
+					(end -7.62 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 3.81)
+						(xy -5.08 -3.81)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.54 1.143)
+					(radius 0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 4.318)
+						(xy 0 6.858)
+						(xy 1.27 4.318)
+						(xy -1.27 4.318)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.032)
+						(xy 2.54 0.508)
+						(xy 2.54 1.778)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.302)
+						(xy -2.54 -0.762)
+						(xy -2.54 0.508)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.842)
+						(xy 0 4.318)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -5.842)
+					(radius 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 1.905 1.778)
+					(end 3.175 3.048)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_USB2.0_16P_1_1"
+				(pin passive line
+					(at 0 -22.86 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 15.24 180)
+					(length 5.08)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 10.16 180)
+					(length 5.08)
+					(name "CC1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -2.54 180)
+					(length 5.08)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 2.54 180)
+					(length 5.08)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -12.7 180)
+					(length 5.08)
+					(name "SBU1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 15.24 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -22.86 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -22.86 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 15.24 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(name "CC2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -5.08 180)
+					(length 5.08)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 0 180)
+					(length 5.08)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -15.24 180)
+					(length 5.08)
+					(name "SBU2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 15.24 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -22.86 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -22.86 90)
+					(length 5.08)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:USB_C_Receptacle_USB2.0_16P")
+		(at 101.6 127 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "01e3063d-cdc5-5560-aee8-b3bffd7f3896")
+		(property "Reference" "J1"
+			(at 101.6 102.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TYPE-C-31-M-12"
+			(at 101.6 105.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+			(at 101.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C165948.html"
+			(at 101.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB-C receptacle, USB 2.0, 16 pin"
+			(at 101.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Korean Hroparts"
+			(at 101.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TYPE-C-31-M-12"
+			(at 101.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "3.31"
+			(at 101.6 127 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "A1"
+			(uuid "2c1bce8b-2c26-548e-a561-c116e19b5a6a")
+		)
+		(pin "A4"
+			(uuid "53e33ede-e9cb-519d-88d3-d7d0b4affcf7")
+		)
+		(pin "A5"
+			(uuid "65344209-60c7-55a6-bb98-59e410887b98")
+		)
+		(pin "A6"
+			(uuid "6297d322-2680-561c-a7b5-5d2bf7fae3a9")
+		)
+		(pin "A7"
+			(uuid "e231346c-659f-59da-8f9d-9f18d5ca7e06")
+		)
+		(pin "A8"
+			(uuid "bc6cdb2f-ed2a-58f9-af10-efa9c667ce44")
+		)
+		(pin "A9"
+			(uuid "4ad26f7e-ee57-5dd8-bfcf-514806697c76")
+		)
+		(pin "A12"
+			(uuid "f37f127b-2b1d-5ba1-b3a0-fe5b3cf23c1a")
+		)
+		(pin "B1"
+			(uuid "28a08e12-7ace-5ed5-83d7-f3f46ba8ffb2")
+		)
+		(pin "B4"
+			(uuid "ad93af48-e3a8-5a18-b9ab-6a3b7b11c4a2")
+		)
+		(pin "B5"
+			(uuid "0322c321-18da-5ffe-8458-bd76947dbc1e")
+		)
+		(pin "B6"
+			(uuid "e25e5889-a153-5c18-9b87-9611278f7a25")
+		)
+		(pin "B7"
+			(uuid "0b69a1af-8398-5c36-85de-5dc81d7ffeb9")
+		)
+		(pin "B8"
+			(uuid "b353803b-9d65-55a3-b75c-1942e402ad4a")
+		)
+		(pin "B9"
+			(uuid "79526960-44e4-572b-9400-927f4e5d4719")
+		)
+		(pin "B12"
+			(uuid "0ed3a086-0512-5a8f-b631-3d1316129543")
+		)
+		(pin "SH"
+			(uuid "e355d65d-81d5-56e7-ae3c-36c15c30e326")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 101.6 149.86)
+			(xy 101.6 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "466594fc-a42f-5637-9b2c-28b240aefdfb")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 101.6 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae3fc873-ed3f-5b20-a5a4-784e4d451ca0")
+		(property "Reference" "#PWR001"
+			(at 101.6 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 101.6 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71530907-df9a-588c-bfe2-468d2c4da640")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 111.76)
+			(xy 119.38 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f08a2c1e-9402-5906-bb1a-f9fbe6201d9e")
+	)
+	(global_label "VBUS_IN"
+		(shape passive)
+		(at 119.38 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4e0122a3-28fe-5a1b-aec4-a3b425b79f23")
+	)
+	(wire
+		(pts
+			(xy 116.84 116.84)
+			(xy 119.38 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90678bb5-24f4-5594-966c-deed7af42bd2")
+	)
+	(global_label "CC1"
+		(shape passive)
+		(at 119.38 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8f006498-7d99-5ece-80f8-96dd07ebdba2")
+	)
+	(wire
+		(pts
+			(xy 116.84 129.54)
+			(xy 119.38 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "586d9a44-d8ac-586e-97e0-ce8ff84a69dc")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 119.38 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8a6572f6-3c53-5477-9a8d-864d235f4c5e")
+	)
+	(wire
+		(pts
+			(xy 116.84 124.46)
+			(xy 119.38 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3941466-9ef4-5c48-8f99-38e87b6d74ca")
+	)
+	(global_label "USB_DM"
+		(shape passive)
+		(at 119.38 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "328c8d01-20e3-548a-b0d5-81eeab68bc90")
+	)
+	(no_connect
+		(at 116.84 139.7)
+		(uuid "e27f9879-9779-5cba-8a06-deb3f49af7ca")
+	)
+	(wire
+		(pts
+			(xy 116.84 119.38)
+			(xy 119.38 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc3a0028-6e64-5ce3-9555-e7f9ec3756d2")
+	)
+	(global_label "CC2"
+		(shape passive)
+		(at 119.38 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b85c227a-ee92-56c2-80cb-270786973093")
+	)
+	(wire
+		(pts
+			(xy 116.84 132.08)
+			(xy 119.38 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5c2dd42-a482-548f-a201-910080ac5c3e")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 119.38 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "deaf9cc2-3dee-5d2d-8ea4-792183bab91e")
+	)
+	(wire
+		(pts
+			(xy 116.84 127)
+			(xy 119.38 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3fdb592-e1cb-5120-9d57-332234e24e60")
+	)
+	(global_label "USB_DM"
+		(shape passive)
+		(at 119.38 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d6421133-261d-5b23-8962-690a070266d2")
+	)
+	(no_connect
+		(at 116.84 142.24)
+		(uuid "18018178-a719-56d3-ab6d-115a8c5e5440")
+	)
+	(wire
+		(pts
+			(xy 93.98 149.86)
+			(xy 93.98 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16d10408-1d9e-55e2-ae78-47e9b6815247")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 93.98 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ec6e7cf8-9d18-5b0e-9bc3-fffc053b94ae")
+		(property "Reference" "#PWR002"
+			(at 93.98 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 93.98 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "74c3e824-9def-5bfa-9dfe-81789bf6987b")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:R_Small_US")
+		(at 162.56 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "83a61c90-356b-5245-9387-b3484c802def")
+		(property "Reference" "R1"
+			(at 164.16 100.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5.1k 1%"
+			(at 164.16 102.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:R_0603_1608Metric"
+			(at 162.56 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip/thick_film"
+			(at 162.56 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "5.1 k 1 %"
+			(at 162.56 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 162.56 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-075K1L"
+			(at 162.56 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0.55"
+			(at 162.56 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b99193c5-1ba2-5512-8f70-9fa3da95afeb")
+		)
+		(pin "2"
+			(uuid "225cac1c-fa6b-50a0-a09b-a795aee7ddf1")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 99.06)
+			(xy 162.56 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9548a58d-ac05-585b-8efd-852e5ec02814")
+	)
+	(global_label "CC1"
+		(shape passive)
+		(at 162.56 96.52 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "de29a7e2-d1a8-5909-8a6b-edf5c27c95ee")
+	)
+	(wire
+		(pts
+			(xy 162.56 104.14)
+			(xy 162.56 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34a34a6e-78d0-567e-b08a-8a48b92e7bc6")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 162.56 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "3a48f280-2a36-5423-9c73-2f339a1202fa")
+		(property "Reference" "#PWR003"
+			(at 162.56 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 162.56 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "61d5b00b-2460-5023-90d9-a5b306264e8c")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:R_Small_US")
+		(at 182.88 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5e076267-0fd1-51d2-9795-71f93bb69000")
+		(property "Reference" "R2"
+			(at 184.48 100.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5.1k 1%"
+			(at 184.48 102.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:R_0603_1608Metric"
+			(at 182.88 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip/thick_film"
+			(at 182.88 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "5.1 k 1 %"
+			(at 182.88 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 182.88 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-075K1L"
+			(at 182.88 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0.55"
+			(at 182.88 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "04dd8a0e-aa57-56c7-a894-e526d9fb4b01")
+		)
+		(pin "2"
+			(uuid "579bb064-a98e-5e36-86ce-106ffba16518")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 182.88 99.06)
+			(xy 182.88 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74695998-6449-5293-b760-d655d500e822")
+	)
+	(global_label "CC2"
+		(shape passive)
+		(at 182.88 96.52 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "81eabd90-3685-5e6b-9353-e9cd62cc274c")
+	)
+	(wire
+		(pts
+			(xy 182.88 104.14)
+			(xy 182.88 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ebab21f-46dc-5396-b3be-3efe3142df50")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 182.88 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c7b1ea12-b66a-5384-9e50-8e001c57971a")
+		(property "Reference" "#PWR004"
+			(at 182.88 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 182.88 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "741d8183-907a-507d-9656-ef7b47bc031b")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:D_TVS_Small")
+		(at 208.28 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "761cd542-55f6-5517-80f3-89121343f393")
+		(property "Reference" "D1"
+			(at 208.28 95.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SMBJ5.0A"
+			(at 208.28 97.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:D_SMB"
+			(at 208.28 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj"
+			(at 208.28 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "VBUS surge clamp"
+			(at 208.28 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 208.28 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SMBJ5.0A"
+			(at 208.28 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "2.44"
+			(at 208.28 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "774a859f-9cd7-5ceb-80b8-9450bf13585e")
+		)
+		(pin "2"
+			(uuid "67944e0d-3da3-5cb5-bfb7-837ce5e486ed")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 205.74 101.6)
+			(xy 203.2 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "233bcee7-6501-57f5-a4a3-1555b6b69e2f")
+	)
+	(global_label "VBUS_IN"
+		(shape passive)
+		(at 203.2 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8f344453-e7df-5508-b166-824a38a682ca")
+	)
+	(wire
+		(pts
+			(xy 210.82 101.6)
+			(xy 213.36 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24b2632d-97f7-520c-a1b0-f9c91ca1f6dd")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 213.36 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1103aa52-4e56-55ca-b2ff-fddd19315735")
+	)
+	(symbol
+		(lib_id "VoxDock:C_Small")
+		(at 238.76 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c58c7d24-ee7b-5b42-8666-8e66c36ec731")
+		(property "Reference" "C1"
+			(at 240.36 100.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF 16V"
+			(at 240.36 102.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:C_0603_1608Metric"
+			(at 238.76 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61C106MA73D"
+			(at 238.76 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "10 uF 16 V X5R 0603"
+			(at 238.76 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 238.76 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R61C106MA73D"
+			(at 238.76 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "1"
+			(at 238.76 101.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8bbf8e1d-e66e-564c-bfbe-75125d48fca6")
+		)
+		(pin "2"
+			(uuid "3654de6b-ec87-5223-887e-35732a16c063")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 238.76 99.06)
+			(xy 238.76 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92c5f6b4-6999-57d0-bce9-5a7535e8d645")
+	)
+	(global_label "VBUS_IN"
+		(shape passive)
+		(at 238.76 96.52 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f70d873e-ca91-5232-a05f-007120c499f1")
+	)
+	(wire
+		(pts
+			(xy 238.76 104.14)
+			(xy 238.76 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68924868-4c5f-5641-99ad-aea0cf6777e3")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 238.76 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ace52849-299e-5b99-831f-d485e241a8ff")
+		(property "Reference" "#PWR005"
+			(at 238.76 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 238.76 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3b0bcb0-74d2-5326-bb48-a67f0a865d43")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:USBLC6-2SC6")
+		(at 213.36 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e54a01a-bf08-5be6-903b-b596137e4dd9")
+		(property "Reference" "U1"
+			(at 216.36 151.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "USBLC6-2SC6"
+			(at 216.36 153.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:SOT-23-6"
+			(at 213.36 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+			(at 213.36 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB static-discharge protection"
+			(at 213.36 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 213.36 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "USBLC6-2SC6"
+			(at 213.36 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "1.45"
+			(at 213.36 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a53dc34b-c4d1-5b3e-897f-78b92de94f3f")
+		)
+		(pin "2"
+			(uuid "159fca52-de26-5a25-ad81-a47405f7cfe0")
+		)
+		(pin "3"
+			(uuid "7e1928ca-14a5-5fe3-b248-6df1952bbf09")
+		)
+		(pin "4"
+			(uuid "843a6f29-83ff-5928-84a0-5adee5044710")
+		)
+		(pin "5"
+			(uuid "a22787d0-e815-5e43-8735-4ac2f83f5c24")
+		)
+		(pin "6"
+			(uuid "f8e59469-8deb-58cf-9d99-b14726c0af70")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 208.28 157.48)
+			(xy 205.74 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d712f9b3-7551-5398-b9d5-6e3e066a54ad")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 205.74 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bea4cae9-c8ff-58fb-ad11-3ac749907bc0")
+	)
+	(wire
+		(pts
+			(xy 213.36 165.1)
+			(xy 213.36 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6eba4033-8a24-5ed9-b7d9-5deb005fed05")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 213.36 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "630d0a0a-d63a-558f-8ecb-a5ac04a1445d")
+		(property "Reference" "#PWR006"
+			(at 213.36 173.99 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e98d91d7-ee93-50c9-b8ec-3306e1ba1c06")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR006")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 208.28 160.02)
+			(xy 205.74 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a3f2917-206c-54ac-9b09-b3d6e94c947d")
+	)
+	(global_label "USB_DM"
+		(shape passive)
+		(at 205.74 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c56dabe0-6c8f-5b4d-b3a1-c29b708ee1eb")
+	)
+	(wire
+		(pts
+			(xy 218.44 160.02)
+			(xy 220.98 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3e524f3-d474-5322-a227-d0a0248b8d71")
+	)
+	(global_label "USB_DM"
+		(shape passive)
+		(at 220.98 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2becc4d1-99de-58d0-ad34-1c6edee39910")
+	)
+	(wire
+		(pts
+			(xy 213.36 152.4)
+			(xy 213.36 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfbc4509-a710-53f5-a9e1-fc4aef8c9c90")
+	)
+	(global_label "VBUS_IN"
+		(shape passive)
+		(at 213.36 149.86 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "85dcc617-f2ed-59ce-b863-c47922c2b95e")
+	)
+	(wire
+		(pts
+			(xy 218.44 157.48)
+			(xy 220.98 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49e32913-2cae-5e1b-b465-29ba78e6e119")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 220.98 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a1aed388-caeb-518a-b882-8589e693bb55")
+	)
+	(symbol
+		(lib_id "VoxDock:AP2552W6-7")
+		(at 294.64 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bf60f163-f444-555d-89b2-ef24dcccef00")
+		(property "Reference" "U2"
+			(at 294.64 95.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AP2552W6-7"
+			(at 294.64 97.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:SOT-23-6"
+			(at 294.64 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP255x.pdf"
+			(at 294.64 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Current-limited USB power switch"
+			(at 294.64 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Diodes Inc."
+			(at 294.64 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AP2552W6-7"
+			(at 294.64 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "1.45"
+			(at 294.64 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5fd82716-ec97-525e-99f0-fc140e97f975")
+		)
+		(pin "3"
+			(uuid "4ff214a1-ddd9-53f0-8987-328dac421a25")
+		)
+		(pin "5"
+			(uuid "88cd4fa4-0a3d-5711-95b2-f0ec85ab364d")
+		)
+		(pin "6"
+			(uuid "55bc2c92-b05e-5a6d-8aa7-cec49b58e3f4")
+		)
+		(pin "4"
+			(uuid "5c7a47ae-d811-53b3-bf40-cf053f50f742")
+		)
+		(pin "2"
+			(uuid "7bc6ac2a-3628-5c91-8ba9-f73e95fd06ac")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 283.21 104.14)
+			(xy 280.67 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0f78218-ebb3-57b5-a72f-1e188a4c4613")
+	)
+	(global_label "VBUS_IN"
+		(shape passive)
+		(at 280.67 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e2d3fd1c-da2d-533a-b547-bbdf63666f1d")
+	)
+	(wire
+		(pts
+			(xy 283.21 106.68)
+			(xy 280.67 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa392c14-c647-5db5-8680-2b00657e3022")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 280.67 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "29a05536-6c24-50c1-bfe2-0ad3eca85f53")
+	)
+	(wire
+		(pts
+			(xy 283.21 109.22)
+			(xy 280.67 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64d9c806-2f5a-5383-987c-2e0730402140")
+	)
+	(global_label "ILIM"
+		(shape passive)
+		(at 280.67 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "16e8532a-a12f-5044-aeb4-c1be4be3d4bb")
+	)
+	(wire
+		(pts
+			(xy 306.07 104.14)
+			(xy 308.61 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1f7b2a7-93ff-5de5-bdd4-53531aab3e57")
+	)
+	(global_label "VBUS_5V"
+		(shape passive)
+		(at 308.61 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "02268a25-77a3-55e7-8586-6a7cb2962474")
+	)
+	(wire
+		(pts
+			(xy 306.07 106.68)
+			(xy 308.61 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a2a319c-bd61-5c39-8ba1-b51567dc56f2")
+	)
+	(global_label "FAULT_N"
+		(shape passive)
+		(at 308.61 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b90cb309-4250-53f3-aee3-19423896d60b")
+	)
+	(wire
+		(pts
+			(xy 306.07 109.22)
+			(xy 308.61 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac1d5417-3376-5aa1-8206-34301a7b585e")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 308.61 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b79d56b5-804c-5dff-8808-e3b069651ad2")
+	)
+	(symbol
+		(lib_id "VoxDock:R_Small_US")
+		(at 264.16 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "38342043-c5a8-5e6f-b32d-8572210a0bb0")
+		(property "Reference" "R3"
+			(at 265.76 146.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "43k 1%"
+			(at 265.76 148.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:R_0603_1608Metric"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip/thick_film"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "43 k 1 %, sets the current limit"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0743KL"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0.55"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "about 0.6 A"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b4a6d04a-a4ab-5621-85d7-da4365285fe3")
+		)
+		(pin "2"
+			(uuid "7e9f5d44-9502-59c0-a08f-9ab32414e5ac")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 264.16 144.78)
+			(xy 264.16 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f39a8ca4-e665-5b00-823e-2956a22da917")
+	)
+	(global_label "ILIM"
+		(shape passive)
+		(at 264.16 142.24 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b6b517d3-73c8-5b39-b388-3fc8536b7331")
+	)
+	(wire
+		(pts
+			(xy 264.16 149.86)
+			(xy 264.16 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f94303d-0368-5a53-951a-24680020d526")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 264.16 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "f9fdba96-c531-50d2-87bb-bc2a277937d1")
+		(property "Reference" "#PWR007"
+			(at 264.16 158.75 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 264.16 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "113f7f9f-abec-5e17-afe3-0aa3352afa26")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:R_Small_US")
+		(at 284.48 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "02610807-6643-5f41-ac8d-07e1365a59b3")
+		(property "Reference" "R5"
+			(at 286.08 146.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 286.08 148.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:R_0603_1608Metric"
+			(at 284.48 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip/thick_film"
+			(at 284.48 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "10 k 1 %"
+			(at 284.48 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 284.48 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 284.48 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0.55"
+			(at 284.48 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ef2a270-fd83-508f-bf47-f8160a17ed73")
+		)
+		(pin "2"
+			(uuid "472b24c5-bf8c-5500-a59a-a6dedb19be04")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 284.48 144.78)
+			(xy 284.48 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7628f0b-259a-5eb8-a2ea-2e126fefe2e5")
+	)
+	(global_label "VBUS_IN"
+		(shape passive)
+		(at 284.48 142.24 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7b331e71-c1ac-5a0e-962d-524e371c5f28")
+	)
+	(wire
+		(pts
+			(xy 284.48 149.86)
+			(xy 284.48 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "740062ef-f646-5f33-a71e-e531a6aedf82")
+	)
+	(global_label "FAULT_N"
+		(shape passive)
+		(at 284.48 152.4 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "55ac0f30-a470-5901-b63e-a936b61e798f")
+	)
+	(symbol
+		(lib_id "VoxDock:C_Small")
+		(at 340.36 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "97b3c5eb-25c3-508f-8b5f-88ca178abb65")
+		(property "Reference" "C2"
+			(at 341.96 105.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF 25V"
+			(at 341.96 107.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:C_0603_1608Metric"
+			(at 340.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E105KA12D"
+			(at 340.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1 uF 25 V X7R 0603"
+			(at 340.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 340.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R71E105KA12D"
+			(at 340.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "1"
+			(at 340.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc7c49be-d832-537b-8b4e-287ede57efa9")
+		)
+		(pin "2"
+			(uuid "45786c79-82cf-57d6-bfec-679de197e948")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 340.36 104.14)
+			(xy 340.36 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13ad7d31-fb7d-5b5e-808a-24ab818021a3")
+	)
+	(global_label "VBUS_5V"
+		(shape passive)
+		(at 340.36 101.6 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "143a2352-cb14-5676-ad70-4a85915a1adf")
+	)
+	(wire
+		(pts
+			(xy 340.36 109.22)
+			(xy 340.36 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b20d6f7-36b8-5fc1-aadf-8c826b320401")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 340.36 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "672876b5-1f99-5060-8aa3-c8115af84103")
+		(property "Reference" "#PWR008"
+			(at 340.36 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 340.36 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "620964fe-fe52-5cba-81cf-24c241d1acc9")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:R_Small_US")
+		(at 360.68 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "71c28520-bc9e-59a9-8125-d00a48d1f7f6")
+		(property "Reference" "R4"
+			(at 362.28 105.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 362.28 107.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "VoxDock:R_0603_1608Metric"
+			(at 360.68 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip/thick_film"
+			(at 360.68 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2.2 k 1 %"
+			(at 360.68 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 360.68 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-072K2L"
+			(at 360.68 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0.55"
+			(at 360.68 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a14b71b0-d6e5-54d9-aaae-a8c55ce55eee")
+		)
+		(pin "2"
+			(uuid "2bdd8ff7-54eb-51ed-bdc6-737844534e9a")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 360.68 104.14)
+			(xy 360.68 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aecf5846-0c08-5b99-8a3b-3d7d72164f30")
+	)
+	(global_label "VBUS_5V"
+		(shape passive)
+		(at 360.68 101.6 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1e6c29c1-771b-5426-9ff4-67cb5b2268d3")
+	)
+	(wire
+		(pts
+			(xy 360.68 109.22)
+			(xy 360.68 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8972d60-c4d5-59ff-a9d5-a9e2e4d55b44")
+	)
+	(global_label "LED_A"
+		(shape passive)
+		(at 360.68 111.76 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1d25e75d-2778-5ce7-a048-1c3a9b624a2a")
+	)
+	(symbol
+		(lib_id "VoxDock:LED_Small")
+		(at 386.08 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "701b6af2-377e-530b-948a-82fa2d65843f")
+		(property "Reference" "D2"
+			(at 386.08 100.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Green"
+			(at 386.08 102.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:LED_0603_1608Metric"
+			(at 386.08 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LZGCK.pdf"
+			(at 386.08 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Green power LED 0603"
+			(at 386.08 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Kingbright"
+			(at 386.08 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "APT1608LZGCK"
+			(at 386.08 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0.9"
+			(at 386.08 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "33c8a88d-7dea-555b-98d3-c8dcc80db877")
+		)
+		(pin "2"
+			(uuid "1164f37f-8e87-5b3e-a887-a8bdf1c0cd51")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 383.54 106.68)
+			(xy 381 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4606ced-261a-5e24-b684-4cf64e947b02")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 381 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6a429b7d-d1f4-544f-bb01-1209b6f7ae8d")
+	)
+	(wire
+		(pts
+			(xy 388.62 106.68)
+			(xy 391.16 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69e9d76d-c7c9-5c50-8a7b-8f0dc75200e1")
+	)
+	(global_label "LED_A"
+		(shape passive)
+		(at 391.16 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "757b0ece-2346-50bc-816e-e57aa54cbee6")
+	)
+	(symbol
+		(lib_id "VoxDock:DOCK_PINS")
+		(at 335.28 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae02ead1-f123-5e7f-9ee6-4c3ca3b44309")
+		(property "Reference" "J2"
+			(at 335.28 145.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4x 0908-1"
+			(at 335.28 148.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:MillMax_0908_4P_2.54mm"
+			(at 335.28 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0"
+			(at 335.28 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Spring pin, 6.99 mm tall, 60 g at 0.70 mm travel (4 per dock)"
+			(at 335.28 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Mill-Max"
+			(at 335.28 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0908-1-15-20-75-14-11-0"
+			(at 335.28 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "7.14"
+			(at 335.28 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e2d7b09b-84b8-5bfb-8bac-ccab80ee2862")
+		)
+		(pin "2"
+			(uuid "a43b44c9-a0be-5c5d-9689-9d52de2149e8")
+		)
+		(pin "3"
+			(uuid "2dea4cae-c46d-5baa-bdee-50dabfbb09d5")
+		)
+		(pin "4"
+			(uuid "67c9fd83-cd97-5901-acae-7da27bbad3bf")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 326.39 154.94)
+			(xy 323.85 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10923c8a-3a02-54b0-aa2f-e9156ee1cad0")
+	)
+	(global_label "VBUS_5V"
+		(shape passive)
+		(at 323.85 154.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f0e5dc20-24c8-567f-90b5-2097b1f01a00")
+	)
+	(wire
+		(pts
+			(xy 326.39 157.48)
+			(xy 323.85 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d89dd8a3-e0ae-5b48-a151-4ba8230f3ecc")
+	)
+	(global_label "USB_DM"
+		(shape passive)
+		(at 323.85 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "81bddc4b-796f-5c0a-a8e4-7da61a6a0161")
+	)
+	(wire
+		(pts
+			(xy 326.39 160.02)
+			(xy 323.85 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "992fd5af-6f1a-5648-94a3-7b35a98f5aa5")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 323.85 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c2416fbe-ceaa-5ffb-8200-a8abdc7797be")
+	)
+	(wire
+		(pts
+			(xy 326.39 162.56)
+			(xy 323.85 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0618b13-7ae6-5259-b9e6-de2be27f8c9d")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 323.85 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "38b8e089-daf8-53bc-ae04-f705e6034512")
+	)
+	(symbol
+		(lib_id "VoxDock:MountingHole")
+		(at 101.6 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "8607ae7b-0829-5c0f-a311-8531029951cb")
+		(property "Reference" "H1"
+			(at 101.6 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2 hole"
+			(at 101.6 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:MountingHole_2.2mm_M2"
+			(at 101.6 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2.2 mm hole for an M2 screw"
+			(at 101.6 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 101.6 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 101.6 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 101.6 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:MountingHole")
+		(at 116.84 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ed151471-e7ef-5477-8c9a-da5b4b551d73")
+		(property "Reference" "H2"
+			(at 116.84 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2 hole"
+			(at 116.84 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:MountingHole_2.2mm_M2"
+			(at 116.84 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2.2 mm hole for an M2 screw"
+			(at 116.84 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 116.84 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 116.84 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 116.84 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:MountingHole")
+		(at 132.08 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "dada540c-589c-51e8-b79e-6eaef31795d2")
+		(property "Reference" "H3"
+			(at 132.08 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2 hole"
+			(at 132.08 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:MountingHole_2.2mm_M2"
+			(at 132.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2.2 mm hole for an M2 screw"
+			(at 132.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 132.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 132.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 132.08 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:MountingHole")
+		(at 147.32 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "4e81af85-ab60-5ee4-99ed-b6d5af37061e")
+		(property "Reference" "H4"
+			(at 147.32 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2 hole"
+			(at 147.32 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:MountingHole_2.2mm_M2"
+			(at 147.32 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2.2 mm hole for an M2 screw"
+			(at 147.32 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 147.32 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 147.32 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 147.32 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:Fiducial")
+		(at 223.52 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "4604c336-0fa1-51ef-9af9-19116726fe32")
+		(property "Reference" "FID1"
+			(at 223.52 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 223.52 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:Fiducial_1mm_Mask2mm"
+			(at 223.52 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1 mm fiducial for the assembly machine"
+			(at 223.52 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 223.52 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 223.52 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 223.52 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "FID1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:Fiducial")
+		(at 236.22 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "31eea89f-784c-5bb1-8d1a-4f339cf7b6da")
+		(property "Reference" "FID2"
+			(at 236.22 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 236.22 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:Fiducial_1mm_Mask2mm"
+			(at 236.22 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1 mm fiducial for the assembly machine"
+			(at 236.22 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 236.22 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 236.22 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 236.22 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "FID2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:Fiducial")
+		(at 248.92 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "396b3ea8-e849-521d-bed8-93709ff39e9e")
+		(property "Reference" "FID3"
+			(at 248.92 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 248.92 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:Fiducial_1mm_Mask2mm"
+			(at 248.92 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1 mm fiducial for the assembly machine"
+			(at 248.92 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 248.92 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 248.92 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 248.92 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "FID3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:TestPoint")
+		(at 182.88 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "26a61ed1-2998-5d11-968f-2f55082d437a")
+		(property "Reference" "TP1"
+			(at 182.88 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Test pad"
+			(at 182.88 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:TestPoint_Pad_D1.5mm"
+			(at 182.88 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1.5 mm test pad"
+			(at 182.88 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 182.88 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 182.88 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 182.88 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "VBUS_5V"
+			(at 182.88 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b5c6005f-561e-53c2-9a54-8aadf5550508")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 182.88 198.12)
+			(xy 182.88 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85f08b32-d7e4-5b31-9b2b-a9edb32de881")
+	)
+	(global_label "VBUS_5V"
+		(shape passive)
+		(at 182.88 200.66 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f2877356-65d9-59bc-a02b-dedfd174b936")
+	)
+	(symbol
+		(lib_id "VoxDock:TestPoint")
+		(at 203.2 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "0d3d83f1-9e51-51de-957d-96eb3f1baa69")
+		(property "Reference" "TP2"
+			(at 203.2 192.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Test pad"
+			(at 203.2 194.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "VoxDock:TestPoint_Pad_D1.5mm"
+			(at 203.2 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1.5 mm test pad"
+			(at 203.2 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 203.2 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 203.2 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MaxHeight" "0"
+			(at 203.2 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "GND"
+			(at 203.2 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6d7ed80c-a1df-594c-804e-c85be1505011")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 203.2 198.12)
+			(xy 203.2 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4876d715-2c6e-536a-bda1-c1b7860005f0")
+	)
+	(symbol
+		(lib_id "VoxDock:GND")
+		(at 203.2 200.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "7ebc88f7-bdcc-502f-8f3a-88ca8876c2bc")
+		(property "Reference" "#PWR009"
+			(at 203.2 207.01 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 203.2 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5b51ed8d-6510-53cf-8805-4c917e8e3d27")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#PWR009")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "VoxDock:PWR_FLAG")
+		(at 86.36 228.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "cdbb4ffc-1340-5deb-927e-c0a5f67da52f")
+		(property "Reference" "#FLG01"
+			(at 86.36 223.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 86.36 225 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f3c7799c-855a-562f-9448-1428d84c156b")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 86.36 228.6)
+			(xy 86.36 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71083ac0-23e1-5c05-a731-fff6c8a4f871")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 86.36 231.14 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c951e85e-6ab7-52c9-bee9-56177179de2d")
+	)
+	(symbol
+		(lib_id "VoxDock:PWR_FLAG")
+		(at 99.06 228.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e79ca34c-ff8a-534b-9f39-61bc902e9b56")
+		(property "Reference" "#FLG02"
+			(at 99.06 223.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 99.06 225 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6220376b-e305-50fd-b70c-80e6061d2358")
+		)
+		(instances
+			(project "voxdock"
+				(path "/0550bcb8-481f-5a61-85c4-8b9ad70cb6a4"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 99.06 228.6)
+			(xy 99.06 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f08575b5-1e46-520c-ad33-c5003b3f7d8c")
+	)
+	(global_label "VBUS_IN"
+		(shape passive)
+		(at 99.06 231.14 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f1741119-1538-5e3b-a2e0-95013c35f219")
+	)
+	(rectangle
+		(start 71.12 76.2)
+		(end 248.92 187.96)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "5409fdd1-9909-528a-9130-38dabbdd9b9c")
+	)
+	(text "USB-C input, surge and static protection"
+		(exclude_from_sim no)
+		(at 73.12 79.7 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "3474c59c-517b-55d0-8ccf-603dd8a81b75")
+	)
+	(rectangle
+		(start 254 76.2)
+		(end 406.4 187.96)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "0ef34bb0-30f5-5f33-87d0-211407cb1940")
+	)
+	(text "Current-limited 5 V to the card"
+		(exclude_from_sim no)
+		(at 256 79.7 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "3bb13aeb-1510-5c5a-9496-8faa14d89026")
+	)
+	(rectangle
+		(start 71.12 187.96)
+		(end 264.16 213.36)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f5934f3e-24c4-5a52-9d5b-66ded0c0d990")
+	)
+	(text "Mounting and test"
+		(exclude_from_sim no)
+		(at 73.12 191.46 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "bcc38754-a6f3-5af8-9c04-e776415f64aa")
+	)
+	(text "The current limit stays above the 0.4 A the card can draw\nand protects the exposed pins from a short."
+		(exclude_from_sim no)
+		(at 274.32 203.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "f1ddc43f-e943-517a-8932-86663841d9d6")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )

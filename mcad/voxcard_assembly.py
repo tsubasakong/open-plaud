@@ -1,429 +1,316 @@
 #!/usr/bin/env python3
+"""VoxCard Rev D case: every mechanical part of the card, built around the real circuit board.
+
+Coordinates: origin at the centre of the card's back face, X right (85.6 mm), Y up (54 mm), Z towards the front (3.4 mm).
+Part positions, holes and heights come from the KiCad board through board_data.py; nothing about the board is retyped here.
+
+What changed from Rev C, and why
+  - The antenna corner is plastic on all sides (polycarbonate with 20 % glass). An aluminium wall next to the antenna
+    left under 1 % radiated power.
+  - The board sits 0.2 mm lower, giving 1.40 mm above it, and the lid is hollowed over the two switches.
+  - Six M1.2 screws hold the lid, so the battery can be replaced without breaking a glue joint.
+  - Pillars pass through the board, locate it and ground the case on bare copper rings.
+  - The lid's sound holes sit over the microphones' real ports, 0.78 mm off the package centre.
+  - Dock magnets sit either side of the contacts, and the contact holes go right through.
+  - A cross rib and a thicker lid protect the battery from a thumb press.
 """
-VoxCard Rev C (Proto-1 Build-Ready) — Parametric Multi-Body 3D Mechanical Assembly (Build123d / OpenCASCADE)
+from __future__ import annotations
 
-Unified Global Coordinate Datum:
-  - Origin (0, 0, 0) at bottom-center outer face of VoxCard enclosure
-  - X in [-42.80, +42.80] (85.60 mm ISO/IEC 7810 ID-1 length)
-  - Y in [-27.00, +27.00] (54.00 mm ISO/IEC 7810 ID-1 width)
-  - Z in [  0.00,  +3.40] ( 3.40 mm ultra-slim thickness)
+import math
+import sys
+from pathlib import Path
+from typing import List, Tuple
 
-Rev C Proto-1 Mechanical Fixes synchronized 1:1 with ecad/voxcard_main/voxcard_main.kicad_pcb (6L 0.80mm POFV):
-  1. Dual-sided PEEK RF Windows (Top + Bottom RF_Window_PEEK_Bot directly beneath ANT1 -> zero Al Faraday shielding)
-  2. Upgraded 6-Layer 0.80 mm FR-4 PCB stackup (Z = 0.90 .. 1.70 mm) with 0.40 mm standoffs & VPU coupler
-  3. Top-Port ST MP34DT06J MEMS footprints (3.0 x 4.0 x 1.00 mm) + 0.20 mm EPDM acoustic rings + U7 DRV2605L MSOP-10
-  4. Anti-fallout T-flange retained CNC side controls (Record_Button_Al & Mode_Slider_Al trapped behind +X wall)
-  5. 4-point CNC shear registration tabs & pockets locking Top_Lid_Al6061 to Bottom_Tray_Al6061 in X/Y
-  6. Exact 0.00 mm Card-on-Dock mating alignment for B.Cu J1 pogo targets & keyed N52 magnets
-"""
+from build123d import (Align, Box, BuildPart, BuildSketch, Circle, Color, Compound, Cylinder, Locations, Mode, Plane, Polygon, RectangleRounded, Solid,
+                       chamfer, extrude)
 
-from build123d import *
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import board_data  # noqa: E402
 
-# ==============================================================================
-# Named Parametric Variables (Zero Magic Literals)
-# ==============================================================================
-CARD_LEN = 85.60
-CARD_WID = 54.00
-CARD_THK = 3.40
-CARD_CORNER_R = 3.20
-WALL_THK = 1.80
-FLOOR_THK = 0.50
-LID_THK = 0.50
-TRAY_TOP_Z = CARD_THK - LID_THK  # 2.90 mm
+BOARD = board_data.load("main")
+P = BOARD.parts
 
-# Internal Bays & Thermal Partition Rib
-RIB_X0 = 1.20
-RIB_X1 = 2.70
-RIB_NOTCH_Y = 9.00
-RIB_NOTCH_Z0 = 0.90
-RIB_NOTCH_Z1 = 2.50
+# ---- Overall -----------------------------------------------------------------------------------
+CARD_LEN, CARD_WID, CARD_THK, CARD_R = 85.60, 54.00, 3.40, 3.20
+WALL, FLOOR, LID = 1.80, 0.50, 0.50
+TRAY_TOP = CARD_THK - LID                                   # 2.90, where lid meets tray
+IN_X, IN_Y = CARD_LEN / 2 - WALL, CARD_WID / 2 - WALL        # inner faces of the walls: 41.0 and 25.2
+RIB_X0, RIB_X1 = 1.20, 2.70                                  # wall between battery and board
+WIRE_NOTCH_Y = 6.0                                           # half width of the opening for battery and motor wires
+PCB_Z0 = 0.70
+PCB_Z1 = PCB_Z0 + BOARD.thickness                            # 1.50, component side
+HEADROOM = TRAY_TOP - PCB_Z1                                 # 1.40
 
-# Main 6-Layer 0.80 mm POFV PCB (exact match to KiCad voxcard_main.kicad_pcb: 37.0 x 48.0 x 0.80 mm)
-PCB_LEN = 37.00
-PCB_WID = 48.00
-PCB_THK = 0.80
-PCB_CORNER_R = 2.00
-PCB_X0 = 3.25   # KiCad X=0 -> Global X=+3.25
-PCB_Y0 = 24.00  # KiCad Y=0 -> Global Y=+24.00 (KiCad +Y goes toward Global -Y)
-PCB_CX = PCB_X0 + PCB_LEN / 2.0  # +21.75 mm
-PCB_CY = 0.00
-PCB_Z0 = 0.90
-PCB_Z1 = PCB_Z0 + PCB_THK  # 1.70 mm
+# ---- Plastic antenna corner ----------------------------------------------------------------------
+RF_X, RF_Y = 26.0, 13.0                                      # everything beyond both lines is plastic
+LAP = 2.0                                                    # overlap of the glued joint
+LAP_AL, TONGUE = 0.25, 0.35                                  # metal and plastic thickness at the joint
+WALL_TONGUE = 0.90                                           # plastic takes the inner half of the wall at the joint
+
+# ---- Screws and pillars --------------------------------------------------------------------------
+PILLARS = [(P[f"H{i}"].x, P[f"H{i}"].y) for i in range(1, 5)]
+POSTS = [(-39.40, 23.60), (-39.40, -23.60)]                  # two more screws at the battery end
+SCREW_SEAT = 2.95                                            # underside of the screw head
+SCREW_HEAD_D, SCREW_HEAD_H, SCREW_LEN = 2.35, 0.35, 2.00     # M1.2 x 2 ultra-thin head
+PILLAR_D, PILLAR_TOP, SHOULDER_D = 2.20, 2.50, 3.50
+TAP_D, TAP_BOTTOM = 0.95, 0.65                               # M1.2 x 0.25 tapping drill
+WASHER_T = 0.25                                              # silicone washer between lid and board, fitted height
+
+# ---- Microphones (ST DS12698 figure 11: port 0.78 mm from the centre, away from pin 1) ----------------
+MIC_PORT = 0.78
 
 
-def kicad_to_global(kx: float, ky: float) -> tuple[float, float]:
-    return (PCB_X0 + kx, PCB_Y0 - ky)
+def _port(ref: str) -> Tuple[float, float]:
+    m = P[ref]
+    ax = m.pads["2"][0] + m.pads["3"][0] - m.pads["1"][0] - m.pads["4"][0]
+    ay = m.pads["2"][1] + m.pads["3"][1] - m.pads["1"][1] - m.pads["4"][1]
+    n = math.hypot(ax, ay)
+    return m.x + MIC_PORT * ax / n, m.y + MIC_PORT * ay / n
 
 
-# Exact shared coordinates from ecad/generate_rev_c.py
-MTG_HOLES_GLOBAL = [
-    kicad_to_global(2.50, 2.50),
-    kicad_to_global(2.50, 45.50),
-    kicad_to_global(34.50, 45.50),
-    kicad_to_global(20.00, 2.50),
-]
-MK1_XY = kicad_to_global(7.00, 5.50)    # (+10.25, +18.50)
-MK2_XY = kicad_to_global(7.00, 42.50)   # (+10.25, -18.50)
-U1_XY = kicad_to_global(24.50, 20.00)   # (+27.75, +4.00)
-U2_XY = kicad_to_global(11.50, 32.00)   # (+14.75, -8.00)
-U3_XY = kicad_to_global(28.00, 32.50)   # (+31.25, -8.50)
-U4_XY = kicad_to_global(28.00, 40.50)   # (+31.25, -16.50)
-U6_XY = kicad_to_global(14.50, 22.00)   # (+17.75, +2.00)
-U7_XY = kicad_to_global(5.80, 37.80)    # (+9.05, -13.80)
-ANT1_XY = kicad_to_global(31.50, 4.00)  # (+34.75, +20.00)
-D1_XY = kicad_to_global(24.50, 5.50)    # (+27.75, +18.50)
-SW1_XY = kicad_to_global(34.75, 20.00)  # (+38.00, +4.00)
-SW2_XY = kicad_to_global(34.75, 26.50)  # (+38.00, -2.50)
-J1_XY = kicad_to_global(15.25, 45.25)   # (+18.50, -21.25)
+MIC_PORTS = [_port("MK1"), _port("MK2")]
+MIC_HOLE_D, GASKET_ID, GASKET_OD = 1.00, 1.00, 2.40
 
-# Top PEEK RF & Status Window in Top Lid (covers ANT1 + D1 completely)
-RF_WIN_X0, RF_WIN_X1 = 26.50, 40.50
-RF_WIN_Y0, RF_WIN_Y1 = 13.00, 24.80
-RF_WIN_CX = (RF_WIN_X0 + RF_WIN_X1) / 2.0
-RF_WIN_CY = (RF_WIN_Y0 + RF_WIN_Y1) / 2.0
-RF_WIN_W = RF_WIN_X1 - RF_WIN_X0
-RF_WIN_H = RF_WIN_Y1 - RF_WIN_Y0
+# ---- Battery bay ---------------------------------------------------------------------------------
+BAT_W, BAT_H, BAT_T = 37.50, 38.00, 2.00                      # largest pack that fits, tape and label included
+BAT_X, BAT_Y = -18.65, 5.00
+LID_PAD = 0.10                                               # extra lid thickness over the battery
+CROSS_RIB = (-15.60, -14.40, -2.00)                          # Y from, Y to, X to
+MOTOR_X, MOTOR_Y, MOTOR_D, MOTOR_T = -28.00, -20.40, 8.00, 2.00
 
-# Bottom PEEK RF Window directly beneath ANT1 (P0 FIX: eliminates bottom Al ground-plane detuning!)
-# Clear of MagSafe steel ring (R_out=23.5 -> min dist 33.2 mm), PCB standoffs, and outer wall!
-RF_BOT_X0, RF_BOT_X1 = 30.20, 39.80
-RF_BOT_Y0, RF_BOT_Y1 = 13.80, 24.40
-RF_BOT_CX = (RF_BOT_X0 + RF_BOT_X1) / 2.0  # +35.00
-RF_BOT_CY = (RF_BOT_Y0 + RF_BOT_Y1) / 2.0  # +19.10
-RF_BOT_W = RF_BOT_X1 - RF_BOT_X0           # 9.60 mm
-RF_BOT_H = RF_BOT_Y1 - RF_BOT_Y0           # 10.60 mm
+# ---- Dock contacts, magnets, phone ring --------------------------------------------------------------
+CONTACTS = [P["J1"].pads[str(i)] for i in range(1, 5)]
+J1_X, J1_Y = P["J1"].x, P["J1"].y
+CONTACT_HOLE_D = 1.90                                        # dock plunger is 1.07
+MAGNETS = [(J1_X - 10.0, J1_Y), (J1_X + 10.0, J1_Y)]
+MAGNET_D, MAGNET_T = 5.00, 2.00
+RING_RI, RING_RO, RING_T, RING_GLUE = 23.00, 26.00, 0.20, 0.05
+RING_GAP = (-72.0, -44.0)                                    # degrees; open where the magnet and contacts sit
 
-# 4-Point CNC Lid Alignment Shear Tabs (X, Y, W, H) nested into Z = 2.60 .. 2.90 mm pockets
-LID_TABS = [
-    (1.95, 18.00, 0.70, 4.00),    # Thermal rib North
-    (1.95, -18.00, 0.70, 4.00),   # Thermal rib South
-    (-41.90, 0.00, 0.70, 5.00),   # Left perimeter wall center
-    (-20.00, -26.10, 5.00, 0.70), # Bottom perimeter wall left
-]
-LID_TAB_DEPTH = 0.30
+# ---- Side controls ---------------------------------------------------------------------------------
+BTN, SLD = P["SW1"], P["SW2"]
+CTRL_Z0 = 1.40                                               # bottom of the slots in the wall, below the board's top
+BTN_STEM, SLD_STEM = 4.20, 4.00                              # visible lengths along Y
+SLIDE_TRAVEL = 1.60
+SLD_AT = SLD.y + SLIDE_TRAVEL / 2                            # the slider is drawn at one end of its travel
+FLANGE_T = 0.45
 
-# Rear Magnetic Coupling Ring (inlaid flush in bottom floor at Z=0.00..0.20 mm)
-MAG_RING_RIN = 20.00
-MAG_RING_ROUT = 23.50
-MAG_RING_THK = 0.20
-
-# Battery 203840 (40.0 x 38.0 x 2.00 mm)
-BAT_W, BAT_H, BAT_T = 40.00, 38.00, 2.00
-BAT_CX, BAT_CY = -20.00, 5.00
-
-# Pogo Bezel in Bottom Tray
-POGO_BEZ_W, POGO_BEZ_H = 11.20, 3.00
+AL, AL_LID = Color(0.56, 0.58, 0.62), Color(0.64, 0.66, 0.70)
+PLASTIC, DARK = Color(0.14, 0.16, 0.20), Color(0.18, 0.18, 0.20)
+CUT = Mode.SUBTRACT
+FAR = 60.0
 
 
-def rounded_prism(w: float, h: float, z0: float, z1: float, r: float, cx: float = 0.0, cy: float = 0.0) -> Solid:
+def _slab(x0: float, y0: float, x1: float, y1: float, z0: float, z1: float, mode: Mode = Mode.ADD) -> None:
+    with Locations(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)):
+        Box(x1 - x0, y1 - y0, z1 - z0, mode=mode)
+
+
+def _rod(x: float, y: float, d: float, z0: float, z1: float, mode: Mode = Mode.ADD) -> None:
+    with Locations((x, y, z0)):
+        Cylinder(d / 2, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=mode)
+
+
+def _rounded(w: float, h: float, r: float, z0: float, z1: float, cx: float = 0.0, cy: float = 0.0, mode: Mode = Mode.ADD) -> None:
+    with BuildSketch(Plane.XY.offset(z0)) as sk:
+        with Locations((cx, cy)):
+            RectangleRounded(w, h, r)
+    extrude(sk.sketch, amount=z1 - z0, mode=mode)            # passed by name: build123d only links sketches made in the same function
+
+
+def _only(shape, label: str, color: Color) -> Solid:
+    """Names a finished part and insists that it came out as a single piece."""
+    solids = sorted(shape.solids(), key=lambda s: -s.volume)
+    if len(solids) > 1 and solids[1].volume > 1e-4:
+        raise ValueError(f"{label}: came out in {len(solids)} pieces, volumes {[round(s.volume, 4) for s in solids[:4]]}")
+    solids[0].label, solids[0].color = label, color
+    return solids[0]
+
+
+def _c_ring(z0: float, z1: float, ri: float, ro: float) -> Solid:
+    a0, a1 = (math.radians(a) for a in RING_GAP)
+    mid = (a0 + a1) / 2
     with BuildPart() as bp:
         with BuildSketch(Plane.XY.offset(z0)):
-            with Locations((cx, cy)):
-                RectangleRounded(w, h, r)
+            Circle(ro)
+            Circle(ri, mode=CUT)
+            Polygon((0, 0), (FAR * math.cos(a0), FAR * math.sin(a0)), (1.4 * FAR * math.cos(mid), 1.4 * FAR * math.sin(mid)), (FAR * math.cos(a1), FAR * math.sin(a1)), align=None, mode=CUT)
         extrude(amount=z1 - z0)
-    return bp.part.solid()
+    return bp.part.solids()[0]
 
 
-# ==============================================================================
-# 1. Bottom CNC 6061-T6 Aluminum Unibody Tray (Z = 0.00 .. 2.90 mm)
-# ==============================================================================
-with BuildPart() as tray_bp:
-    with BuildSketch(Plane.XY):
-        RectangleRounded(CARD_LEN, CARD_WID, CARD_CORNER_R)
-    extrude(amount=TRAY_TOP_Z)
+# =================================================================================================
+# Tray and lid, first as if one material, then split at the antenna corner
+# =================================================================================================
+with BuildPart() as _tray:
+    _rounded(CARD_LEN, CARD_WID, CARD_R, 0.0, TRAY_TOP)
+    chamfer(_tray.edges().filter_by(lambda e: abs(e.center().Z) < 0.01), length=0.28)
+    _rounded(RIB_X0 + IN_X, 2 * IN_Y, 1.5, FLOOR, TRAY_TOP + 0.1, (RIB_X0 - IN_X) / 2, 0.0, CUT)
+    _rounded(IN_X - RIB_X1, 2 * IN_Y, 1.5, FLOOR, TRAY_TOP + 0.1, (RIB_X1 + IN_X) / 2, 0.0, CUT)
+    _slab(RIB_X0 - 0.1, -WIRE_NOTCH_Y, RIB_X1 + 0.1, WIRE_NOTCH_Y, 0.90, TRAY_TOP + 0.1, CUT)
+    _slab(-IN_X - 0.1, CROSS_RIB[0], CROSS_RIB[2], CROSS_RIB[1], FLOOR - 0.1, TRAY_TOP)
+    for _x, _y in PILLARS:
+        _rod(_x, _y, SHOULDER_D, FLOOR - 0.1, PCB_Z0)
+        _rod(_x, _y, PILLAR_D, FLOOR - 0.1, PILLAR_TOP)
+    for _x, _y in POSTS:
+        _rod(_x, _y, 3.90, PILLAR_TOP, TRAY_TOP + 0.1, CUT)                        # room for the lid's boss
+        _rod(_x, _y, 3.20, FLOOR - 0.1, PILLAR_TOP)
+    for _x, _y in PILLARS + POSTS:
+        _rod(_x, _y, TAP_D, TAP_BOTTOM, PILLAR_TOP + 0.1, CUT)
+    _rounded(11.40, 4.00, 1.0, -0.1, FLOOR + 0.1, J1_X, J1_Y, CUT)                 # window for the contact bezel
+    # Side controls: a slot through the wall and a wider recess inside it for the flange that keeps each control in.
+    for _y, _slot, _recess in ((BTN.y, BTN_STEM + 0.30, BTN_STEM + 2.0), (SLD.y, SLD_STEM + SLIDE_TRAVEL + 0.30, SLD_STEM + 3 * SLIDE_TRAVEL + 1.20)):
+        _slab(IN_X - 0.1, _y - _slot / 2, CARD_LEN / 2 + 0.1, _y + _slot / 2, CTRL_Z0, TRAY_TOP + 0.1, CUT)
+        _slab(IN_X - 0.1, _y - _recess / 2, IN_X + FLANGE_T + 0.15, _y + _recess / 2, CTRL_Z0, TRAY_TOP + 0.1, CUT)
 
-    bottom_edges = tray_bp.edges().filter_by(lambda e: abs(e.center().Z) < 0.05)
-    chamfer(bottom_edges, length=0.28)
+with BuildPart() as _lid:
+    _rounded(CARD_LEN, CARD_WID, CARD_R, TRAY_TOP, CARD_THK)
+    chamfer(_lid.edges().filter_by(lambda e: abs(e.center().Z - CARD_THK) < 0.01), length=0.25)
+    _slab(BAT_X - BAT_W / 2, BAT_Y - BAT_H / 2, BAT_X + BAT_W / 2, BAT_Y + BAT_H / 2, TRAY_TOP - LID_PAD, TRAY_TOP + 0.1)
+    for _x, _y in PILLARS:
+        _rod(_x, _y, 3.50, PCB_Z1 + WASHER_T, TRAY_TOP + 0.1)
+        _rod(_x, _y, PILLAR_D + 0.20, PCB_Z1 + WASHER_T - 0.1, PILLAR_TOP, CUT)
+    for _x, _y in POSTS:
+        _rod(_x, _y, 3.50, PILLAR_TOP, TRAY_TOP + 0.1)
+    for _x, _y in PILLARS + POSTS:
+        _rod(_x, _y, 1.35, PILLAR_TOP - 0.1, CARD_THK + 0.1, CUT)
+        _rod(_x, _y, SCREW_HEAD_D + 0.25, SCREW_SEAT, CARD_THK + 0.1, CUT)
+    for _x, _y in MIC_PORTS:
+        _rod(_x, _y, MIC_HOLE_D, TRAY_TOP - 0.1, CARD_THK + 0.1, CUT)
+    _rod(P["D1"].x, P["D1"].y, 1.60, TRAY_TOP - 0.1, CARD_THK + 0.1, CUT)
+    for _s in (BTN, SLD):                                                          # hollows over the two switches
+        _slab(_s.box[0] - 0.3, _s.box[1] - 0.6, IN_X, _s.box[3] + 0.6, TRAY_TOP - 0.1, TRAY_TOP + 0.25, CUT)   # deep enough for the tallest switch on a 0.90 mm board
 
-    # Left Battery + Actuator Cavity (Z = 0.50 .. 2.90 mm)
-    left_cav_x0 = -CARD_LEN / 2 + WALL_THK   # -41.00
-    left_cav_x1 = RIB_X0                      # +1.20
-    left_cav_y0 = -CARD_WID / 2 + WALL_THK   # -25.20
-    left_cav_y1 = CARD_WID / 2 - WALL_THK    # +25.20
-    with BuildSketch(Plane.XY.offset(FLOOR_THK)):
-        with Locations(((left_cav_x0 + left_cav_x1) / 2.0, 0.0)):
-            RectangleRounded(left_cav_x1 - left_cav_x0, left_cav_y1 - left_cav_y0, 1.80)
-    extrude(amount=TRAY_TOP_Z - FLOOR_THK + 0.1, mode=Mode.SUBTRACT)
+_tongue_top = LAP_AL + TONGUE                                # 0.60, just below the board
+with BuildPart() as _claim_t:                                # what the plastic takes out of the tray
+    _slab(RF_X, RF_Y, FAR, FAR, -0.1, TRAY_TOP + 0.1)
+    _slab(RF_X - LAP, RF_Y - LAP, IN_X, IN_Y, LAP_AL, _tongue_top)
+    _slab(RF_X - 3.0, IN_Y - 0.01, RF_X + 0.1, IN_Y + WALL_TONGUE, LAP_AL, TRAY_TOP + 0.1)
+    _slab(IN_X - 0.01, RF_Y - LAP, IN_X + WALL_TONGUE, RF_Y + 0.1, LAP_AL, TRAY_TOP + 0.1)
+with BuildPart() as _tongue_t:                               # the tongue is thicker than the floor it replaces
+    _slab(RF_X - LAP, RF_Y - LAP, IN_X, IN_Y, LAP_AL, _tongue_top)
+    _slab(RF_X + 0.01, RF_Y + 0.01, FAR, FAR, -0.1, TRAY_TOP + 0.1, CUT)
+with BuildPart() as _claim_l:
+    _slab(RF_X, RF_Y, FAR, FAR, TRAY_TOP - 0.6, CARD_THK + 0.1)
+    _slab(RF_X - LAP, RF_Y - LAP, IN_X, IN_Y, TRAY_TOP - 0.6, CARD_THK - LAP_AL)
+with BuildPart() as _tongue_l:                               # reaches 0.10 mm below the lid, over parts no taller than 1.0
+    _slab(RF_X - LAP, RF_Y - LAP, IN_X - 0.1, IN_Y - 0.1, CARD_THK - LAP_AL - TONGUE, CARD_THK - LAP_AL)
+    _slab(RF_X + 0.01, RF_Y + 0.01, FAR, FAR, TRAY_TOP - 0.6, TRAY_TOP, CUT)
 
-    # Right Main 6L PCB Cavity (Z = 0.50 .. 2.90 mm)
-    right_cav_x0 = RIB_X1                     # +2.70
-    right_cav_x1 = CARD_LEN / 2 - WALL_THK    # +41.00
-    with BuildSketch(Plane.XY.offset(FLOOR_THK)):
-        with Locations(((right_cav_x0 + right_cav_x1) / 2.0, 0.0)):
-            RectangleRounded(right_cav_x1 - right_cav_x0, left_cav_y1 - left_cav_y0, 1.80)
-    extrude(amount=TRAY_TOP_Z - FLOOR_THK + 0.1, mode=Mode.SUBTRACT)
+ANT = P["ANT1"]
+SNAP = (28.5, 38.0)
+with BuildPart() as _lip:                                    # no screw fits at the antenna, so a lip with a snap bead holds that corner
+    _slab(SNAP[0], IN_Y - 0.70, SNAP[1], IN_Y - 0.10, 1.90, TRAY_TOP + 0.05)
+    _slab(SNAP[0] + 2.0, IN_Y - 0.15, SNAP[1] - 2.0, IN_Y + 0.12, 2.15, 2.40)
+with BuildPart() as _groove:
+    _slab(SNAP[0] + 1.8, IN_Y - 0.10, SNAP[1] - 1.8, IN_Y + 0.20, 2.10, 2.45)
+with BuildPart() as _ant_pocket:
+    _slab(ANT.box[0] - 0.4, ANT.box[1] - 0.4, ANT.box[2] + 0.4, ANT.box[3] + 0.4, TRAY_TOP - 0.2, TRAY_TOP + 0.15)
 
-    # Cable Pass-Through Notch in Thermal Partition Rib
-    with Locations(((RIB_X0 + RIB_X1) / 2.0, 0.0, (RIB_NOTCH_Z0 + RIB_NOTCH_Z1) / 2.0)):
-        Box(RIB_X1 - RIB_X0 + 0.4, RIB_NOTCH_Y, RIB_NOTCH_Z1 - RIB_NOTCH_Z0, mode=Mode.SUBTRACT)
+bottom_tray = _only(_tray.part - _claim_t.part - _c_ring(-0.1, RING_T + RING_GLUE, RING_RI - 0.05, RING_RO + 0.05), "Bottom_Tray_Al6061", AL)
+tray_corner = _only((_tray.part & _claim_t.part) + _tongue_t.part - _groove.part, "Tray_Corner_Plastic", PLASTIC)
+top_lid = _only(_lid.part - _claim_l.part, "Top_Lid_Al6061", AL_LID)
+lid_corner = _only((_lid.part & _claim_l.part) + _tongue_l.part + _lip.part - _ant_pocket.part, "Lid_Corner_Plastic", PLASTIC)
 
-    # Integral M1.2 PCB Standoff Bosses (Z = 0.50 .. 0.90 mm for 0.80 mm 6L PCB!)
-    for hx, hy in MTG_HOLES_GLOBAL:
-        with Locations((hx, hy, (FLOOR_THK + PCB_Z0) / 2.0)):
-            Cylinder(radius=1.50, height=PCB_Z0 - FLOOR_THK, mode=Mode.ADD)
-        with Locations((hx, hy, (FLOOR_THK + PCB_Z0) / 2.0)):
-            Cylinder(radius=0.65, height=PCB_Z0 - FLOOR_THK + 0.2, mode=Mode.SUBTRACT)
+# =================================================================================================
+# Board and everything on it, each part at the tallest its maker allows
+# =================================================================================================
+with BuildPart() as _b:
+    _x0, _y0, _x1, _y1 = BOARD.outline
+    _rounded(_x1 - _x0, _y1 - _y0, 2.0, PCB_Z0, PCB_Z1, (_x0 + _x1) / 2, (_y0 + _y1) / 2)
+    for _x, _y in PILLARS:
+        _rod(_x, _y, 2.50, PCB_Z0 - 0.1, PCB_Z1 + 0.1, CUT)
+    for _x, _y in MAGNETS:
+        _rod(_x, _y, 5.60, PCB_Z0 - 0.1, PCB_Z1 + 0.1, CUT)
+        _slab(_x - 2.80, _y0 - 1.0, _x + 2.80, _y, PCB_Z0 - 0.1, PCB_Z1 + 0.1, CUT)
+main_pcb = _only(_b.part, "Main_PCB_6L_FR4", Color(0.11, 0.36, 0.22))
 
-    # Rear Inlaid MagSafe Coupling Ring Annular Groove (Z = 0.00 .. 0.20 mm)
-    with BuildSketch(Plane.XY):
-        Circle(MAG_RING_ROUT)
-        Circle(MAG_RING_RIN, mode=Mode.SUBTRACT)
-    extrude(amount=MAG_RING_THK, mode=Mode.SUBTRACT)
+NAMES = {"U1": "U1_nRF5340", "U2": "U2_nPM1300", "U3": "U3_W25N04KW", "U4": "U4_W25N04KW", "U5": "U5_TPS7A20", "U6": "U6_LSM6DSV16X", "U7": "U7_DRV2605L",
+         "U8": "U8_USBLC6", "MK1": "MK1_MP34DT06J", "MK2": "MK2_MP34DT06J", "ANT1": "ANT1_2450AT18D0100", "D1": "D1_Status_LED", "SW1": "SW1_EVQP7J01P", "SW2": "SW2_MSK12C02"}
+LOOK = {"MK": Color(0.76, 0.66, 0.38), "AN": Color(0.86, 0.84, 0.78), "SW": Color(0.72, 0.73, 0.75), "D": Color(0.90, 0.92, 0.88), "L": Color(0.35, 0.35, 0.37),
+        "C": Color(0.74, 0.62, 0.48), "Y": Color(0.80, 0.80, 0.78)}
 
-    # Bottom PEEK RF Antenna Window Aperture directly under ANT1 (P0 FIX: Z = 0.00 .. 0.50 mm!)
-    with BuildSketch(Plane.XY):
-        with Locations((RF_BOT_CX, RF_BOT_CY)):
-            RectangleRounded(RF_BOT_W, RF_BOT_H, 1.50)
-    extrude(amount=FLOOR_THK + 0.05, mode=Mode.SUBTRACT)
 
-    # Recessed Pogo Insulator Bezel Cutout in Bottom Floor (Z = 0.00 .. 0.50 mm)
-    with BuildSketch(Plane.XY):
-        with Locations(J1_XY):
-            RectangleRounded(POGO_BEZ_W, POGO_BEZ_H, 0.80)
-    extrude(amount=FLOOR_THK + 0.05, mode=Mode.SUBTRACT)
+def _body(p: board_data.Placed) -> Solid:
+    """The part as a plain block. The two switches get their moving tip as a second, lower block."""
+    x0, y0, x1, y1 = p.box
+    blocks = [(x0, y0, x1, y1, p.height)]
+    if p.ref == "SW1":                                       # knob 1.7 wide, up to 1.25 above the board (Panasonic drawing no. 1)
+        blocks = [(x0, y0, p.x + 1.45, y1, p.height), (p.x + 1.45, p.y - 0.85, x1, p.y + 0.85, 1.25)]
+    elif p.ref == "SW2":
+        blocks = [(x0, y0, p.x + 1.40, y1, p.height), (p.x + 1.40, SLD_AT - 0.65, x1, SLD_AT + 0.65, 1.10)]
+    with BuildPart() as b:
+        for bx0, by0, bx1, by1, h in blocks:
+            _slab(bx0, by0, bx1, by1, PCB_Z1, PCB_Z1 + h)
+    return _only(b.part, NAMES.get(p.ref, p.ref), LOOK.get(p.ref[:2], LOOK.get(p.ref[:1], Color(0.15, 0.15, 0.17))))
 
-    # 4-Point Precision Lid Shear Alignment Pockets (Z = 2.60 .. 2.90 mm)
-    for tx, ty, tw, th in LID_TABS:
-        with Locations((tx, ty, TRAY_TOP_Z - LID_TAB_DEPTH / 2.0)):
-            Box(tw, th, LID_TAB_DEPTH + 0.05, mode=Mode.SUBTRACT)
 
-    # Side Control Open-Top CNC U-Notch Cutouts on +X Perimeter Wall (Z = 1.65 .. 2.90 mm)
-    with Locations((CARD_LEN / 2 - WALL_THK / 2, SW1_XY[1], (1.65 + TRAY_TOP_Z + 0.1) / 2.0)):
-        Box(WALL_THK + 0.4, 4.60, (TRAY_TOP_Z + 0.1) - 1.65, mode=Mode.SUBTRACT)
-    with Locations((CARD_LEN / 2 - WALL_THK / 2, SW2_XY[1], (1.65 + TRAY_TOP_Z + 0.1) / 2.0)):
-        Box(WALL_THK + 0.4, 5.80, (TRAY_TOP_Z + 0.1) - 1.65, mode=Mode.SUBTRACT)
+ic_solids = [_body(p) for p in P.values() if p.top and p.height > 0 and p.ref != "J2"]
 
-bottom_tray = tray_bp.part.solid()
-bottom_tray.label = "Bottom_Tray_Al6061"
-bottom_tray.color = Color(0.56, 0.58, 0.62)
+# =================================================================================================
+# Loose parts
+# =================================================================================================
 
-# ==============================================================================
-# 2. Top CNC 6061-T6 Aluminum Lid with 4-Point Shear Registration Tabs (Z = 2.60 .. 3.40 mm)
-# ==============================================================================
-with BuildPart() as lid_bp:
-    with BuildSketch(Plane.XY.offset(TRAY_TOP_Z)):
-        RectangleRounded(CARD_LEN, CARD_WID, CARD_CORNER_R)
-    extrude(amount=LID_THK)
 
-    top_edges = lid_bp.edges().filter_by(lambda e: abs(e.center().Z - CARD_THK) < 0.05)
-    chamfer(top_edges, length=0.25)
+def _part(label: str, color: Color, *steps) -> Solid:
+    with BuildPart() as b:
+        for step in steps:
+            step()
+    return _only(b.part, label, color)
 
-    # Integral CNC Shear Alignment Tabs mating into Bottom_Tray_Al6061 pockets
-    for tx, ty, tw, th in LID_TABS:
-        with Locations((tx, ty, TRAY_TOP_Z - LID_TAB_DEPTH / 2.0)):
-            Box(tw, th, LID_TAB_DEPTH, mode=Mode.ADD)
 
-    # Top PEEK RF Antenna & Status Window Aperture
-    with BuildSketch(Plane.XY.offset(TRAY_TOP_Z - 0.05)):
-        with Locations((RF_WIN_CX, RF_WIN_CY)):
-            RectangleRounded(RF_WIN_W, RF_WIN_H, 1.50)
-    extrude(amount=LID_THK + 0.10, mode=Mode.SUBTRACT)
+battery = _part("LiPo_Battery", Color(0.18, 0.22, 0.28), lambda: _rounded(BAT_W, BAT_H, 1.5, FLOOR, FLOOR + BAT_T, BAT_X, BAT_Y))
+battery_foam = _part("Battery_Foam", Color(0.12, 0.12, 0.14), lambda: _rounded(BAT_W - 2, BAT_H - 2, 1.0, FLOOR + BAT_T, TRAY_TOP - LID_PAD, BAT_X, BAT_Y))
+motor = _part("Vibration_Motor", Color(0.75, 0.72, 0.65), lambda: _rod(MOTOR_X, MOTOR_Y, MOTOR_D, FLOOR, FLOOR + MOTOR_T))
+magsafe_ring = _only(_c_ring(0.0, RING_T, RING_RI, RING_RO), "MagSafe_Steel_Ring", Color(0.28, 0.30, 0.34))
+dock_magnets = [_part(f"Dock_Magnet_{t}", Color(0.78, 0.80, 0.84), lambda q=q: _rod(q[0], q[1], MAGNET_D, FLOOR, FLOOR + MAGNET_T)) for t, q in zip("LR", MAGNETS)]
 
-    # Dual Top Acoustic Micro-Ports directly above MK1 & MK2 (1.20 mm dia)
-    for mx, my in [MK1_XY, MK2_XY]:
-        with Locations((mx, my, TRAY_TOP_Z + LID_THK / 2.0)):
-            Cylinder(radius=0.60, height=LID_THK + 0.10, mode=Mode.SUBTRACT)
 
-top_lid = lid_bp.part.solid()
-top_lid.label = "Top_Lid_Al6061"
-top_lid.color = Color(0.64, 0.66, 0.70)
+def _bezel() -> None:                                        # a plug in the floor, trapped by an inner flange under the board
+    _rounded(11.20, 3.80, 0.9, 0.0, FLOOR, J1_X, J1_Y)
+    _rounded(12.60, 5.00, 0.9, FLOOR, PCB_Z0, J1_X, J1_Y)
+    for x, y in CONTACTS:
+        _rod(x, y, CONTACT_HOLE_D, -0.1, PCB_Z0 + 0.1, CUT)
 
-# ==============================================================================
-# 3 & 4. Dual-Sided PEEK Dielectric RF Windows (Top + Bottom under ANT1!)
-# ==============================================================================
-rf_window = rounded_prism(RF_WIN_W, RF_WIN_H, TRAY_TOP_Z, CARD_THK, 1.50, RF_WIN_CX, RF_WIN_CY)
-rf_window.label = "RF_Window_PEEK"
-rf_window.color = Color(0.14, 0.16, 0.20)
 
-rf_window_bot = rounded_prism(RF_BOT_W, RF_BOT_H, 0.0, FLOOR_THK, 1.50, RF_BOT_CX, RF_BOT_CY)
-rf_window_bot.label = "RF_Window_PEEK_Bot"
-rf_window_bot.color = Color(0.14, 0.16, 0.20)
+contact_bezel = _part("Contact_Bezel", PLASTIC, _bezel)
+contact_support = _part("Contact_Support_Pad", Color(0.55, 0.56, 0.60),      # stops the dock's spring pins from bowing the board
+                        lambda: _slab(J1_X - 5.0, J1_Y - 1.5, J1_X + 5.0, J1_Y + 1.5, PCB_Z1, TRAY_TOP))
+PMIC, IMU, LED = P["U2"], P["U6"], P["D1"]
+thermal_pad = _part("Thermal_Pad", Color(0.30, 0.58, 0.82), lambda: _slab(PMIC.x - 2.4, PMIC.y - 2.4, PMIC.x + 2.4, PMIC.y + 2.4, PCB_Z1 + PMIC.height, TRAY_TOP))
+gaskets = [_part(f"Mic_Gasket_{i}", DARK, lambda q=q, i=i: _rod(q[0], q[1], GASKET_OD, PCB_Z1 + P[f"MK{i}"].height, TRAY_TOP),
+                 lambda q=q: _rod(q[0], q[1], GASKET_ID, PCB_Z1, TRAY_TOP + 0.1, CUT)) for i, q in enumerate(MIC_PORTS, 1)]
+sensor_shim = _part("Sensor_Shim", Color(0.82, 0.36, 0.28),                  # stiff: carries the phone's vibration from the case into the board
+                    lambda: _slab(IMU.x - 1.7, IMU.y - 1.5, IMU.x + 1.7, IMU.y + 1.5, FLOOR, PCB_Z0))
+washers = [_part(f"Board_Washer_{i}", Color(0.86, 0.86, 0.84), lambda q=q: _rod(q[0], q[1], 3.50, PCB_Z1, PCB_Z1 + WASHER_T),
+                 lambda q=q: _rod(q[0], q[1], 2.60, PCB_Z1 - 0.1, PCB_Z1 + WASHER_T + 0.1, CUT)) for i, q in enumerate(PILLARS, 1)]
+screws = [_part(f"Screw_M1.2x2_{i}", Color(0.30, 0.31, 0.33), lambda q=q: _rod(q[0], q[1], SCREW_HEAD_D, SCREW_SEAT, SCREW_SEAT + SCREW_HEAD_H),
+                lambda q=q: _rod(q[0], q[1], TAP_D, SCREW_SEAT - SCREW_LEN, SCREW_SEAT)) for i, q in enumerate(PILLARS + POSTS, 1)]  # shank drawn at the thread root
+light_pipe = _part("LED_Light_Pipe", Color(0.88, 0.94, 0.96), lambda: _rod(LED.x, LED.y, 1.55, TRAY_TOP - 0.1, CARD_THK),
+                   lambda: _rod(LED.x, LED.y, 2.40, PCB_Z1 + LED.height + 0.35, TRAY_TOP))
 
-# ==============================================================================
-# 5. Rear Inlaid MagSafe Ferritic Steel Ring (Z = 0.00 .. 0.20 mm)
-# ==============================================================================
-with BuildPart() as magring_bp:
-    with BuildSketch(Plane.XY):
-        Circle(MAG_RING_ROUT)
-        Circle(MAG_RING_RIN, mode=Mode.SUBTRACT)
-    extrude(amount=MAG_RING_THK)
-magsafe_ring = magring_bp.part.solid()
-magsafe_ring.label = "MagSafe_Steel_Ring"
-magsafe_ring.color = Color(0.28, 0.30, 0.34)
 
-# ==============================================================================
-# 6. Ultra-Slim 203840 LiPo Pouch Cell (40x38x2.0 mm, Z = 0.50 .. 2.50 mm)
-# ==============================================================================
-battery = rounded_prism(BAT_W, BAT_H, FLOOR_THK, FLOOR_THK + BAT_T, 1.50, BAT_CX, BAT_CY)
-battery.label = "LiPo_Battery_203840"
-battery.color = Color(0.18, 0.22, 0.28)
+def _button() -> None:                                       # 0.15 mm proud so a thumb finds it
+    _slab(IN_X + FLANGE_T - 0.10, BTN.y - BTN_STEM / 2, CARD_LEN / 2 + 0.15, BTN.y + BTN_STEM / 2, CTRL_Z0 + 0.10, TRAY_TOP - 0.10)
+    _slab(BTN.box[2] + 0.10, BTN.y - BTN_STEM / 2 - 0.80, IN_X + FLANGE_T, BTN.y + BTN_STEM / 2 + 0.80, CTRL_Z0 + 0.10, TRAY_TOP - 0.10)
 
-# ==============================================================================
-# 7. PORON Battery Swelling / Retention Cushion (Z = 2.50 .. 2.90 mm)
-# ==============================================================================
-poron_pad = rounded_prism(BAT_W - 2.0, BAT_H - 2.0, FLOOR_THK + BAT_T, TRAY_TOP_Z, 1.00, BAT_CX, BAT_CY)
-poron_pad.label = "Battery_Poron_Pad"
-poron_pad.color = Color(0.12, 0.12, 0.14)
 
-# ==============================================================================
-# 8. Coin LRA Haptic Actuator (Dia 8.0 x 2.0 mm, Z = 0.50 .. 2.50 mm)
-# ==============================================================================
-with BuildPart() as lra_bp:
-    with Locations((-28.0, -20.0, FLOOR_THK + 1.00)):
-        Cylinder(radius=4.00, height=2.00)
-coin_lra = lra_bp.part.solid()
-coin_lra.label = "Coin_LRA_Haptic"
-coin_lra.color = Color(0.75, 0.72, 0.65)
+def _slider() -> None:                                       # its flange covers the slot at both ends of the travel; the switch's tip sits in the pocket
+    _slab(IN_X + FLANGE_T - 0.05, SLD_AT - SLD_STEM / 2, CARD_LEN / 2 - 0.05, SLD_AT + SLD_STEM / 2, CTRL_Z0 + 0.10, TRAY_TOP - 0.10)
+    half = SLD_STEM / 2 + SLIDE_TRAVEL + 0.40
+    _slab(IN_X + 0.05, SLD_AT - half, IN_X + FLANGE_T, SLD_AT + half, CTRL_Z0 + 0.10, TRAY_TOP - 0.10)
+    _slab(IN_X, SLD_AT - 0.75, SLD.box[2] + 0.20, SLD_AT + 0.75, CTRL_Z0, PCB_Z1 + 1.20, CUT)
 
-# ==============================================================================
-# 9 & 10. Keyed N52 Magnetic Dock Alignment Magnets (2x Dia 4.0 x 1.8 mm)
-# Exact 0.00 mm X/Y mating with VoxDock N52 magnets when docked!
-# ==============================================================================
-with BuildPart() as mag_l_bp:
-    with Locations((-15.0, -21.25, FLOOR_THK + 0.90)):
-        Cylinder(radius=2.00, height=1.80)
-dock_mag_l = mag_l_bp.part.solid()
-dock_mag_l.label = "Dock_Magnet_N52_L"
-dock_mag_l.color = Color(0.78, 0.80, 0.84)
 
-with BuildPart() as mag_r_bp:
-    with Locations((-4.0, -21.25, FLOOR_THK + 0.90)):
-        Cylinder(radius=2.00, height=1.80)
-dock_mag_r = mag_r_bp.part.solid()
-dock_mag_r.label = "Dock_Magnet_N52_R"
-dock_mag_r.color = Color(0.78, 0.80, 0.84)
+record_button = _part("Record_Button", Color(0.84, 0.24, 0.20), _button)
+mode_slider = _part("Mode_Slider", Color(0.26, 0.28, 0.32), _slider)
 
-# ==============================================================================
-# 11. Main 6-Layer 0.80mm FR-4 POFV PCB (Z = 0.90 .. 1.70 mm)
-# ==============================================================================
-with BuildPart() as pcb_bp:
-    with BuildSketch(Plane.XY.offset(PCB_Z0)):
-        with Locations((PCB_CX, PCB_CY)):
-            RectangleRounded(PCB_LEN, PCB_WID, PCB_CORNER_R)
-    extrude(amount=PCB_THK)
-    for hx, hy in MTG_HOLES_GLOBAL:
-        with Locations((hx, hy, PCB_Z0 + PCB_THK / 2.0)):
-            Cylinder(radius=0.70, height=PCB_THK + 0.1, mode=Mode.SUBTRACT)
-main_pcb = pcb_bp.part.solid()
-main_pcb.label = "Main_PCB_6L_FR4"
-main_pcb.color = Color(0.11, 0.36, 0.22)
-
-# ==============================================================================
-# 12. Populated Major Real-Footprint ICs & Acoustic/RF Packages Seated on PCB (Z = 1.70 .. <=2.80 mm)
-# ==============================================================================
-ic_specs = [
-    ("U1_nRF5340", U1_XY, 7.0, 7.0, 0.85, Color(0.15, 0.15, 0.17)),
-    ("U2_nPM1300", U2_XY, 5.0, 5.0, 0.85, Color(0.18, 0.16, 0.16)),
-    ("U3_W25N04KW_0", U3_XY, 8.0, 6.0, 0.80, Color(0.16, 0.17, 0.19)),
-    ("U4_W25N04KW_1", U4_XY, 8.0, 6.0, 0.80, Color(0.16, 0.17, 0.19)),
-    ("MK1_MP34DT06J", MK1_XY, 3.0, 4.0, 1.00, Color(0.76, 0.66, 0.38)),
-    ("MK2_MP34DT06J", MK2_XY, 3.0, 4.0, 1.00, Color(0.76, 0.66, 0.38)),
-    ("U6_LIS25BA_VPU", U6_XY, 2.5, 2.5, 0.86, Color(0.32, 0.34, 0.38)),
-    ("U7_DRV2605L", U7_XY, 3.0, 3.0, 1.10, Color(0.20, 0.20, 0.22)),
-    ("ANT1_2450MHz", ANT1_XY, 3.2, 1.6, 1.10, Color(0.86, 0.84, 0.78)),
-]
-ic_solids = []
-for name, (ix, iy), iw, ih, iz, col in ic_specs:
-    with BuildPart() as ic_bp:
-        with Locations((ix, iy, PCB_Z1 + iz / 2.0)):
-            Box(iw, ih, iz)
-    s = ic_bp.part.solid()
-    s.label = name
-    s.color = col
-    ic_solids.append(s)
-
-# ==============================================================================
-# 13. Silicone Thermal Interface Pad (TIM) bridging U2 PMIC to Top Lid (Z=2.55..2.90)
-# ==============================================================================
-with BuildPart() as tim_bp:
-    with Locations((U2_XY[0], U2_XY[1], (PCB_Z1 + 0.85 + TRAY_TOP_Z) / 2.0)):
-        Box(4.8, 4.8, TRAY_TOP_Z - (PCB_Z1 + 0.85))
-tim_pad = tim_bp.part.solid()
-tim_pad.label = "PMIC_Thermal_TIM_Pad"
-tim_pad.color = Color(0.30, 0.58, 0.82)
-
-# ==============================================================================
-# 14 & 15. Acoustic Sealing Gaskets (MK1 & MK2 -> Top Lid, Z=2.70..2.90) + VPU Coupler (Z=0.50..0.90)
-# ==============================================================================
-gasket_solids = []
-for g_idx, (mx, my) in enumerate([MK1_XY, MK2_XY], 1):
-    with BuildPart() as g_bp:
-        with BuildSketch(Plane.XY.offset(PCB_Z1 + 1.00)):
-            with Locations((mx, my)):
-                Circle(1.25)
-                Circle(0.60, mode=Mode.SUBTRACT)
-        extrude(amount=TRAY_TOP_Z - (PCB_Z1 + 1.00))
-    gs = g_bp.part.solid()
-    gs.label = f"Acoustic_Gasket_MK{g_idx}"
-    gs.color = Color(0.18, 0.18, 0.20)
-    gasket_solids.append(gs)
-
-with BuildPart() as vpu_pad_bp:
-    with Locations((U6_XY[0], U6_XY[1], (FLOOR_THK + PCB_Z0) / 2.0)):
-        Box(2.8, 2.8, PCB_Z0 - FLOOR_THK)
-vpu_coupler = vpu_pad_bp.part.solid()
-vpu_coupler.label = "VPU_Silicone_Acoustic_Coupler"
-vpu_coupler.color = Color(0.82, 0.36, 0.28)
-
-# ==============================================================================
-# 16. Recessed Insulated 4-Pin Pogo Bezel (Z = 0.00 .. 0.90 mm -> meets B.Cu J1 pads!)
-# ==============================================================================
-with BuildPart() as pogo_bp:
-    with BuildSketch(Plane.XY):
-        with Locations(J1_XY):
-            RectangleRounded(POGO_BEZ_W, POGO_BEZ_H, 0.80)
-    extrude(amount=PCB_Z0)
-    for dx in (-3.81, -1.27, 1.27, 3.81):
-        with Locations((J1_XY[0] + dx, J1_XY[1], 0.20)):
-            Cylinder(radius=0.68, height=0.42, mode=Mode.SUBTRACT)
-pogo_bezel = pogo_bp.part.solid()
-pogo_bezel.label = "Pogo_Bezel_PEEK"
-pogo_bezel.color = Color(0.14, 0.15, 0.18)
-
-# ==============================================================================
-# 17 & 18. Anti-Fallout T-Flange Retained CNC Side Controls (P0 FIX!)
-# Outer boss sits flush in +X U-notch (X=41.00..42.80); integral inner retention flange
-# (X=40.40..41.00) is wider than the U-notch opening so neither control can slide out!
-# ==============================================================================
-with BuildPart() as btn_bp:
-    with Locations((CARD_LEN / 2 - WALL_THK / 2, SW1_XY[1], 1.65 + 0.575)):
-        Box(WALL_THK, 4.20, 1.15)
-    with Locations((CARD_LEN / 2 - WALL_THK - 0.30, SW1_XY[1], 1.65 + 0.575)):
-        Box(0.60, 5.40, 1.15, mode=Mode.ADD)
-rec_button = btn_bp.part.solid()
-rec_button.label = "Record_Button_Al"
-rec_button.color = Color(0.84, 0.24, 0.20)
-
-with BuildPart() as sld_bp:
-    with Locations((CARD_LEN / 2 - WALL_THK / 2, SW2_XY[1], 1.65 + 0.575)):
-        Box(WALL_THK, 5.40, 1.15)
-    with Locations((CARD_LEN / 2 - WALL_THK - 0.30, SW2_XY[1], 1.65 + 0.575)):
-        Box(0.60, 6.60, 1.15, mode=Mode.ADD)
-mode_slider = sld_bp.part.solid()
-mode_slider.label = "Mode_Slider_Al"
-mode_slider.color = Color(0.26, 0.28, 0.32)
-
-# Assemble into labeled multi-solid Compound (indices 0 & 1 = outer enclosure shell)
-all_solids = [
-    bottom_tray,
-    top_lid,
-    rf_window,
-    rf_window_bot,
-    magsafe_ring,
-    battery,
-    poron_pad,
-    coin_lra,
-    dock_mag_l,
-    dock_mag_r,
-    main_pcb,
-    *ic_solids,
-    tim_pad,
-    *gasket_solids,
-    vpu_coupler,
-    pogo_bezel,
-    rec_button,
-    mode_slider,
-]
-
-model = Compound(children=all_solids, label="VoxCard_RevC_Assembly")
+all_solids: List[Solid] = [bottom_tray, tray_corner, top_lid, lid_corner, magsafe_ring, battery, battery_foam, motor, *dock_magnets, main_pcb, *ic_solids, thermal_pad,
+                           *gaskets, sensor_shim, *washers, contact_bezel, contact_support, light_pipe, record_button, mode_slider, *screws]
+model = Compound(children=all_solids, label="VoxCard_RevD_Assembly")
 result = model
+
+if __name__ == "__main__":
+    for s in all_solids:
+        b = s.bounding_box()
+        print(f"{s.label:24s} Z {b.min.Z:5.2f} .. {b.max.Z:5.2f}   X {b.min.X:6.2f} .. {b.max.X:6.2f}   Y {b.min.Y:6.2f} .. {b.max.Y:6.2f}   {s.volume:9.2f} mm3")

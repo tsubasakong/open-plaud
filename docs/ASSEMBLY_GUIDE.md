@@ -1,42 +1,122 @@
-# VoxCard Rev A — Mechanical Assembly & Manufacturing Guide
+# Building the first VoxCards
 
-This guide walks through fabricating and assembling **VoxCard Rev A** (`85.6 × 54.0 × 3.40 mm`) and **VoxDock Rev A** (`58.0 × 22.0 × 9.50 mm`).
+**Nobody has built Rev D yet.** Build about five, in this order, and expect to find mistakes. Do not order metal cases
+until the printed one fits (step 8).
 
----
+The [test program](../firmware/bringup/README.md) for section 3 has never run on a board. The product firmware does not
+exist yet, and without it the card will not charge.
 
-## 1. Fabrication Notes
+## 1. Order the boards
 
-| Part | Recommended Process | Material & Finish | Key Tolerance / DFM Notes |
-| :--- | :--- | :--- | :--- |
-| `Bottom_Tray_Al6061` | 3-Axis / 5-Axis Vacuum-Fixture CNC | 6061-T6 Al, bead-blast + matte dark-gray hard anodize | `0.50 mm` cavity floor; open-top U-notches on `+X` wall prevent fragile thin top slivers; mask 4× M1.2 standoff tops for GND contact |
-| `Top_Lid_Al6061` | Vacuum-Fixture CNC / Stamped + CNC | 6061-T6 Al, matched anodize | `0.50 mm` thick; `Ø1.20 mm` acoustic ports aligned to `MK1`/`MK2`; `14.0 × 11.8 mm` cutout for PEEK RF window |
-| `RF_Window_PEEK` | CNC / Injection Molded | Matte Black PEEK or Glass-Filled PC ($\varepsilon_r \approx 3.2$) | Flush-bonded into `Top_Lid_Al6061` aperture with structural cyanoacrylate/epoxy |
-| `MagSafe_Steel_Ring` | Photo-Etched / Laser-Cut Shim | `0.20 mm` 430 Ferritic Stainless Steel | Bonded flush into `0.20 mm` rear annular groove (`R20.0 .. R23.5 mm`); cover exterior with `0.10 mm` laser-etched PET wear film |
-| `Main_PCB_4L_FR4` | Standard 4-Layer PCB + SMT (JLCPCB) | `0.60 mm` FR-4 TG155, ENIG gold finish | `0.127 mm` min trace/space, `0.20/0.40 mm` vias; ENIG required for wear-resistant `J1` pogo pads |
-| `VoxDock_PCB_2L_FR4` | Standard 2-Layer PCB + SMT | `1.60 mm` FR-4, ENIG / HASL | Standard `0.15 mm` rules; hand-solder or wave-solder `J2` 4-pin Mill-Max spring pogo pins |
-| `PMIC_Thermal_TIM_Pad` | Die-Cut Thermal Pad | `0.45 mm` Silicone TIM ($k \ge 3.0\text{ W/(m·K)}$) | Bridges `U2 nPM1300` top (`Z = 2.45 mm`) directly to `Top_Lid_Al6061` inner roof (`Z = 2.90 mm`) |
-| `Acoustic_Gasket_MK1/2` | Die-Cut Acoustic Seal | `0.32 mm` Closed-Cell EPDM Foam (`Ø2.5 OD / Ø1.2 ID`) | Seals `ICS-41350` acoustic ports directly to `Top_Lid` to prevent internal cavity echo |
-| `VPU_Silicone_Coupler` | Die-Cut High-Durometer Elastomer | `0.50 mm` Shore 50A Silicone (`2.8 × 2.8 mm`) | Mechanically couples bottom aluminum skin (`Z = 0.50`) to PCB underside directly beneath `U6 LIS25BA` (`Z = 1.00`) |
+Send everything in the `gerbers` folder of each board as one zip:
+[card](../ecad/voxcard_main/exports/gerbers), [dock](../ecad/voxdock/exports/gerbers).
 
----
+| | Card | Dock |
+|---|---|---|
+| Size | 37 × 48 mm | 41 × 17.5 mm |
+| Layers | 6 | 2 |
+| Thickness | 0.80 mm | 1.60 mm |
+| Layer stack | as in [ARCHITECTURE.md](ARCHITECTURE.md#the-cards-circuit-board) | standard |
+| Copper | 35 µm outside, 17.5 µm inside | 35 µm |
+| Surface | ENIG gold. Hard gold on the four dock contacts for cards that will be docked daily | ENIG gold |
+| Vias | 0.30 mm with 0.15 mm hole, filled and plated over | standard |
+| Smallest track and gap | 0.09 mm | 0.15 mm |
+| Impedance | 50 Ω ± 10 % for the 0.15 mm antenna line on the top layer, over the ground on inner layer 1 | none |
 
-## 2. Step-by-Step VoxCard Assembly Sequence
+Ask the maker to confirm the card's layer stack **before** paying. If they use other insulation thicknesses, the
+antenna line needs another width: change `RF_W` in [rules.py](../ecad/revd/rules.py) and generate the board again.
 
-1. **Bottom Tray Prep**: Bond `MagSafe_Steel_Ring` flush into the rear `-Z` annular groove. Press-fit `Pogo_Bezel_PEEK` into the `-Y` floor cutout from inside (`Z = 0.00 .. 1.00 mm`). Bond the two `Ø4.0 × 1.8 mm` N52 alignment magnets (`Dock_Magnet_N52_L` = North-down, `Dock_Magnet_N52_R` = South-down for foolproof polarization!) and the `Ø8.0 × 2.0 mm` `Coin_LRA_Haptic` into the Actuator Bay using thin cyanoacrylate.
-2. **VPU Acoustic Coupler**: Place the `0.50 mm` `VPU_Silicone_Acoustic_Coupler` pad directly on the PCB-bay floor at `(+17.75, +2.00)` (aligned under `U6 LIS25BA`).
-3. **Side Controls**: Drop `Record_Button_Al` (crimson anodized) and `Mode_Slider_Al` (matte black) into the two open-top CNC U-notches on the `+X` wall (`Y = +4.00` and `Y = -2.50`).
-4. **Main PCB Installation**: Seat `Main_PCB_4L_FR4` onto the 4× integral M1.2 aluminum standoffs (`Z = 1.00 mm`), ensuring `J1` gold pads seat cleanly over `Pogo_Bezel_PEEK` and `SW1`/`SW2` actuators mate with the side controls. Secure with 4× `M1.2 × 1.5 mm` ultra-low-head micro-screws (or structural staking adhesive).
-5. **Battery & LRA Wiring**: Seat the `203840` (`40 × 38 × 2.0 mm`) HV LiPo cell into the Left Battery Bay with thin PSA transfer tape. Route the `VBAT+`, `NTC`, `GND`, `LRA+`, `LRA-` micro-flex leads through the `9.0 mm` partition-rib notch and solder cleanly to PCB `J2`.
-6. **Acoustic Gaskets, TIM Pad & Swelling Cushion**:
-   - Place `Acoustic_Gasket_MK1` & `MK2` concentrically over `MK1`/`MK2` MEMS mics (`Z = 2.58 .. 2.90 mm`).
-   - Place `PMIC_Thermal_TIM_Pad` (`4.8 × 4.8 × 0.45 mm`) onto `U2 nPM1300` (`Z = 2.45 .. 2.90 mm`).
-   - Place `Battery_Poron_Pad` (`38 × 36 × 0.40 mm`) atop the LiPo cell (`Z = 2.50 .. 2.90 mm`) for gentle retention + 20% swelling compliance.
-7. **Lid Closure**: Pre-bond `RF_Window_PEEK` into `Top_Lid_Al6061`. Dispense a `0.4 mm` bead of reworkable structural perimeter adhesive (e.g., Loctite 3D / T-7000) along the tray perimeter rim and thermal rib top, then clamp `Top_Lid_Al6061` flush to `Z = 3.40 mm`.
+For assembly, send the parts list and the placement file: card
+([parts](../ecad/voxcard_main/voxcard_main_bom.csv), [placement](../ecad/voxcard_main/voxcard_main_pnp.csv)), dock
+([parts](../ecad/voxdock/voxdock_bom.csv), [placement](../ecad/voxdock/voxdock_pnp.csv)).
 
----
+- All parts sit on the top side.
+- Leave out the parts marked "wired by hand". The positions `C28`, `C29` and `C30` stay empty until the antenna is tuned.
+- Leave out the dock's four spring pins (`J2`) too. You solder them yourself in step 5.
+- Compare pin 1 of every chip, both switches and the light with the [assembly drawing](../ecad/voxcard_main/exports/voxcard_main_assembly_drawing.pdf) in the maker's preview. Makers count rotation differently.
+- Order a few mode sliders (MSK12C02) early and measure one. The design allows 1.50 mm of height and 1.6 mm of travel, and both numbers come from a shop listing.
 
-## 3. Step-by-Step VoxDock Assembly Sequence
+## 2. Print the case and buy the rest
 
-1. Bond the two keyed `Ø4.0 × 1.2 mm` N52 magnets into the blind underside pockets of `VoxDock_Cradle_TPU` (matching opposite polarity to `VoxCard` so the card snaps in strictly one orientation).
-2. Mount `VoxDock_PCB_2L_FR4` (with `J1` USB-C and `J2` 4-pin pogo pins soldered) onto the 2× M2 standoffs inside `VoxDock_Base_Al6061` with 2× `M2 × 3 mm` screws, aligning USB-C flush with the `-X` cutout.
-3. Seat `VoxDock_Cradle_TPU` onto `VoxDock_Base_Al6061` (`Z = 7.50 mm`), guiding the 4 spring pogo pin tips cleanly through the 4 cradle bores.
+- Print the seven `print_*.stl` files in [mcad/exports](../mcad/exports) in resin or MJF nylon, in layers of 0.05 mm or finer. The tray and lid come out in one piece here; in metal they need the glued plastic corner.
+- Everything else, from the battery to the rubber feet, is in [case_parts.csv](../mcad/case_parts.csv) with sizes.
+- The battery is a custom order. A stock 2.0 × 30 × 40 mm cell with its own protection circuit fits for the first cards. Glue a separate 10 kΩ thermistor to it.
+- Measure the boards when they arrive. Up to 0.90 mm thick, everything fits even with the tallest parts.
+
+## 3. Test each board before it goes into a case
+
+1. Check the solder joints under magnification.
+2. With a multimeter, check that none of the pads `TP1` to `TP5` on the underside is shorted to `TP6`.
+3. Solder a 10 kΩ resistor between the pads `T` and `B−`. It stands in for the battery's thermistor.
+4. Feed 3.7 V from a bench supply, limited to 100 mA, into `B+` and `B−`.
+5. Measure against `TP6` (ground):
+
+| Pad | What it is | Expect |
+|---|---|---|
+| `TP1` | `VSYS` | about 3.7 V |
+| `TP2` | 1.8 V supply | 1.75 to 1.85 V |
+| `TP3` | 3.0 V supply | 2.9 to 3.1 V |
+| `TP4` | microphone supply | 0 V until firmware switches it on |
+| `TP5` | battery | 3.7 V |
+
+6. Connect a debug probe that works with 1.8 V through a Tag-Connect TC2030-CTX-NL cable (the one wired for Arm Cortex) and read the processor's ID.
+7. Load the [test program](../firmware/bringup/README.md) and read its report. It checks the power chip, both flash chips, the vibration sensor, both microphones, both lights and the record button. "U7 finds no motor" is right here, because the motor is not soldered yet.
+8. Try the motor. Raise the supply's limit to 300 mA first, because this motor takes [up to 190 mA](https://datasheet.sic-components.com/small-electric-vibrator-motor.html) to start. Hold its two leads on `M+` and `M−` and run the program again. The motor should buzz for half a second.
+9. When everything passes, remove the resistor. The motor and the battery are soldered in section 4.
+
+## 4. Put the card together
+
+![Every part of the card](../mcad/exports/voxcard_exploded_views.png)
+
+1. **Back.** Glue the steel ring into its groove. The gap in the ring faces the contacts.
+2. **Tray.** Glue in the contact bezel, the two magnets and the motor. The magnets' poles are in [case_parts.csv](../mcad/case_parts.csv). Try them against the dock's magnets before the glue sets.
+3. **Under the board.** Lay in the insulating film, then glue the sensor shim where the vibration sensor (`U6`) will sit.
+4. **Board.** Set it over the four pillars, parts facing up. Drop the button and slider into their slots from above.
+5. **Battery.** Fix it with thin double-sided tape and lay the foam on top. Lead the wires through the opening in the rib. Solder the motor to `M+` and `M−` first, then the battery: `B−`, `T`, and `B+` last. Keep the bare ends covered until then. Run the test program once more before the lid goes on: the motor must buzz now.
+6. **On the board.** Put on the four washers, the thermal pad on the power chip (`U2`), the silicone pad behind the contacts, and a gasket on each microphone. **The gasket's hole goes over the sound port, which is 0.78 mm off the middle.**
+7. **Lid.** Put in the light pipe, or a drop of clear UV resin. Hook in the antenna corner first, then lay the lid down and tighten the six M1.2 screws by hand, crosswise.
+
+If the lid does not lie flat on its own, stop and find out what is in the way. Do not pull it down with the screws.
+
+## 5. Put the dock together
+
+1. Glue the two magnets into the cradle from below, poles as in [case_parts.csv](../mcad/case_parts.csv).
+2. Put the four spring pins into the board, screw the board to the cradle with four M2 × 5 screws so that the cradle holds the pins straight, and solder them from below.
+3. Plug in USB-C without a card. The green light comes on, and `TP1` to `TP2` on the dock's board reads 5 V.
+4. Close the base with the other four screws and stick on the feet.
+
+## 6. The first charge
+
+- Charge only with firmware that sets the end voltage to 4.20 V, starts at 105 mA or less, and stops below 0 °C and above 45 °C.
+- Charge only a cell with its own protection circuit, on a surface that cannot burn, and stay with it.
+- Measure the battery's temperature yourself during the first charge. Do not rely on the thermistor alone.
+
+## 7. What to measure on the first five
+
+| Measure | The design expects |
+|---|---|
+| Current while recording a meeting | 5 to 13 mA |
+| Current in sleep | about 12 µA plus the power chip |
+| Supply ripple | a few mV, up to 50 mV in the battery-saving mode |
+| Motor start with a nearly empty battery (3.3 V) | the card does not restart. It may take 220 mA, and the power chip allows about 270 mA |
+| Speed of the 32 MHz crystal | less than 40 ppm too fast or too slow. Its setting in the [firmware plan](../firmware/ARCHITECTURE.md) is calculated |
+| Warmest spot on the case, charging at 210 mA | 12 °C above the room |
+| Antenna, with the lid on, from 2.40 to 2.48 GHz | at least 10 dB return loss after tuning `R10` and `C28` to `C30` |
+| Bluetooth range, next to a Nordic development kit | shorter; about half the radiated power |
+| Dock contacts | all four connect in 100 of 100 tries |
+| Sound from both microphones | no whistle from the supplies, no echo from a leaking gasket |
+| A phone call through the vibration sensor | **unknown.** This is the biggest open question of the product |
+
+## 8. When to order metal cases
+
+All of these have to be true for the printed version first:
+
+- The lid closes without force, and the button and slider work through the case.
+- The dock connects every time.
+- A phone call recorded through the vibration sensor can be understood.
+- The mode slider, the board thickness and the battery have been measured.
+
+Then order one metal set. The STEP files are in [mcad/exports](../mcad/exports). Tell the maker: 6061-T6 aluminium, no
+anodising on the four pillars inside the tray (they ground the case), and the antenna corner is a separate plastic part
+that must never be plated or painted with metal. Measure and tune the antenna again in the metal case. Printed plastic
+hides what the aluminium does to it.

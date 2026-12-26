@@ -1,0 +1,38 @@
+* VoxCard Rev D: both switching supplies of the nPM1300 at 200 mA, the most each is rated for. Output stage only
+* Switching 3.6 MHz (Nordic nPM1300 data, PWM mode). L1, L2: 2.2 uH, 0.115 ohm (Murata DFE201610E-2R2M).
+* Output capacitors: 10 uF 10 V X5R 0603, about 9 uF left at 1.8 V and 7 uF at 3.0 V; 5 mohm and 0.5 nH each.
+* The chip's control loop is not modelled (Nordic publishes no model), so this shows ripple and coil current, not stability.
+* The duty is set for the right average voltage with the coil's and switch's losses included.
+.param vin=3.7 f=3.6Meg t=1/f
+.param r1=1.8/0.2 r2=3.0/0.2
+.param d1='(1.8+0.2*0.265)/vin' d2='(3.0+0.2*0.265)/vin'
+Vin in 0 DC {vin}
+* first supply, 1.8 V, 200 mA
+Vg1 g1 0 PULSE(0 1 0 2n 2n {d1*t-2n} {t})
+B1 sw1 0 V = V(in)*V(g1)
+Rs1 sw1 a1 0.15
+L1 a1 b1 2.2u IC=0.2
+Rl1 b1 vdd1v8 0.115
+Cp1 vdd1v8 c1 9u IC=1.8
+Rc1 c1 e1 5m
+Lc1 e1 0 0.5n
+R1 vdd1v8 0 {r1}
+* second supply, 3.0 V, 200 mA (starting the motor takes up to 190 mA, the microphones 1 mA)
+Vg2 g2 0 PULSE(0 1 0 2n 2n {d2*t-2n} {t})
+B2 sw2 0 V = V(in)*V(g2)
+Rs2 sw2 a2 0.15
+L2 a2 b2 2.2u IC=0.2
+Rl2 b2 vdd3v0 0.115
+Cp2 vdd3v0 c2 7u IC=3.0
+Rc2 c2 e2 5m
+Lc2 e2 0 0.5n
+R2 vdd3v0 0 {r2}
+.options method=gear
+.tran 2n 200u 150u 2n UIC
+.meas tran v18_avg AVG v(vdd1v8) FROM=150u TO=200u
+.meas tran v18_pp PP v(vdd1v8) FROM=150u TO=200u
+.meas tran i1_max MAX i(L1) FROM=150u TO=200u
+.meas tran v30_avg AVG v(vdd3v0) FROM=150u TO=200u
+.meas tran v30_pp PP v(vdd3v0) FROM=150u TO=200u
+.meas tran i2_max MAX i(L2) FROM=150u TO=200u
+.end

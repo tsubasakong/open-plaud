@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+
+if BOARD_VOXCARD
+
+# nRF5340 erratum 47: at 400 kHz the clock is low for 1.25 us, the I2C standard asks for 1.3 us.
+# This runs the bus at 390 kHz instead.
+config SOC_NRF53_ANOMALY_47_WORKAROUND
+	default y if NRFX_TWIM
+
+endif # BOARD_VOXCARD

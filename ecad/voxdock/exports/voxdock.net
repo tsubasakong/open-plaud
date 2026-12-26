@@ -1,0 +1,2554 @@
+(export
+	(version "E")
+	(design
+		(source "voxdock.kicad_sch")
+		(date "2026-12-26T09:06:50")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "VoxDock")
+				(company "VoxCard open hardware")
+				(rev "D")
+				(date "2026-12-26")
+				(source "voxdock.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10uF 16V")
+			(footprint "VoxDock:C_0603_1608Metric")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61C106MA73D")
+			(description "10 uF 16 V X5R 0603")
+			(fields
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "MPN") "GRM188R61C106MA73D")
+				(field
+					(name "MaxHeight") "1")
+				(field
+					(name "Footprint") "VoxDock:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61C106MA73D")
+				(field
+					(name "Description") "10 uF 16 V X5R 0603")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "MPN")
+				(value "GRM188R61C106MA73D")
+			)
+			(property
+				(name "MaxHeight")
+				(value "1")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c58c7d24-ee7b-5b42-8666-8e66c36ec731")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "1uF 25V")
+			(footprint "VoxDock:C_0603_1608Metric")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E105KA12D")
+			(description "1 uF 25 V X7R 0603")
+			(fields
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "MPN") "GRM188R71E105KA12D")
+				(field
+					(name "MaxHeight") "1")
+				(field
+					(name "Footprint") "VoxDock:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E105KA12D")
+				(field
+					(name "Description") "1 uF 25 V X7R 0603")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "MPN")
+				(value "GRM188R71E105KA12D")
+			)
+			(property
+				(name "MaxHeight")
+				(value "1")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "97b3c5eb-25c3-508f-8b5f-88ca178abb65")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SMBJ5.0A")
+			(footprint "VoxDock:D_SMB")
+			(datasheet "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj")
+			(description "VBUS surge clamp")
+			(fields
+				(field
+					(name "Manufacturer") "Littelfuse")
+				(field
+					(name "MPN") "SMBJ5.0A")
+				(field
+					(name "MaxHeight") "2.44")
+				(field
+					(name "Footprint") "VoxDock:D_SMB")
+				(field
+					(name "Datasheet") "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj")
+				(field
+					(name "Description") "VBUS surge clamp")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "D_TVS_Small")
+				(description "Bidirectional transient-voltage-suppression diode, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Littelfuse")
+			)
+			(property
+				(name "MPN")
+				(value "SMBJ5.0A")
+			)
+			(property
+				(name "MaxHeight")
+				(value "2.44")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "761cd542-55f6-5517-80f3-89121343f393")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "Green")
+			(footprint "VoxDock:LED_0603_1608Metric")
+			(datasheet "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LZGCK.pdf")
+			(description "Green power LED 0603")
+			(fields
+				(field
+					(name "Manufacturer") "Kingbright")
+				(field
+					(name "MPN") "APT1608LZGCK")
+				(field
+					(name "MaxHeight") "0.9")
+				(field
+					(name "Footprint") "VoxDock:LED_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LZGCK.pdf")
+				(field
+					(name "Description") "Green power LED 0603")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "LED_Small")
+				(description "Light emitting diode, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Kingbright")
+			)
+			(property
+				(name "MPN")
+				(value "APT1608LZGCK")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.9")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode light-emitting-diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "701b6af2-377e-530b-948a-82fa2d65843f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FID1")
+			(value "Fiducial")
+			(footprint "VoxDock:Fiducial_1mm_Mask2mm")
+			(description "1 mm fiducial for the assembly machine")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxDock:Fiducial_1mm_Mask2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1 mm fiducial for the assembly machine")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "Fiducial")
+				(description "Fiducial Marker")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fiducial marker")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Fiducial*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4604c336-0fa1-51ef-9af9-19116726fe32")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "FID2")
+			(value "Fiducial")
+			(footprint "VoxDock:Fiducial_1mm_Mask2mm")
+			(description "1 mm fiducial for the assembly machine")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxDock:Fiducial_1mm_Mask2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1 mm fiducial for the assembly machine")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "Fiducial")
+				(description "Fiducial Marker")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fiducial marker")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Fiducial*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "31eea89f-784c-5bb1-8d1a-4f339cf7b6da")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "FID3")
+			(value "Fiducial")
+			(footprint "VoxDock:Fiducial_1mm_Mask2mm")
+			(description "1 mm fiducial for the assembly machine")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxDock:Fiducial_1mm_Mask2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1 mm fiducial for the assembly machine")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "Fiducial")
+				(description "Fiducial Marker")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fiducial marker")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Fiducial*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "396b3ea8-e849-521d-bed8-93709ff39e9e")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M2 hole")
+			(footprint "VoxDock:MountingHole_2.2mm_M2")
+			(description "2.2 mm hole for an M2 screw")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxDock:MountingHole_2.2mm_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2.2 mm hole for an M2 screw")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8607ae7b-0829-5c0f-a311-8531029951cb")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M2 hole")
+			(footprint "VoxDock:MountingHole_2.2mm_M2")
+			(description "2.2 mm hole for an M2 screw")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxDock:MountingHole_2.2mm_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2.2 mm hole for an M2 screw")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ed151471-e7ef-5477-8c9a-da5b4b551d73")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M2 hole")
+			(footprint "VoxDock:MountingHole_2.2mm_M2")
+			(description "2.2 mm hole for an M2 screw")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxDock:MountingHole_2.2mm_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2.2 mm hole for an M2 screw")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dada540c-589c-51e8-b79e-6eaef31795d2")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M2 hole")
+			(footprint "VoxDock:MountingHole_2.2mm_M2")
+			(description "2.2 mm hole for an M2 screw")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxDock:MountingHole_2.2mm_M2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2.2 mm hole for an M2 screw")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4e81af85-ab60-5ee4-99ed-b6d5af37061e")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "TYPE-C-31-M-12")
+			(footprint "VoxDock:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
+			(datasheet "https://www.lcsc.com/product-detail/C165948.html")
+			(description "USB-C receptacle, USB 2.0, 16 pin")
+			(fields
+				(field
+					(name "Manufacturer") "Korean Hroparts")
+				(field
+					(name "MPN") "TYPE-C-31-M-12")
+				(field
+					(name "MaxHeight") "3.31")
+				(field
+					(name "Footprint") "VoxDock:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C165948.html")
+				(field
+					(name "Description") "USB-C receptacle, USB 2.0, 16 pin")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "USB_C_Receptacle_USB2.0_16P")
+				(description "USB 2.0-only 16P Type-C Receptacle connector")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Korean Hroparts")
+			)
+			(property
+				(name "MPN")
+				(value "TYPE-C-31-M-12")
+			)
+			(property
+				(name "MaxHeight")
+				(value "3.31")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "usb universal serial bus type-C USB2.0")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "USB*C*Receptacle*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "01e3063d-cdc5-5560-aee8-b3bffd7f3896")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "SH")
+						)
+						(pin
+							(num "A1")
+						)
+						(pin
+							(num "A12")
+						)
+						(pin
+							(num "B1")
+						)
+						(pin
+							(num "B12")
+						)
+						(pin
+							(num "A4")
+						)
+						(pin
+							(num "A9")
+						)
+						(pin
+							(num "B4")
+						)
+						(pin
+							(num "B9")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "A7")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "B6")
+						)
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "B8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "4x 0908-1")
+			(footprint "VoxDock:MillMax_0908_4P_2.54mm")
+			(datasheet "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0")
+			(description "Spring pin, 6.99 mm tall, 60 g at 0.70 mm travel (4 per dock)")
+			(fields
+				(field
+					(name "Manufacturer") "Mill-Max")
+				(field
+					(name "MPN") "0908-1-15-20-75-14-11-0")
+				(field
+					(name "MaxHeight") "7.14")
+				(field
+					(name "Footprint") "VoxDock:MillMax_0908_4P_2.54mm")
+				(field
+					(name "Datasheet") "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0")
+				(field
+					(name "Description") "Spring pin, 6.99 mm tall, 60 g at 0.70 mm travel (4 per dock)")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "DOCK_PINS")
+				(description "Four Mill-Max 0908-1 spring pins")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Mill-Max")
+			)
+			(property
+				(name "MPN")
+				(value "0908-1-15-20-75-14-11-0")
+			)
+			(property
+				(name "MaxHeight")
+				(value "7.14")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ae02ead1-f123-5e7f-9ee6-4c3ca3b44309")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "5.1k 1%")
+			(footprint "VoxDock:R_0603_1608Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "5.1 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0603FR-075K1L")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Footprint") "VoxDock:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "5.1 k 1 %")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-075K1L")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "83a61c90-356b-5245-9387-b3484c802def")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "5.1k 1%")
+			(footprint "VoxDock:R_0603_1608Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "5.1 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0603FR-075K1L")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Footprint") "VoxDock:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "5.1 k 1 %")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-075K1L")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5e076267-0fd1-51d2-9795-71f93bb69000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "43k 1%")
+			(footprint "VoxDock:R_0603_1608Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "43 k 1 %, sets the current limit")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0603FR-0743KL")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Note") "about 0.6 A")
+				(field
+					(name "Footprint") "VoxDock:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "43 k 1 %, sets the current limit")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0743KL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Note")
+				(value "about 0.6 A")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "38342043-c5a8-5e6f-b32d-8572210a0bb0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "2.2k")
+			(footprint "VoxDock:R_0603_1608Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "2.2 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0603FR-072K2L")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Footprint") "VoxDock:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "2.2 k 1 %")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-072K2L")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "71c28520-bc9e-59a9-8125-d00a48d1f7f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "10k")
+			(footprint "VoxDock:R_0603_1608Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "10 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Footprint") "VoxDock:R_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "10 k 1 %")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "02610807-6643-5f41-ac8d-07e1365a59b3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "Test pad")
+			(footprint "VoxDock:TestPoint_Pad_D1.5mm")
+			(description "1.5 mm test pad")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Note") "VBUS_5V")
+				(field
+					(name "Footprint") "VoxDock:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1.5 mm test pad")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Note")
+				(value "VBUS_5V")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "26a61ed1-2998-5d11-968f-2f55082d437a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "Test pad")
+			(footprint "VoxDock:TestPoint_Pad_D1.5mm")
+			(description "1.5 mm test pad")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Note") "GND")
+				(field
+					(name "Footprint") "VoxDock:TestPoint_Pad_D1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1.5 mm test pad")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Note")
+				(value "GND")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0d3d83f1-9e51-51de-957d-96eb3f1baa69")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "USBLC6-2SC6")
+			(footprint "VoxDock:SOT-23-6")
+			(datasheet "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+			(description "USB static-discharge protection")
+			(fields
+				(field
+					(name "Manufacturer") "STMicroelectronics")
+				(field
+					(name "MPN") "USBLC6-2SC6")
+				(field
+					(name "MaxHeight") "1.45")
+				(field
+					(name "Footprint") "VoxDock:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+				(field
+					(name "Description") "USB static-discharge protection")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "USBLC6-2SC6")
+				(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+			)
+			(property
+				(name "Manufacturer")
+				(value "STMicroelectronics")
+			)
+			(property
+				(name "MPN")
+				(value "USBLC6-2SC6")
+			)
+			(property
+				(name "MaxHeight")
+				(value "1.45")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "usb ethernet video")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2e54a01a-bf08-5be6-903b-b596137e4dd9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "AP2552W6-7")
+			(footprint "VoxDock:SOT-23-6")
+			(datasheet "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
+			(description "Current-limited USB power switch")
+			(fields
+				(field
+					(name "Manufacturer") "Diodes Inc.")
+				(field
+					(name "MPN") "AP2552W6-7")
+				(field
+					(name "MaxHeight") "1.45")
+				(field
+					(name "Footprint") "VoxDock:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
+				(field
+					(name "Description") "Current-limited USB power switch")
+			)
+			(libsource
+				(lib "VoxDock")
+				(part "AP2552W6-7")
+				(description "Adjustable current-limit USB power switch, SOT-23-6")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Diodes Inc.")
+			)
+			(property
+				(name "MPN")
+				(value "AP2552W6-7")
+			)
+			(property
+				(name "MaxHeight")
+				(value "1.45")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxdock")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxdock.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bf60f163-f444-555d-89b2-ef24dcccef00")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "VoxDock")
+			(part "AP2552W6-7")
+			(description "Adjustable current-limit USB power switch, SOT-23-6")
+			(docs "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AP2552W6-7")
+				(field
+					(name "Footprint") "VoxDock:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
+				(field
+					(name "Description") "Adjustable current-limit USB power switch, SOT-23-6")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "~{EN}")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "~{FAULT}")
+					(type "open_collector")
+				)
+				(pin
+					(num "5")
+					(name "ILIM")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "OUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "C_Small")
+			(description "Unpolarized capacitor, small symbol")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor, small symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "DOCK_PINS")
+			(description "Four Mill-Max 0908-1 spring pins")
+			(docs "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "DOCK_PINS")
+				(field
+					(name "Footprint") "VoxDock:MillMax_0908_4P_2.54mm")
+				(field
+					(name "Datasheet") "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0")
+				(field
+					(name "Description") "Four Mill-Max 0908-1 spring pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "D_TVS_Small")
+			(description "Bidirectional transient-voltage-suppression diode, small symbol")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_TVS_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bidirectional transient-voltage-suppression diode, small symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "Fiducial")
+			(description "Fiducial Marker")
+			(footprints
+				(fp "Fiducial*")
+			)
+			(fields
+				(field
+					(name "Reference") "FID")
+				(field
+					(name "Value") "Fiducial")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fiducial Marker")
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "LED_Small")
+			(description "Light emitting diode, small symbol")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode, small symbol")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "MountingHole")
+			(description "Mounting Hole without connection")
+			(footprints
+				(fp "MountingHole*")
+			)
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "MountingHole")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "R_Small_US")
+			(description "Resistor, small US symbol")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R_Small_US")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor, small US symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "USBLC6-2SC6")
+			(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+			(docs "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "USBLC6-2SC6")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+				(field
+					(name "Description") "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "I/O1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "I/O2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "I/O2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "I/O1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "USB_C_Receptacle_USB2.0_16P")
+			(description "USB 2.0-only 16P Type-C Receptacle connector")
+			(docs "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
+			(footprints
+				(fp "USB*C*Receptacle*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "USB_C_Receptacle_USB2.0_16P")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
+				(field
+					(name "Description") "USB 2.0-only 16P Type-C Receptacle connector")
+			)
+			(pins
+				(pin
+					(num "A1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "A4")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A5")
+					(name "CC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A6")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A7")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A8")
+					(name "SBU1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "B1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "B4")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "CC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B6")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B7")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B8")
+					(name "SBU2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B9")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B12")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "SH")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "VoxDock")
+			(uri "${KIPRJMOD}/VoxDock.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "CC1")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A5")
+				(pinfunction "CC1_A5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "CC2")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "B5")
+				(pinfunction "CC2_B5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "FAULT_N")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "~{FAULT}_4")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "4")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A1")
+				(pinfunction "GND_A1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A12")
+				(pinfunction "GND_A12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B1")
+				(pinfunction "GND_B1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B12")
+				(pinfunction "GND_B12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "SH")
+				(pinfunction "SHIELD_SH")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "~{EN}_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "5")
+			(name "ILIM")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "ILIM_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "6")
+			(name "LED_A")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "USB_DM")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A7")
+				(pinfunction "D-_A7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J1")
+				(pin "B7")
+				(pinfunction "D-_B7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "D-_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "I/O2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "I/O2_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "USB_DP")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A6")
+				(pinfunction "D+_A6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J1")
+				(pin "B6")
+				(pinfunction "D+_B6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "D+_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "I/O1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "I/O1_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "VBUS_5V")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "VBUS_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "OUT_6")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "10")
+			(name "VBUS_IN")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A4")
+				(pinfunction "VBUS_A4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A9")
+				(pinfunction "VBUS_A9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B4")
+				(pinfunction "VBUS_B4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "B9")
+				(pinfunction "VBUS_B9")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "VBUS_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "11")
+			(name "unconnected-(J1-SBU1-PadA8)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "A8")
+				(pinfunction "SBU1_A8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "12")
+			(name "unconnected-(J1-SBU2-PadB8)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "B8")
+				(pinfunction "SBU2_B8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+	)
+)

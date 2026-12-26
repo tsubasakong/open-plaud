@@ -1,0 +1,128 @@
+{
+ "revision": "D",
+ "made_from": {
+  "files": [
+   "ecad/revd/parts.py",
+   "ecad/revd/circuits.py",
+   "ecad/voxcard_main/voxcard_main.kicad_pcb",
+   "mcad/board_data.py",
+   "mcad/voxcard_assembly.py",
+   "sim/card_grid.py",
+   "sim/rf/fdtd.py",
+   "sim/rf/antenna.py"
+  ],
+  "sha256": "a84efd463ed863bf4e73a0fcffce20e5b2145e2f6fa103f80ba31373b6c191c4"
+ },
+ "simulated ns": 7.0,
+ "share radiated at 2.44 GHz": {
+  "Antenna maker's test board": 0.72,
+  "Rev D board without a case": 0.3535,
+  "Rev D card": 0.3541,
+  "Rev D card with a metal corner, as in Rev C": 0.0
+ },
+ "GHz": [
+  2.36,
+  2.4,
+  2.44,
+  2.48,
+  2.52
+ ],
+ "raw": {
+  "Antenna maker's test board": {
+   "radiation": [
+    7.91158,
+    8.99816,
+    10.154,
+    11.36054,
+    12.59481
+   ],
+   "input": [
+    8.05788,
+    9.15779,
+    10.32768,
+    11.54883,
+    12.79804
+   ],
+   "reactance": [
+    116.96192,
+    119.36776,
+    121.68936,
+    123.91213,
+    126.02636
+   ],
+   "cells": 121824
+  },
+  "Rev D board without a case": {
+   "radiation": [
+    1.82741,
+    1.9898,
+    2.15909,
+    2.33483,
+    2.51659
+   ],
+   "input": [
+    1.89398,
+    2.05977,
+    2.2326,
+    2.41202,
+    2.5976
+   ],
+   "reactance": [
+    107.72524,
+    109.92045,
+    112.13295,
+    114.36346,
+    116.61292
+   ],
+   "cells": 297432
+  },
+  "Rev D card": {
+   "radiation": [
+    1.76903,
+    1.95456,
+    2.16496,
+    2.39636,
+    2.64416
+   ],
+   "input": [
+    1.82083,
+    2.10823,
+    2.35439,
+    2.5071,
+    2.64849
+   ],
+   "reactance": [
+    109.58536,
+    111.97961,
+    114.31464,
+    116.69967,
+    119.23725
+   ],
+   "cells": 297432
+  },
+  "Rev D card with a metal corner, as in Rev C": {
+   "radiation": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "input": [
+    -0.18183,
+    0.48265,
+    0.61785,
+    -0.02419,
+    -0.75685
+   ],
+   "reactance": [
+    45.70834,
+    46.43311,
+    46.6193,
+    47.09373,
+    48.48667
+   ],
+   "cells": 297432
+  }
+ }
+}

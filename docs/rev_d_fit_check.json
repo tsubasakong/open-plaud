@@ -1,0 +1,83 @@
+{
+  "revision": "D",
+  "made_from": {
+    "files": [
+      "ecad/revd/parts.py",
+      "ecad/revd/circuits.py",
+      "ecad/voxcard_main/voxcard_main.kicad_pcb",
+      "mcad/board_data.py",
+      "mcad/voxcard_assembly.py",
+      "ecad/voxdock/voxdock.kicad_pcb",
+      "mcad/voxdock_assembly.py",
+      "mcad/fit_check.py"
+    ],
+    "sha256": "3d8c2ca7b410840cf6aaa912e92f265719bca8073174184e00166690d59295e6"
+  },
+  "problems": [],
+  "measured": {
+    "tightest part": "SW1_EVQP7J01P",
+    "lid to tallest part": 0.1,
+    "switch SW1 to lid": 0.1,
+    "switch SW2 to lid": 0.15,
+    "antenna to plastic corner": 0.15,
+    "antenna to nearest metal case part": 7.304,
+    "board to the plastic corner below and beside it": 0.1,
+    "battery room to swell": 0.3,
+    "button gap before it presses": 0.1,
+    "lid to tallest part, board 0.10 mm thicker": 0.0,
+    "pin 1 sideways error": 0.0,
+    "pin 2 sideways error": 0.0,
+    "pin 3 sideways error": 0.0,
+    "pin 4 sideways error": 0.0,
+    "pin travel when docked": 0.7,
+    "pin travel, worst short case": 0.3,
+    "spare pin travel, worst long case": 0.3,
+    "USB port set back from the outside": 0.5,
+    "magnet pull, N": 8.34,
+    "pin push, N": 2.36,
+    "gap between magnets": 0.9,
+    "card weight, g (case, battery, bare board)": 26.1
+  },
+  "planted_faults": [
+    {
+      "fault": "record switch 0.10 mm taller",
+      "caught": true,
+      "message": "lid to tallest part: 0.000 mm, needs at least 0.04"
+    },
+    {
+      "fault": "lid 0.05 mm low on a thick board, the clearance before this test existed",
+      "caught": true,
+      "message": "board 0.10 mm thicker: SW1_EVQP7J01P and Top_Lid_Al6061 overlap by 0.507 mm3"
+    },
+    {
+      "fault": "contact hole that does not go through, as in Rev C",
+      "caught": true,
+      "message": "card: contact path 4 and Contact_Bezel overlap by 0.939 mm3"
+    },
+    {
+      "fault": "sealing ring centred on the microphone instead of its port, as in Rev C",
+      "caught": true,
+      "message": "card: sound path 1 and Mic_Gasket_1 overlap by 0.057 mm3"
+    },
+    {
+      "fault": "board 0.3 mm too far right",
+      "caught": true,
+      "message": "card: Bottom_Tray_Al6061 and Main_PCB_6L_FR4 overlap by 0.769 mm3"
+    },
+    {
+      "fault": "dock pins one position over",
+      "caught": true,
+      "message": "pin 1 misses its contact by 2.54 mm"
+    },
+    {
+      "fault": "dock pins 1.0 mm short, as in Rev C",
+      "caught": true,
+      "message": "pin travel, worst short case: -0.700 mm, needs at least 0.25"
+    },
+    {
+      "fault": "dock magnets 1.7 mm deeper",
+      "caught": true,
+      "message": "magnets pull 2.8 N, less than twice the pins' 2.4 N"
+    }
+  ]
+}

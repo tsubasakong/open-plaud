@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VoxCard · Rev C — Open-Source Proto-1 Ultra-Slim AI Voice Recorder (6L POFV ECAD + MCAD + FEA)</title>
-<meta name="description" content="Clean-room open-source 3.4 mm CNC aluminum magnetic AI voice recorder & USB-C dock. Rev C Proto-1 Build-Ready: 6-Layer 0.80 mm POFV KiCad 10 PCB with 100% real IPC-7351 full-pinout footprints, FreeRouting v2.1.0 0-DRC, 27-solid Build123d STEP assembly, Ngspice SPICE, and CalculiX 3D Thermal FEA. MIT License." />
+<title>VoxCard Rev D: an open-source voice recorder, designed by an AI agent</title>
+<meta name="description" content="Circuit boards, case, simulations and checks for a voice recorder the size of a bank card and its USB-C dock. Designed and checked on the computer, not built yet, no product firmware. MIT licence." />
 <style>
   :root {
     --bg: #080b12;
@@ -114,7 +114,8 @@
   .kpi .val { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
   .kpi .val.ok { color: var(--emerald); }
   .kpi .val.cyan { color: var(--cyan); }
-  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+  .kpi .val.warn { color: var(--amber); }
+  .kpi .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
   /* Interactive 3D CAD Stage */
   .stage-shell {
@@ -273,6 +274,28 @@
     background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.25);
     border-radius: 10px; padding: 14px 16px; color: #e2e8f0; font-size: 12.5px;
   }
+
+  /* Rev D additions */
+  html { scroll-padding-top: 84px; }
+  .two-col > * { min-width: 0; }
+  @media (max-width: 960px) {                      /* the menu takes two rows here, so let it scroll away */
+    .topbar { position: static; }
+    html { scroll-padding-top: 14px; }
+  }
+  .hero-sub + .hero-sub { margin-top: -6px; }
+  .hero-sub strong { color: var(--text); }
+  .release-meta .row { gap: 14px; }
+  .release-meta strong { text-align: right; }
+  td.was { color: var(--muted); }
+  td.now { color: var(--text); }
+  .sec-head > div:first-child { max-width: 78ch; }
+  .step-list strong { color: var(--text); }
+  .more { margin-top: 14px; font-size: 13.5px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 24px 16px 56px; }
+    .nav-links { flex-wrap: wrap; gap: 10px 16px; }
+    .release-meta .row { font-size: 11.5px; }
+  }
 </style>
 </head>
 <body>
@@ -282,21 +305,18 @@
     <div class="brand">
       <span class="brand-dot"></span>
       <span>VoxCard</span>
-      <span class="pill ok">REV C · PROTO-1</span>
-      <span class="pill warn">UNBUILT BUILD-READY</span>
-      <span class="pill ok">MIT LICENSE</span>
+      <span class="pill">REV D</span>
+      <span class="pill warn">NOT BUILT YET</span>
     </div>
     <nav class="nav-links">
-      <a href="#viewer">3D Assembly</a>
-      <a href="#quality">Rev C Upgrades</a>
-      <a href="#proof">ECAD / FEA / SPICE</a>
-      <a href="#bom">BOM</a>
-      <a href="#assembly">Assembly</a>
-      <a href="#notice">License &amp; Notice</a>
-      <a href="https://github.com/tsubasakong/open-plaud" target="_blank" rel="noopener">GitHub Repo</a>
-      <a class="btn primary" id="navDownloadBtn" href="downloads/VoxCard-RevC-OpenHardware-Release.zip" download>
-        ↓ Download ZIP (<span id="navZipSize">4.2 MB</span>)
-      </a>
+      <a href="#viewer">3D model</a>
+      <a href="#quality">What changed</a>
+      <a href="#proof">Pictures</a>
+      <a href="#bom">Parts</a>
+      <a href="#assembly">Build one</a>
+      <a href="#notice">Licence</a>
+      <a href="https://github.com/tsubasakong/open-plaud" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary" href="downloads/VoxCard-RevD-Design-Files.zip" download><span>↓ Download (<span data-release="size">ZIP</span>)</span></a>
     </nav>
   </div>
 </header>
@@ -306,271 +326,220 @@
   <section class="hero" style="margin-top: 8px;">
     <div>
       <div class="eyebrow">
-        <span class="pill ok">PROTO-1 BUILD-READY · REV C</span>
-        <span class="pill">6L 0.80MM POFV · FREEROUTING · KICAD 10 · BUILD123D · NGSPICE · CALCULIX</span>
+        <span class="pill warn">DESIGNED, NOT BUILT · NO PRODUCT FIRMWARE</span>
+        <span class="pill">MADE BY AN AI AGENT</span>
+        <span class="pill">MIT LICENCE</span>
       </div>
-      <h1>VoxCard <span>— 3.4 mm Open-Source Magnetic AI Voice Recorder</span></h1>
+      <h1>VoxCard <span>is an open-source voice recorder the size of a bank card</span></h1>
       <p class="hero-sub">
-        An independent, clean-room open-source hardware reference design inspired by ultra-slim magnetic card voice recorders.
-        <strong>Rev C</strong> upgrades every IC to <strong>100% real IPC-7351 &amp; vendor-datasheet full-pinout footprints</strong>
-        (95-pad <code>nRF5340 aQFN-94</code>, 33-pad <code>nPM1300 QFN-32</code>, ST <code>LIS25BA LGA-14</code> &amp; Top-Port <code>MP34DT06J</code>, 16-pin <code>TYPE-C-31-M-12</code>)
-        routed on a <strong>JLCPCB 6-Layer 0.80 mm POFV stackup</strong> via headless <strong>FreeRouting v2.1.0</strong> — paired with a
-        <strong>27-solid dual-RF-window CNC aluminum assembly</strong>, <strong>Ngspice SPICE</strong>, and <strong>CalculiX 3D FEA</strong>.
+        It sticks to the back of a phone and records meetings through two microphones. For phone calls it has a vibration
+        sensor that feels the phone's back. Its dock charges it over USB-C. An AI agent made the circuit boards, the case,
+        the simulations and the checks, to see how far one can take a hardware product.
+      </p>
+      <p class="hero-sub">
+        <strong>Nobody has built Rev D yet.</strong> Order test boards if you want to help find the mistakes, but no metal
+        cases. Do not build Rev C: a review found that it would not have worked.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" id="heroDownloadBtn" href="downloads/VoxCard-RevC-OpenHardware-Release.zip" download>
-          ↓ Download Rev C Release Package (ZIP)
-        </a>
-        <a class="btn" href="https://github.com/tsubasakong/open-plaud" target="_blank" rel="noopener">View / Fork on GitHub</a>
-        <a class="btn" href="#viewer">Inspect 3D Stackup</a>
-        <a class="btn" href="#quality">Rev A → B → C Evolution</a>
+        <a class="btn primary" href="downloads/VoxCard-RevD-Design-Files.zip" download>↓ Download the design files</a>
+        <a class="btn" href="https://github.com/tsubasakong/open-plaud" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="#viewer">See it in 3D</a>
+        <a class="btn" href="#quality">What changed since Rev C</a>
       </div>
     </div>
     <div class="release-meta">
-      <div class="row"><span>Envelope</span><strong>85.6 × 54.0 × 3.40 mm</strong></div>
-      <div class="row"><span>Main PCB Stackup</span><strong>6L 0.80 mm ENIG POFV (0.30/0.15)</strong></div>
-      <div class="row"><span>SoC / PMIC</span><strong>nRF5340 aQFN-94 + nPM1300 QFN-32</strong></div>
-      <div class="row"><span>Acoustics</span><strong>2× MP34DT06J + LIS25BA TDM VPU</strong></div>
-      <div class="row"><span>On-Board Flash</span><strong>1 GB 4-Bit QSPI NAND (~140h Opus)</strong></div>
-      <div class="row"><span>Archive Files</span><strong id="metaFileCount">165 files · 4.2 MB</strong></div>
-      <div class="row"><span>SHA-256</span><strong id="metaSha" style="font-size:10.5px;">verified</strong></div>
+      <div class="row"><span>Size</span><strong>85.6 × 54 × 3.4 mm</strong></div>
+      <div class="row"><span>Processor</span><strong>Nordic nRF5340</strong></div>
+      <div class="row"><span>Power chip</span><strong>Nordic nPM1300</strong></div>
+      <div class="row"><span>Storage</span><strong>1 GB, about 149 h</strong></div>
+      <div class="row"><span>Battery</span><strong>about 210 mAh, 15 to 37 h</strong></div>
+      <div class="row"><span>Phone calls</span><strong>untested idea</strong></div>
+      <div class="row"><span>Download</span><strong data-release="files">ZIP</strong></div>
+      <div class="row"><span>SHA-256</span><strong data-release="sha" style="font-size:10.5px;">see SHA256SUMS.txt</strong></div>
     </div>
   </section>
 
-  <!-- VERIFIED KPI PROOF BAR -->
+  <!-- KEY NUMBERS, filled from the result files -->
   <div class="kpis">
-    <div class="kpi"><div class="val ok">0 / 0 / 0</div><div class="lbl">KiCad 10 ERC · DRC · Parity</div></div>
-    <div class="kpi"><div class="val ok">6L POFV</div><div class="lbl">100% Real IPC-7351 (64+12 BOM)</div></div>
-    <div class="kpi"><div class="val ok">0.0 mm³</div><div class="lbl">B-Rep Interference (37 Solids)</div></div>
-    <div class="kpi"><div class="val cyan">28.47 °C</div><div class="lbl">CalculiX Thermal Peak (0.65W)</div></div>
-    <div class="kpi"><div class="val cyan">11.97×</div><div class="lbl">Bending Safety Factor (15N)</div></div>
-    <div class="kpi"><div class="val">2.69 mVpp</div><div class="lbl">Ngspice 1.8V Buck Ripple</div></div>
+    <div class="kpi"><div class="val warn">0</div><div class="lbl">cards built so far</div></div>
+    <div class="kpi"><div class="val ok" data-fact="checks">32 of 32</div><div class="lbl">design checks pass</div></div>
+    <div class="kpi"><div class="val ok" data-fact="planted">51 of 51</div><div class="lbl">planted mistakes caught by the checks</div></div>
+    <div class="kpi"><div class="val cyan" data-fact="radio">35 %</div><div class="lbl">of the radio power leaves the card (<span data-fact="radio_maker">72 %</span> on the antenna maker's board), simulated</div></div>
+    <div class="kpi"><div class="val cyan">+<span data-fact="heat">12 °C</span></div><div class="lbl">at the warmest spot while charging, simulated</div></div>
+    <div class="kpi"><div class="val cyan" data-fact="bend">122 N</div><div class="lbl">bending force it springs back from, simulated</div></div>
   </div>
 
-  <!-- INTERACTIVE ZERO-CDN 3D VIEWER -->
+  <!-- 3D VIEWER -->
   <div id="viewer" class="stage-shell">
     <div class="viewport-box">
       <div class="vp-toolbar">
         <div class="seg-group">
-          <button class="seg-btn active" id="btnModelCard">VoxCard Main (27)</button>
-          <button class="seg-btn" id="btnModelDock">VoxDock Charger (10)</button>
+          <button class="seg-btn active" id="btnModelCard">VoxCard</button>
+          <button class="seg-btn" id="btnModelDock">VoxDock</button>
         </div>
         <div class="slider-wrap">
-          <span>EXPLODE</span>
+          <label for="explodeSlider">Pull apart</label>
           <input type="range" id="explodeSlider" min="0" max="100" value="38" />
           <span id="explodeVal">38%</span>
         </div>
         <div class="seg-group">
-          <button class="seg-btn" id="btnXray">Hide Lid (X-Ray)</button>
-          <button class="seg-btn" id="btnViewIso">Iso</button>
+          <button class="seg-btn" id="btnXray">Hide lid</button>
+          <button class="seg-btn" id="btnViewIso">Angle</button>
           <button class="seg-btn" id="btnViewTop">Top</button>
           <button class="seg-btn" id="btnViewSide">Side</button>
         </div>
       </div>
-      <canvas id="glCanvas"></canvas>
+      <canvas id="glCanvas" aria-label="3D model of the card or the dock"></canvas>
       <div class="vp-footer">
-        <span>Drag to orbit 360° · Scroll to zoom · Click any part in the tree to isolate &amp; inspect</span>
-        <span id="vpStats">Real Build123d / OCCT Tessellation · 6,284 triangles</span>
+        <span>Drag to turn · scroll to zoom · pick a part in the list to highlight it</span>
+        <span id="vpStats"></span>
       </div>
     </div>
 
     <aside class="inspector">
       <div class="insp-head">
-        <h3>Part Stackup &amp; Datum</h3>
-        <button class="seg-btn" id="btnShowAll" style="border:1px solid var(--border);font-size:11px;padding:3px 8px;">Show All</button>
+        <h3>Parts</h3>
+        <button class="seg-btn" id="btnShowAll" style="border:1px solid var(--border);font-size:11px;padding:3px 8px;">Show all</button>
       </div>
-      <div class="insp-detail" id="partDetail">
-        <div class="pname">VoxCard_RevC_Assembly</div>
-        <div class="pmeta">Z = 0.00 – 3.40 mm · 27 Verified B-Rep Solids</div>
-        <div class="pnote">Select any component below or drag the Explode slider to inspect the dual-sided PEEK RF windows, 6-layer 0.80 mm POFV PCB, T-flange retained controls, shear-registered lid, TIM pad, and acoustic gaskets.</div>
-      </div>
+      <div class="insp-detail" id="partDetail"></div>
       <div class="part-list" id="partList"></div>
     </aside>
   </div>
 
-  <!-- REV A -> REV B -> REV C EVOLUTION SCORECARD -->
+  <!-- REV C AND REV D -->
   <section id="quality">
     <div class="sec-head">
       <div>
-        <h2>Rev A → Rev B → Rev C Proto-1 Engineering Progression</h2>
-        <p>Every P0 hardware, RF, acoustic, and mechanical bring-up blocker closed with 100% real vendor footprints, JLCPCB 6-Layer free POFV (<code>0.30/0.15 mm</code>), headless <strong>FreeRouting v2.1.0</strong>, and zero-defect KiCad 10 + OpenCASCADE verification.</p>
+        <h2>What was wrong with Rev C, and what Rev D does</h2>
+        <p>Rev C was published as “build-ready”. A review then found that it could not charge, its lid could not close, and its metal case blocked the radio. These are the main points. The <a href="https://github.com/tsubasakong/open-plaud/blob/main/docs/REV_D_CHANGES.md" target="_blank" rel="noopener">full list</a> is on GitHub.</p>
       </div>
-      <span class="pill ok">0 ERC · 0 DRC · 0 PARITY · 0 INTERFERENCE</span>
+      <span class="pill warn">DO NOT BUILD REV C</span>
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Engineering Milestone / Gate</th>
-            <th>Rev A (Concept)</th>
-            <th>Rev B (SI Hardened)</th>
-            <th>Rev C (Proto-1 Build-Ready)</th>
-          </tr>
-        </thead>
+        <thead><tr><th></th><th>Rev C</th><th>Rev D</th></tr></thead>
         <tbody>
-          <tr>
-            <td><strong>PCB Stackup &amp; Silicon Footprints</strong></td>
-            <td class="mono" style="color:var(--muted)">4L 0.60mm · Synthetic</td>
-            <td class="mono" style="color:var(--muted)">4L 0.60mm · Synthetic</td>
-            <td class="mono" style="color:var(--emerald)"><strong>6L 0.80mm POFV · 100% Real IPC-7351</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Major IC Pinouts &amp; BOM Depth</strong></td>
-            <td class="mono" style="color:var(--muted)">27 + 10 parts</td>
-            <td class="mono" style="color:var(--muted)">27 + 10 parts</td>
-            <td class="mono" style="color:var(--cyan)"><strong>64 + 12 parts (95p aQFN-94, 33p QFN-32, 16p USB-C)</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Routing Engine &amp; Fanout</strong></td>
-            <td class="mono" style="color:var(--muted)">Grid A* (882 segs)</td>
-            <td class="mono" style="color:var(--muted)">Octilinear Trunk (198)</td>
-            <td class="mono" style="color:var(--emerald)"><strong>FreeRouting v2.1.0 + 0.30/0.15mm POFV (482 + 74)</strong></td>
-          </tr>
-          <tr>
-            <td><strong>KiCad 10 ERC / DRC / Schematic Parity</strong></td>
-            <td class="mono" style="color:var(--amber)">0 / 0 / 62+22</td>
-            <td class="mono" style="color:var(--emerald)">0 / 0 / 0</td>
-            <td class="mono" style="color:var(--emerald)"><strong>0 / 0 / 0 (Both Boards drc_clean)</strong></td>
-          </tr>
-          <tr>
-            <td><strong>P0 Hardware &amp; Bring-Up Fixes</strong></td>
-            <td class="mono" style="color:var(--amber)">No SWD · Top J1 · LED 2.8V</td>
-            <td class="mono" style="color:var(--amber)">No SWD · Top J1</td>
-            <td class="mono" style="color:var(--emerald)"><strong>B.Cu SWD TP1..5 · B.Cu J1 · PMIC LED0/1 · EN#=GND · ESD</strong></td>
-          </tr>
-          <tr>
-            <td><strong>2.4 GHz RF &amp; Acoustics (MCAD+ECAD)</strong></td>
-            <td class="mono" style="color:var(--amber)">Top PEEK only · Bottom-port mic</td>
-            <td class="mono" style="color:var(--amber)">+RF via fence</td>
-            <td class="mono" style="color:var(--emerald)"><strong>Dual Top+Bottom PEEK · Pi-Match · Top-Port MP34DT06J</strong></td>
-          </tr>
-          <tr>
-            <td><strong>MCAD Retention &amp; Dock Coaxial Mating</strong></td>
-            <td class="mono" style="color:var(--amber)">25+10 solids · Dock J2 90° off</td>
-            <td class="mono" style="color:var(--amber)">25+10 solids</td>
-            <td class="mono" style="color:var(--emerald)"><strong>27+10 solids · T-Flange Keys · Shear Tabs · 0.00mm Dock</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Gerber/Excellon Consistency (<code>GBR-01</code>)</strong></td>
-            <td class="mono" style="color:var(--muted)">79 + 17 hits</td>
-            <td class="mono" style="color:var(--muted)">129 + 27 hits</td>
-            <td class="mono" style="color:var(--emerald)"><strong>PASS · 22+16 files · 257/257 + 35/35 drills/slots</strong></td>
-          </tr>
+          <tr><td><strong>Charging</strong></td><td class="was">Plastic covered the charging contacts, and the card did not fit its dock</td><td class="now">The contacts are open. A recess, two magnets and spring pins with 0.70 mm of travel hold the card in place</td></tr>
+          <tr><td><strong>Lid</strong></td><td class="was">Several parts were taller than the space under it</td><td class="now">Everything fits at the tallest its maker allows. One switch size comes from a shop listing and needs measuring</td></tr>
+          <tr><td><strong>Status light</strong></td><td class="was">Wired backwards, under an opaque cover</td><td class="now">Wired to the maker's pin numbers, with a light pipe through the lid</td></tr>
+          <tr><td><strong>Record button</strong></td><td class="was">Put battery voltage on a 1.8 V processor pin</td><td class="now">Goes only to the power chip</td></tr>
+          <tr><td><strong>Flash memory</strong></td><td class="was">On a controller that cannot run it</td><td class="now">On ordinary SPI, up to 32 MHz</td></tr>
+          <tr><td><strong>Bluetooth</strong></td><td class="was">Metal case around the antenna. Less than 1 % of the radio power would get out</td><td class="now">A plastic corner. <span data-fact="radio">35 %</span> gets out, in simulation</td></tr>
+          <tr><td><strong>Battery</strong></td><td class="was">Listed as 400 mAh and 33 hours</td><td class="now">About 210 mAh, which is what a 2 mm cell this size holds. 15 to 37 hours, not measured</td></tr>
+          <tr><td><strong>Checks</strong></td><td class="was">Could not fail. The schematic was generated from the board it was compared with</td><td class="now">Compared with the makers' datasheets, and tested with planted mistakes: <span data-fact="planted">51 of 51</span> caught</td></tr>
+          <tr><td><strong>Firmware</strong></td><td class="was">None</td><td class="now">Still none for the product. There is a plan with every pin, and a test program for the first boards that has never run on one</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- MULTIDISCIPLINARY PROOF GALLERY -->
+  <!-- PICTURES -->
   <section id="proof">
     <div class="sec-head">
       <div>
-        <h2>Real Kernel Verification Gallery</h2>
-        <p>Every image below is generated directly from KiCad 10, Build123d/OCCT, Ngspice 47, and CalculiX 2.24 — zero mockups.</p>
+        <h2>Pictures from the design and the simulations</h2>
+        <p>None of them shows a real card. How far to trust each result is in the <a href="https://github.com/tsubasakong/open-plaud/blob/main/docs/VERIFICATION_REPORT.md" target="_blank" rel="noopener">verification report</a>.</p>
       </div>
       <div class="tabs" style="margin-bottom:0;">
-        <button class="tab-btn active" data-tab="ecad">ECAD (KiCad 10)</button>
-        <button class="tab-btn" data-tab="fea">Thermal &amp; Structural FEA</button>
-        <button class="tab-btn" data-tab="mcad">MCAD Sections &amp; Views</button>
-        <button class="tab-btn" data-tab="spice">SPICE Waveforms</button>
+        <button class="tab-btn active" data-tab="boards">Circuit boards</button>
+        <button class="tab-btn" data-tab="case">Case and dock</button>
+        <button class="tab-btn" data-tab="physics">Heat, strength, radio</button>
+        <button class="tab-btn" data-tab="supplies">Supplies</button>
       </div>
     </div>
-
     <div class="gallery-grid" id="galleryGrid"></div>
   </section>
 
-  <!-- INTERACTIVE BOM -->
+  <!-- PARTS -->
   <section id="bom">
     <div class="sec-head">
       <div>
-        <h2>Verified Bill of Materials (BOM)</h2>
-        <p>100% real JLCPCB / DigiKey COTS components with full-pinout IPC-7351 packages — manufacturable on standard JLCPCB 6-layer 0.80 mm FR-4 with free Via-in-Pad POFV (<code>0.30/0.15 mm</code>).</p>
+        <h2>Parts</h2>
+        <p>Everything on the circuit boards has an order code. The battery is a custom cell; a smaller stock cell fits for the first cards.</p>
       </div>
       <div class="seg-group">
-        <button class="seg-btn active" id="bomTabCard">VoxCard Main Board</button>
-        <button class="seg-btn" id="bomTabDock">VoxDock Companion</button>
+        <button class="seg-btn active" data-parts="card">Card board</button>
+        <button class="seg-btn" data-parts="dock">Dock board</button>
+        <button class="seg-btn" data-parts="case">Case and the rest</button>
       </div>
     </div>
     <div class="bom-controls">
-      <input class="search-input" id="bomSearch" type="text" placeholder="Filter by RefDes, MPN, Package, or Function (e.g. nRF5340, WSON, MEMS, ESD)..." />
-      <span class="pill" id="bomCount">0 items</span>
+      <input class="search-input" id="bomSearch" type="text" aria-label="Search the parts" placeholder="Search, for example nRF5340, microphone, 0402" />
+      <span class="pill" id="bomCount"></span>
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>RefDes</th><th>Value</th><th>MPN</th><th>Package</th><th>Description</th></tr>
-        </thead>
+        <thead id="bomHead"></thead>
         <tbody id="bomBody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- ASSEMBLY + PACKAGE TREE -->
+  <!-- BUILD -->
   <section id="assembly">
     <div class="sec-head">
       <div>
-        <h2>Assembly Sequence &amp; Release Package Layout</h2>
-        <p>Unzip <code>VoxCard-RevC-OpenHardware-Release.zip</code> to open directly in KiCad 10, FreeCAD, SolidWorks, Fusion, Ngspice, or CalculiX.</p>
+        <h2>Build one</h2>
+        <p>Nobody has done this yet, so expect to find mistakes. About five cards are a good first batch.</p>
       </div>
     </div>
     <div class="two-col">
       <div class="info-panel">
-        <h3>VoxCard Rev C 7-Step Mechanical Assembly</h3>
+        <h3>The steps</h3>
         <ol class="step-list">
-          <li><strong>Tray Prep &amp; Bottom RF Window:</strong> Bond the 0.20 mm ferritic MagSafe shim flush in the rear groove, press-fit the bottom <code>RF_Window_PEEK_Bot</code> beneath <code>ANT1</code>, recessed PEEK pogo bezel, keyed N-S N52 magnets, and Ø8×2 mm Coin LRA.</li>
-          <li><strong>VPU Mechanical Coupler:</strong> Place the 0.40 mm Shore 50A silicone pad under <code>U6 (LIS25BA)</code> to transfer phone-call chassis vibrations cleanly from the bottom skin.</li>
-          <li><strong>Anti-Fallout Side Controls:</strong> Drop T-flange retained anodized Record Button &amp; Mode Slider into the +X CNC U-notches (inner retention wings physically trap both keys behind the +X wall).</li>
-          <li><strong>6-Layer POFV PCB Mount:</strong> Seat <code>Main_PCB_6L_FR4</code> (0.80 mm) onto the 4× integral 0.40 mm M1.2 standoffs (Z = 0.90 mm) so B.Cu <code>J1</code> gold pogo targets meet the PEEK bezel and <code>TP1..TP5</code> SWD pads stay accessible prior to lid close.</li>
-          <li><strong>LiPo &amp; Flex Routing:</strong> Bond the 203840 400 mAh pouch cell in the Left Bay; route VBAT/NTC/LRA leads through the partition-rib notch to <code>J2</code>.</li>
-          <li><strong>Acoustic &amp; Thermal Stack:</strong> Seat 0.20 mm EPDM rings over Top-Port <code>MK1/MK2 (MP34DT06J)</code>, 0.35 mm silicone TIM pad over <code>U2 (nPM1300)</code>, and 0.40 mm PORON cushion over LiPo.</li>
-          <li><strong>Shear-Registered Lid &amp; Top RF Window:</strong> Pre-bond matte PEEK RF window into <code>Top_Lid_Al6061</code> and seat the 4 CNC shear alignment tabs into tray pockets flush at Z = 3.40 mm.</li>
+          <li><strong>Order the boards.</strong> The card's board has 6 layers. Ask the maker to confirm the layer stack before you pay.</li>
+          <li><strong>Print the case</strong> in resin or nylon, and buy the battery, magnets, foam and screws.</li>
+          <li><strong>Test each board on the bench</strong> before it goes into a case.</li>
+          <li><strong>Put the card together.</strong> Battery last, then the lid with six screws and no glue.</li>
+          <li><strong>Put the dock together.</strong></li>
+          <li><strong>Charge for the first time,</strong> with firmware that sets the limits. Stay with it.</li>
+          <li><strong>Measure</strong> range, sound, sleep current and heat. Order metal cases only when the printed one works.</li>
         </ol>
+        <p class="more"><a href="https://github.com/tsubasakong/open-plaud/blob/main/docs/ASSEMBLY_GUIDE.md" target="_blank" rel="noopener">Read the full guide</a></p>
       </div>
       <div class="info-panel">
-        <h3>Release Package Structure (Rev C Archive)</h3>
-        <pre class="tree">VoxCard-RevC/
-├── README.md · LICENSE (MIT) · NOTICE
-├── MANIFEST.json                 # Full SHA-256 verification table
-├── 01_ECAD_KiCad/
-│   ├── build_rev_c_libs.py       # Real IPC-7351 + ST datasheet footprint builder
-│   ├── generate_rev_c.py         # 6L POFV + FreeRouting v2.1.0 generator
-│   ├── pcb_quality_gate.py       # Native KiCad SI/DFM + Gerber/Drill gate
-│   ├── voxcard_main/             # 6L 0.80mm .kicad_sch/.kicad_pcb + 24 real FPs
-│   │   ├── exports/gerbers/      # Ready-to-fab 6L Gerbers &amp; Drill (257 hits)
-│   │   └── voxcard_main_{bom,pnp}.csv
-│   └── voxdock/                  # 2L 16-pin USB-C Magnetic Dock + Gerbers (35 hits)
-├── 02_MCAD_STEP_STL_Source/
-│   ├── voxcard_assembly.py       # Parametric Build123d Rev C (27 solids)
-│   ├── voxdock_assembly.py       # Parametric Build123d Rev C (10 solids)
-│   └── exports/*.{step,stl,svg,png}
-├── 03_Simulation_SPICE_FEA/
-│   ├── spice/*.cir + waveforms   # Ngspice 47 (Buck1, LDO PSRR, I2C)
-│   ├── thermal_fea/exports/      # CalculiX .inp + 28.47°C contour
-│   └── structural_fea/exports/   # CalculiX .inp + 11.97× SF contour
-└── 04_Docs_and_Firmware/
-    ├── ARCHITECTURE.md · ASSEMBLY_GUIDE.md · VERIFICATION_REPORT.md
-    ├── rev_{a,b,c}_quality_gate.json
-    ├── FIRMWARE_ARCHITECTURE.md  # Dual-core nRF5340 Zephyr + Opus
-    └── LAUNCH_VIDEO_PLAN.md      # 30s vertical film storyboard</pre>
+        <h3>What is in the download</h3>
+        <pre class="tree">VoxCard-RevD/
+├── README.md               start here
+├── LICENSE, NOTICE
+├── MANIFEST.json           every file with its checksum
+├── docs/                   how it works, what changed,
+│                           what was checked, how to build it
+├── ecad/
+│   ├── voxcard_main/       the card's board (KiCad 10)
+│   ├── voxdock/            the dock's board
+│   │   └── exports/gerbers/   factory files, in both
+│   ├── revd/               the scripts that draw both
+│   └── generate_rev_d.py
+├── mcad/
+│   ├── exports/            STEP and 3D-print files
+│   ├── case_parts.csv      battery, magnets, screws, foam
+│   └── fit_check.py        does everything fit?
+├── sim/                    heat, strength, radio, supplies
+├── firmware/               the plan, and a test program
+│                           for the first boards
+└── scripts/check_rev_d.py  the checks, with planted mistakes</pre>
       </div>
     </div>
   </section>
 
-  <!-- LEGAL & CLEAN-ROOM NOTICE -->
+  <!-- NOTICE -->
   <footer id="notice">
     <div class="notice-box">
-      <strong>Independent Clean-Room Notice (Unbuilt Rev C · Proto-1 Build-Ready):</strong>
-      VoxCard is an independent, clean-room open-source hardware concept inspired by ultra-slim magnetic AI voice recorders.
-      This project is <strong>not affiliated with, endorsed by, or sponsored by Plaud Inc.</strong> or any commercial voice recorder vendor.
-      No proprietary schematics, CAD files, firmware binaries, or trademarks were used. Rev C is an <strong>unbuilt Proto-1 build-ready reference design</strong> using 100% real IPC-7351 / vendor full-pinout footprints verified via KiCad 10 ERC/DRC/Parity (0/0/0), FreeRouting v2.1.0, Gerber/Excellon drill verification, OpenCASCADE B-Rep/DFM, Ngspice 47, and CalculiX 2.24 FEA; physical prototype bring-up (RF VNA matching, acoustic tuning, and regulatory compliance) remains the responsibility of any manufacturer.
+      <strong>Not affiliated with Plaud Inc.</strong>
+      VoxCard is an independent open-source design inspired by card-sized voice recorders. No schematics, CAD files,
+      firmware or trademarks of any commercial recorder were used. It has not been built or certified. Whoever builds one
+      is responsible for battery safety, radio tuning and approvals such as FCC and CE.
     </div>
     <div>
-      <strong>Layered Licensing &amp; Attribution:</strong> Original ECAD layouts, parametric Build123d scripts, STEP/STL assemblies, SPICE/FEA decks, verification scripts, and documentation are licensed under the <strong>MIT License</strong>. Official KiCad 10 standard library symbols, footprints, and 3D models remain subject to <strong>CC BY-SA 4.0 + KiCad Library License Exception</strong>. FreeRouting v2.1.0 (GPL-3.0) is invoked as an external CLI router. Quantitative PCB quality criteria in <code>scripts/pcb_quality_gate.py</code> are independently ported to native KiCad/Gerber with inspiration from <code>staystrongluo-eng/lceda-layout-skill</code> (v0.6.0).
+      <strong>Licence:</strong> the original work is under the <a href="https://github.com/tsubasakong/open-plaud/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a>.
+      Symbols, footprints and 3D models from the KiCad library stay under CC BY-SA 4.0 with the KiCad library exception.
+      Details are in the <a href="https://github.com/tsubasakong/open-plaud/blob/main/NOTICE" target="_blank" rel="noopener">notice</a>.
     </div>
   </footer>
 </main>
 
-<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Zoomed technical figure" /></div>
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="" /></div>
 
 <script src="assets/data_bundle.js"></script>
 <script>
@@ -578,16 +547,14 @@
   const DATA = window.VOXCARD_DATA;
   if (!DATA) { console.error("Missing data_bundle.js"); return; }
 
-  // Populate Release Metadata
-  if (DATA.release) {
-    document.getElementById("navZipSize").textContent = DATA.release.size_mb.toFixed(2) + " MB";
-    document.getElementById("metaFileCount").textContent = DATA.release.file_count + " files · " + DATA.release.size_mb.toFixed(2) + " MB";
-    const s = DATA.release.sha256;
-    document.getElementById("metaSha").textContent = s.slice(0, 10) + "…" + s.slice(-8);
-  }
+  // Fill in the numbers from the result files and the download's size and checksum
+  const F = DATA.facts, REL = DATA.release;
+  const fill = (key, values) => document.querySelectorAll(`[data-${key}]`).forEach(el => { el.textContent = values[el.dataset[key]]; });
+  fill("fact", F);
+  fill("release", { size: REL.size_mb + " MB", files: `${REL.file_count} files, ${REL.size_mb} MB`, sha: REL.sha256.slice(0, 10) + "…" + REL.sha256.slice(-8) });
 
   // =========================================================================
-  // Zero-CDN WebGL 3D Hardware Viewer (Real Build123d / OCCT Tessellations)
+  // 3D viewer (WebGL, no libraries). The shapes come from the case and board models.
   // =========================================================================
   const canvas = document.getElementById("glCanvas");
   const gl = canvas.getContext("webgl", { antialias: true, alpha: true });
@@ -599,7 +566,7 @@
   let hiddenSet = new Set();
 
   // Camera spherical coordinates
-  let yaw = -0.62, pitch = 0.54, dist = 128;
+  let yaw = -0.62, pitch = 0.54, dist = 138;
   let targetYaw = yaw, targetPitch = pitch, targetDist = dist;
   let dragging = false, lastX = 0, lastY = 0;
 
@@ -701,10 +668,12 @@
         meta: p,
         count: t.length,
         pBuf, nBuf,
-        rgbNorm: [Math.max(p.rgb[0], 34)/255, Math.max(p.rgb[1], 38)/255, Math.max(p.rgb[2], 46)/255]
+        rgbNorm: [Math.max(p.rgb[0], 54)/255, Math.max(p.rgb[1], 60)/255, Math.max(p.rgb[2], 72)/255]
       });
     }
-    return { gpuParts, raw: meshObj };
+    // Where the middle of the model sits, assembled and fully pulled apart
+    const mid = f => (Math.min(...meshObj.parts.map(p => p.bbox[2] + f * p.dz)) + Math.max(...meshObj.parts.map(p => p.bbox[5] + f * p.dz))) / 2;
+    return { gpuParts, raw: meshObj, mid0: mid(0), mid1: mid(1) };
   }
 
   modelCache.card = buildGLModel(DATA.cardMesh);
@@ -763,11 +732,13 @@
 
       const aspect = canvas.width / Math.max(canvas.height, 1);
       const proj = mat4Perspective(38 * Math.PI / 180, aspect, 1.0, 600.0);
-      const ctrZ = (activeModelKey === "card" ? 1.7 : 4.7) + explodeFactor * 8.0;
+      const model = modelCache[activeModelKey];
+      const ctrZ = model.mid0 + explodeFactor * (model.mid1 - model.mid0);
+      const far = dist * Math.max(1, 1.35 / aspect);                 // step back on a narrow screen, so that the model still fits
       const eye = [
-        dist * Math.cos(pitch) * Math.cos(yaw),
-        dist * Math.cos(pitch) * Math.sin(yaw),
-        ctrZ + dist * Math.sin(pitch)
+        far * Math.cos(pitch) * Math.cos(yaw),
+        far * Math.cos(pitch) * Math.sin(yaw),
+        ctrZ + far * Math.sin(pitch)
       ];
       const view = mat4LookAt(eye, [0, 0, ctrZ], [0, 0, 1]);
       const mvp = mat4Mul(proj, view);
@@ -780,10 +751,9 @@
       gl.uniformMatrix4fv(locs.uMVP, false, mvp);
       gl.uniformMatrix3fv(locs.uNMat, false, nMat);
 
-      const model = modelCache[activeModelKey];
       model.gpuParts.forEach((gp, idx) => {
         if (hiddenSet.has(idx)) return;
-        if (xrayLid && (gp.meta.name.includes("Top_Lid") || gp.meta.name.includes("RF_Window") || gp.meta.name.includes("Cradle_TPU"))) return;
+        if (xrayLid && gp.meta.cover) return;
         gl.uniform3f(locs.uOffset, 0, 0, gp.meta.dz * explodeFactor);
         gl.uniform3fv(locs.uColor, gp.rgbNorm);
         gl.uniform1f(locs.uHighlight, idx === selectedIdx ? 0.82 : 0.0);
@@ -822,14 +792,14 @@
     const model = modelCache[activeModelKey];
     const listEl = document.getElementById("partList");
     document.getElementById("vpStats").textContent =
-      `Real Build123d / OCCT Tessellation · ${model.raw.part_count} solids · ${model.raw.triangle_count.toLocaleString()} triangles`;
+      `${model.raw.part_count} parts · ${model.raw.triangle_count.toLocaleString("en")} triangles`;
     listEl.innerHTML = "";
     model.gpuParts.forEach((gp, idx) => {
       const p = gp.meta;
       const row = document.createElement("div");
       row.className = "part-row" + (idx === selectedIdx ? " selected" : "") + (hiddenSet.has(idx) ? " hidden-part" : "");
       const sw = `rgb(${p.rgb[0]},${p.rgb[1]},${p.rgb[2]})`;
-      row.innerHTML = `<span class="swatch" style="background:${sw}"></span><span>${p.name}</span><button class="eye-btn" title="Toggle visibility">${hiddenSet.has(idx) ? "○" : "●"}</button>`;
+      row.innerHTML = `<span class="swatch" style="background:${sw}"></span><span>${p.title}</span><button class="eye-btn" title="Show or hide" aria-label="Show or hide ${p.title}">${hiddenSet.has(idx) ? "○" : "●"}</button>`;
       row.addEventListener("click", (ev) => {
         if (ev.target.classList.contains("eye-btn")) {
           if (hiddenSet.has(idx)) hiddenSet.delete(idx); else hiddenSet.add(idx);
@@ -850,16 +820,16 @@
     const model = modelCache[activeModelKey];
     if (selectedIdx < 0 || selectedIdx >= model.gpuParts.length) {
       d.innerHTML = `
-        <div class="pname">${activeModelKey === "card" ? "VoxCard_RevC_Assembly" : "VoxDock_RevC_Assembly"}</div>
-        <div class="pmeta">${activeModelKey === "card" ? "85.60 × 54.00 × 3.40 mm · 27 Verified Solids" : "58.00 × 22.00 × 9.50 mm · 10 Verified Solids"}</div>
-        <div class="pnote">Click any part below to highlight it in 3D, or toggle X-Ray / drag Explode to inspect internal Z-stackup clearances.</div>`;
+        <div class="pname">${activeModelKey === "card" ? "VoxCard" : "VoxDock"}, Rev D</div>
+        <div class="pmeta">${model.raw.size.map(v => +v.toFixed(1)).join(" × ")} mm</div>
+        <div class="pnote">Pick a part below to highlight it, or pull the model apart with the slider.</div>`;
       return;
     }
     const p = model.gpuParts[selectedIdx].meta;
     const dx = (p.bbox[3] - p.bbox[0]).toFixed(2), dy = (p.bbox[4] - p.bbox[1]).toFixed(2), dz = (p.bbox[5] - p.bbox[2]).toFixed(2);
     d.innerHTML = `
-      <div class="pname">${p.name}</div>
-      <div class="pmeta">${p.material} · Z: ${p.z_range} (${dx}×${dy}×${dz} mm)</div>
+      <div class="pname">${p.title}</div>
+      <div class="pmeta">${p.material}${p.solids > 1 ? "" : ` · ${dx} × ${dy} × ${dz} mm`}</div>
       <div class="pnote">${p.note}</div>`;
   }
 
@@ -868,13 +838,13 @@
     document.getElementById("explodeVal").textContent = e.target.value + "%";
   });
   document.getElementById("btnModelCard").addEventListener("click", () => {
-    activeModelKey = "card"; selectedIdx = -1; hiddenSet.clear(); targetDist = 128;
+    activeModelKey = "card"; selectedIdx = -1; hiddenSet.clear(); targetDist = 138;
     document.getElementById("btnModelCard").classList.add("active");
     document.getElementById("btnModelDock").classList.remove("active");
     rebuildPartList();
   });
   document.getElementById("btnModelDock").addEventListener("click", () => {
-    activeModelKey = "dock"; selectedIdx = -1; hiddenSet.clear(); targetDist = 92;
+    activeModelKey = "dock"; selectedIdx = -1; hiddenSet.clear(); targetDist = 158;
     document.getElementById("btnModelDock").classList.add("active");
     document.getElementById("btnModelCard").classList.remove("active");
     rebuildPartList();
@@ -890,29 +860,30 @@
   rebuildPartList();
 
   // =========================================================================
-  // Gallery Switcher (Real Exported PNGs & SVGs)
+  // Pictures
   // =========================================================================
   const GALLERIES = {
-    ecad: [
-      { img: "assets/voxcard_main_pcb_3d.png", title: "VoxCard Main 6-Layer 0.80 mm POFV PCB — Top (Rev C)", badge: "0 ERC · 0 DRC · 0 Parity", desc: "37.0 × 48.0 mm ENIG FR-4 with 100% real IPC-7351 full-pinout packages (95-pad nRF5340 aQFN-94, 33-pad nPM1300 QFN-32, dual WSON-8, ST LGA-14, Top-Port MP34DT06J, MSOP-10 DRV2605L), FreeRouting v2.1.0 + 0.30/0.15 mm POFV, 45° mitered 50 Ω RF Pi-match & via fence." },
-      { img: "assets/voxcard_main_pcb_bottom_3d.png", title: "VoxCard Main 6-Layer PCB — Bottom B.Cu (Rev C)", badge: "B.Cu J1 + SWD TP1..5", desc: "Recessed ENIG gold J1 pogo target pads facing the -Z PEEK dock bezel (zero vias in pogo wear zone), 5× B.Cu SWD bring-up pads (SWDIO/SWDCLK/nRESET/VDD/GND), and copper-free RF keepout directly over Bottom PEEK window." },
-      { img: "assets/voxdock_pcb_3d.png", title: "VoxDock 2-Layer 1.60 mm USB-C Dock PCB (Rev C)", badge: "0 ERC · 0 DRC · 35/35 Drills", desc: "50.0 × 16.0 mm board with real 16-pin HRO TYPE-C-31-M-12 (+4 shield slots & 2 NPTH alignment holes), SMBJ5.0A TVS, USBLC6-2SC6 ESD, active-low AP2552W6-7 (EN#=GND), and X-axis J2 pogo header mating VoxCard J1 0.00 mm coaxial." },
-      { img: "assets/voxcard_main_sch.svg", title: "VoxCard Main Schematic (KiCad 10 SVG · Rev C)", badge: "64 BOM · 0 Parity Drift", desc: "Full Proto-1 circuit with 32 MHz + 32.768 kHz crystals, dual nRF5340 DC/DC inductors, full DEC* & VDD cap arrays, PMIC LED0/LED1 status drive, side-key ESD TVS, and 4-wire TDM VPU." }
+    boards: [
+      { img: "assets/voxcard_main_pcb_3d.png", title: "Card, top side", desc: "37 × 48 × 0.80 mm with 6 layers. All parts are on this side. The antenna sits at the top edge, away from everything else." },
+      { img: "assets/voxcard_main_pcb_bottom_3d.png", title: "Card, underside", desc: "Four gold contacts for the dock's pins, and six test pads for checking the voltages on the bench." },
+      { img: "assets/voxdock_pcb_3d.png", title: "Dock", desc: "41 × 17.5 × 1.6 mm with 2 layers. A current limiter protects the pins if keys or coins bridge them." },
+      { img: "assets/voxcard_main_sch.svg", title: "Schematic of the card", desc: "Drawn from one list of connections. Every pin has its real type, so KiCad's electrical check can fail." }
     ],
-    fea: [
-      { img: "assets/voxcard_thermal_contour.png", title: "CalculiX 2.24 Steady-State Thermal FEA", badge: "T_max = 28.47 °C (+3.47 °C)", desc: "45,797 nodes / 23,266 C3D10 tetrahedra. Worst-case 0.65 W 500 mA charging heat injected at U2 nPM1300 TIM pad; spreads across 6061-T6 aluminum lid well below 43 °C skin comfort limit." },
-      { img: "assets/voxcard_bending_contour.png", title: "CalculiX 2.24 Static Pocket-Bending FEA", badge: "SF = 11.97× · 23.06 MPa", desc: "32,572 nodes / 16,425 C3D10 tetrahedra under 15 N bending load. Central CNC partition rib transfers shear cleanly away from LiPo bay (0.186 mm max deflection < 0.40 mm PORON gap)." }
+    case: [
+      { img: "assets/voxcard_inside_view.png", title: "Card without its lid", desc: "Battery on the left, circuit board on the right, and a plastic corner around the antenna." },
+      { img: "assets/voxcard_exploded_views.png", title: "Every part of the card", desc: "Six screws hold the lid, so the battery can be replaced." },
+      { img: "assets/voxcard_back_view.png", title: "The back", desc: "A steel ring for the phone's magnets and an open frame around the dock contacts." },
+      { img: "assets/voxdock_with_card.png", title: "Card in its dock", desc: "The recess has the shape of the whole card, with 0.2 mm of play. The button and slider stay reachable." },
+      { img: "assets/voxdock_section_views.png", title: "Cut through the dock's pins", desc: "The pins are pressed 0.70 mm of their 1.40 mm, so they still touch if a part comes out a little too high or too low." }
     ],
-    mcad: [
-      { img: "assets/voxcard_3d_views.png", title: "VoxCard Rev C CNC Enclosure 4-View", badge: "85.6 × 54.0 × 3.40 mm", desc: "Original bead-blasted 6061-T6 unibody ID with dual top+bottom PEEK RF windows, twin top acoustic ports, shear-registered lid, and anti-fallout T-flange controls." },
-      { img: "assets/voxcard_exploded_views.png", title: "VoxCard Rev C 27-Solid Exploded Z-Stackup", badge: "0.0 mm³ Interference", desc: "Every physical layer verified with OpenCASCADE BRepCheck (27/27 valid): rear MagSafe steel ring, Bottom PEEK RF window, CNC tray, LiPo + LRA + N52 magnets, 6L 0.80 mm POFV PCB, TIM, EPDM gaskets, shear-tabbed lid, and Top PEEK window." },
-      { img: "assets/voxcard_section_views.png", title: "Quarter Cross-Section Cutaway (Rev C)", badge: "Spatial Audit: PASS", desc: "Confirms 0.40 mm PORON battery swelling gap, 0.40 mm M1.2 standoffs for 0.80 mm 6L PCB, 0.35 mm PMIC TIM bridge to top lid, and flush bottom PEEK pogo bezel." },
-      { img: "assets/voxdock_3d_views.png", title: "VoxDock Rev C Companion 4-View", badge: "0.00 mm Coaxial Mating", desc: "Weighted CNC aluminum base with soft-touch TPU cradle; X-axis 4-pin gold pogo array and keyed N52 alignment magnets align 0.00 mm dead-center with VoxCard Rev C." }
+    physics: [
+      { img: "assets/voxcard_thermal_contour.png", title: "Heat while charging", badge: `+${F.heat}`, desc: `Card in its dock, 210 mA into an empty battery, still air. The battery itself gets ${F.battery_heat} warmer than the room, so charging has to slow down in a room above about 34 °C.` },
+      { img: "assets/voxcard_bending_contour.png", title: "Bending", badge: `springs back from ${F.bend}`, desc: "100 N in the middle of a 75 mm span, about the weight of 10 kg. A firm thumb press on the lid is the weak point: it can still reach the battery." },
+      { img: "assets/antenna_efficiency.png", title: "Radio power that leaves the card", badge: F.radio, desc: `The antenna maker measured ${F.radio_maker} on its own test board. The case costs nothing, the small circuit board does.` }
     ],
-    spice: [
-      { img: "assets/spice_buck1.png", title: "Ngspice 47: nPM1300 Buck 1 (VDD_1V8)", badge: "1.805 V · 2.69 mVpp", desc: "2 MHz synchronous buck driving 200 mA peak Opus/QSPI burst with 2.2 µH Murata DFE201610E inductor (I_peak = 0.304 A vs 2.4 A Isat — 7.9× saturation margin)." },
-      { img: "assets/spice_ldo_psrr.png", title: "Ngspice 47: TPS7A2018 Analog LDO PSRR", badge: "-73 dB @ 1kHz · -98 dB @ 1MHz", desc: "3-band AC PSRR verification feeding 2× MP34DT06J MEMS mics + LIS25BA VPU through 4.7 µF low-ESR ceramic shunt." },
-      { img: "assets/spice_i2c_rise.png", title: "Ngspice 47: I2C0 400 kHz Pull-Up Transient", badge: "t_rise = 83.90 ns (≤ 300 ns)", desc: "2.2 kΩ pull-ups at 1.8 V with 45 pF lumped bus capacitance across nRF5340, nPM1300, LIS25BA, and DRV2605L." }
+    supplies: [
+      { img: "assets/spice_supplies.png", title: "1.8 V and 3.0 V supplies", desc: "Ripple and coil current at full load. The power chip's own control loop is not part of the simulation." },
+      { img: "assets/spice_i2c_rise.png", title: "Shared data bus", desc: "How fast the line between the processor, the power chip and the motor driver rises." }
     ]
   };
 
@@ -925,11 +896,13 @@
       card.innerHTML = `
         <div class="card-img-wrap"><img src="${item.img}" alt="${item.title}" loading="lazy" /></div>
         <div class="card-body">
-          <h4><span>${item.title}</span><span class="pill ok">${item.badge}</span></h4>
+          <h4><span>${item.title}</span>${item.badge ? `<span class="pill">${item.badge}</span>` : ""}</h4>
           <p>${item.desc}</p>
         </div>`;
       card.querySelector(".card-img-wrap").addEventListener("click", () => {
-        document.getElementById("lightboxImg").src = item.img;
+        const big = document.getElementById("lightboxImg");
+        big.src = item.img;
+        big.alt = item.title;
         document.getElementById("lightbox").classList.add("open");
       });
       grid.appendChild(card);
@@ -945,42 +918,32 @@
   document.getElementById("lightbox").addEventListener("click", () => {
     document.getElementById("lightbox").classList.remove("open");
   });
-  renderGallery("ecad");
+  renderGallery("boards");
 
   // =========================================================================
-  // Filterable Dual-Board BOM Table
+  // Parts tables, with search
   // =========================================================================
-  let bomBoard = "voxcard_main";
-  function renderBom() {
-    const q = (document.getElementById("bomSearch").value || "").trim().toLowerCase();
-    const rows = (DATA.bom[bomBoard] || []).filter(r =>
-      !q || Object.values(r).some(v => String(v).toLowerCase().includes(q))
-    );
-    document.getElementById("bomCount").textContent = `${rows.length} components`;
-    document.getElementById("bomBody").innerHTML = rows.map(r => `
-      <tr>
-        <td class="mono">${r.RefDes}</td>
-        <td><strong>${r.Value}</strong></td>
-        <td class="mono" style="color:#e2e8f0">${r.MPN}</td>
-        <td class="mono" style="color:#94a3b8">${r.Package}</td>
-        <td>${r.Description}</td>
-      </tr>
-    `).join("");
+  const BOARD = [["RefDes", "On the board"], ["Quantity", "Qty"], ["MPN", "Order code"], ["Manufacturer", "Maker"], ["Description", "What it is"]];
+  const COLUMNS = { card: BOARD, dock: BOARD, case: [["For", "For"], ["Part", "Part"], ["Quantity", "Qty"], ["Size", "Size or file"], ["Notes", "Notes"]] };
+  let shown = "card";
+  function renderParts() {
+    const q = document.getElementById("bomSearch").value.trim().toLowerCase();
+    const cols = COLUMNS[shown];
+    const rows = DATA.bom[shown].filter(r => !q || Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+    document.getElementById("bomCount").textContent = `${rows.length} ${rows.length === 1 ? "line" : "lines"}`;
+    const row = (tag, cells) => { const tr = document.createElement("tr"); cells.forEach(([text, cls]) => { const c = document.createElement(tag); c.textContent = text; if (cls) c.className = cls; tr.appendChild(c); }); return tr; };
+    document.getElementById("bomHead").replaceChildren(row("th", cols.map(c => [c[1]])));
+    const lines = rows.map(r => row("td", cols.map((c, i) => [r[c[0]], i === 0 ? "mono" : ""])));
+    if (!lines.length) { lines.push(row("td", [["Nothing in this table matches. The other two tables may have it.", "was"]])); lines[0].firstChild.colSpan = cols.length; }
+    document.getElementById("bomBody").replaceChildren(...lines);
   }
-  document.getElementById("bomSearch").addEventListener("input", renderBom);
-  document.getElementById("bomTabCard").addEventListener("click", () => {
-    bomBoard = "voxcard_main";
-    document.getElementById("bomTabCard").classList.add("active");
-    document.getElementById("bomTabDock").classList.remove("active");
-    renderBom();
-  });
-  document.getElementById("bomTabDock").addEventListener("click", () => {
-    bomBoard = "voxdock";
-    document.getElementById("bomTabDock").classList.add("active");
-    document.getElementById("bomTabCard").classList.remove("active");
-    renderBom();
-  });
-  renderBom();
+  document.getElementById("bomSearch").addEventListener("input", renderParts);
+  document.querySelectorAll("[data-parts]").forEach(btn => btn.addEventListener("click", () => {
+    shown = btn.dataset.parts;
+    document.querySelectorAll("[data-parts]").forEach(b => b.classList.toggle("active", b === btn));
+    renderParts();
+  }));
+  renderParts();
 })();
 </script>
 </body>

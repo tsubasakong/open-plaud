@@ -1,13 +1,13 @@
-RefDes,Value,MPN,Package,Description
-J1,TYPE-C-31-M-12,TYPE-C-31-M-12,USB_C_Receptacle_HRO_TYPE-C-31-M-12,USB-C 2.0 16-Pin Receptacle + 4 Shield Slots
-R1,5.1k,RC0603FR-075K1L,R_0603_1608Metric,USB-C CC1 5.1k Rd Pull-Down
-R2,5.1k,RC0603FR-075K1L,R_0603_1608Metric,USB-C CC2 5.1k Rd Pull-Down
-D1,SMBJ5.0A,SMBJ5.0A,D_SMB,5V VBUS Surge Protection TVS Diode (DO-214AA)
-C1,10uF,GRM188R61A106ME69D,C_0603_1608Metric,Dock VBUS Input Decoupling Cap
-U1,USBLC6-2SC6,USBLC6-2SC6,SOT-23-6,USB 2.0 ESD Protection Array (SOT-23-6)
-U2,AP2552W6-7,AP2552W6-7,SOT-23-6,500mA Precision Current-Limit Switch (Active-Low EN#)
-R3,43k,RC0603FR-0743KL,R_0603_1608Metric,AP2552 500mA ILIM Set Resistor
-C2,10uF,GRM188R61A106ME69D,C_0603_1608Metric,Dock VBUS_5V Output Bulk Cap
-R4,1.0k,RC0603FR-071KL,R_0603_1608Metric,Dock Power LED Resistor
-D2,LED_GRN,KT-0603G,LED_0603_1608Metric,Emerald Power Ready Status LED 0603
-J2,POGO_HDR_4P,0908-0-15-20-75-14-11-0,PinHeader_1x04_P2.54mm_Vertical,4-Pin Spring-Loaded Magnetic Pogo Header (X-Axis Mating)
+RefDes,Quantity,Value,MPN,Manufacturer,Package,Description,Mounted
+J1,1,TYPE-C-31-M-12,TYPE-C-31-M-12,Korean Hroparts,USB_C_Receptacle_HRO_TYPE-C-31-M-12,"USB-C receptacle, USB 2.0, 16 pin",board
+R1 R2,2,5.1k 1%,RC0603FR-075K1L,Yageo,R_0603_1608Metric,5.1 k 1 %,board
+D1,1,SMBJ5.0A,SMBJ5.0A,Littelfuse,D_SMB,VBUS surge clamp,board
+C1,1,10uF 16V,GRM188R61C106MA73D,Murata,C_0603_1608Metric,10 uF 16 V X5R 0603,board
+U1,1,USBLC6-2SC6,USBLC6-2SC6,STMicroelectronics,SOT-23-6,USB static-discharge protection,board
+U2,1,AP2552W6-7,AP2552W6-7,Diodes Inc.,SOT-23-6,Current-limited USB power switch,board
+R3,1,43k 1%,RC0603FR-0743KL,Yageo,R_0603_1608Metric,"43 k 1 %, sets the current limit",board
+R5,1,10k,RC0603FR-0710KL,Yageo,R_0603_1608Metric,10 k 1 %,board
+C2,1,1uF 25V,GRM188R71E105KA12D,Murata,C_0603_1608Metric,1 uF 25 V X7R 0603,board
+R4,1,2.2k,RC0603FR-072K2L,Yageo,R_0603_1608Metric,2.2 k 1 %,board
+D2,1,Green,APT1608LZGCK,Kingbright,LED_0603_1608Metric,Green power LED 0603,board
+J2,4,4x 0908-1,0908-1-15-20-75-14-11-0,Mill-Max,MillMax_0908_4P_2.54mm,"Spring pin, 6.99 mm tall, 60 g at 0.70 mm travel (4 per dock)",board

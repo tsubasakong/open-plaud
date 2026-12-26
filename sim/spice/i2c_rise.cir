@@ -1,0 +1,13 @@
+* VoxCard Rev D: rise time of the one shared two-wire bus (processor, power chip, motor driver) at 400 kHz
+* One 4.7 kohm pull-up per line to the always-on 1.8 V rail (R3, R4). 21 mm of track is about 2 pF; three chips at up
+* to 10 pF each. 45 pF used, so there is room for a probe. Fast-mode limit: 300 ns from 30 % to 70 %.
+Vdd vdd 0 DC 1.80
+Rp vdd sda 4700
+Cbus sda 0 45p
+Vctrl ctrl 0 PULSE(5 0 100n 2n 2n 10u 20u)
+Sdrv sda 0 ctrl 0 SWMOD
+.model SWMOD SW(Ron=50 Roff=10Meg Vt=2.5)
+.tran 0.5n 1500n
+.meas tran t_rise TRIG v(sda) VAL=0.54 RISE=1 TARG v(sda) VAL=1.26 RISE=1
+.meas tran v_low MIN v(sda) FROM=0n TO=90n
+.end

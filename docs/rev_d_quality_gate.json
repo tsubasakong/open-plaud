@@ -1,0 +1,403 @@
+{
+  "revision": "D",
+  "passed": true,
+  "made_from": {
+    "files": [
+      "ecad/voxcard_main/voxcard_main.kicad_pcb",
+      "ecad/voxdock/voxdock.kicad_pcb",
+      "ecad/voxcard_main/voxcard_main.kicad_sch",
+      "ecad/voxdock/voxdock.kicad_sch",
+      "ecad/voxcard_main/exports/voxcard_main.net",
+      "ecad/voxdock/exports/voxdock.net",
+      "ecad/voxcard_main/voxcard_main_bom.csv",
+      "ecad/voxcard_main/voxcard_main_pnp.csv",
+      "docs/rev_d_fit_check.json",
+      "scripts/check_rev_d.py"
+    ],
+    "sha256": "efb6398b5f27be042f4797d49b0df84cbed2b44ef0aedc13b52215c011b5b95e"
+  },
+  "checks": [
+    {
+      "check": "Status LED polarity",
+      "source": "Kingbright APHBM2012SURKCGKC: 1 red anode, 2 red cathode, 3 green cathode, 4 green anode",
+      "problems": []
+    },
+    {
+      "check": "Record button stays off the processor",
+      "source": "nPM1300: SHPHLD (pin 15) is pulled up to battery voltage inside the chip; nRF5340 pins allow VDD + 0.3 V",
+      "problems": []
+    },
+    {
+      "check": "Flash on ordinary SPI",
+      "source": "Winbond W25N04KW: 1 /CS, 2 DO, 3 /WP, 4 GND, 5 DI, 6 CLK, 7 /HOLD, 8 VCC. The nRF5340's QSPI block only runs NOR flash",
+      "problems": []
+    },
+    {
+      "check": "Processor supplies",
+      "source": "nRF5340 QKAA reference circuit, configuration 2",
+      "problems": []
+    },
+    {
+      "check": "Crystals",
+      "source": "nRF5340: 32 MHz load 8 pF, 32.768 kHz load 9 pF with the internal capacitors",
+      "problems": []
+    },
+    {
+      "check": "Radio path",
+      "source": "nRF5340 configuration 2 and Johanson 2450AT18D0100: 0.7 pF shunt, 2.2 nH series, feed on pin 1, pins 2-4 ground",
+      "problems": []
+    },
+    {
+      "check": "Power chip",
+      "source": "nPM1300 QEAA reference circuit, configuration 1; load-switch pins per configuration 3",
+      "problems": []
+    },
+    {
+      "check": "Microphones",
+      "source": "ST MP34DT06J: 1 Vdd, 2 LR, 3 CLK, 4 DOUT, 5 GND; TI TPS7A20 X2SON: 1 OUT, 2 GND, 3 EN, 4 IN",
+      "problems": []
+    },
+    {
+      "check": "USB data lines",
+      "source": "nRF5340: B2 D+, B4 D-. USB-C: A6/B6 D+, A7/B7 D-. ST USBLC6: 1/6 and 3/4 are pairs, 5 VBUS, 2 GND",
+      "problems": []
+    },
+    {
+      "check": "Motion sensor",
+      "source": "ST LSM6DSV16X: 1 SDO, 2/3 to GND or VDDIO, 4 INT1, 5 VDDIO, 6/7 GND, 8 VDD, 10 to VDDIO or open, 11 open, 12 CS, 13 SPC, 14 SDI",
+      "problems": []
+    },
+    {
+      "check": "Motor driver",
+      "source": "TI DRV2605L VSSOP: 1 REG, 2 SCL, 3 SDA, 4 IN, 5 EN, 6 VDD/NC, 7 OUT+, 8 GND, 9 OUT-, 10 VDD",
+      "problems": []
+    },
+    {
+      "check": "Shared two-wire bus",
+      "source": "I2C needs one pull-up per line, to a supply that is on whenever a chip on the bus is powered",
+      "problems": []
+    },
+    {
+      "check": "Static-discharge parts",
+      "source": "every line a finger can reach needs a clamp: Nexperia PESD5V0U1UL, pin 2 anode to ground",
+      "problems": []
+    },
+    {
+      "check": "Programming contacts",
+      "source": "Tag-Connect TC2030-NL with a Cortex cable: 1 VCC, 2 SWDIO, 3 nRESET, 4 SWCLK, 5 GND",
+      "problems": []
+    },
+    {
+      "check": "Dock power",
+      "source": "USB-C sink: 5.1 k on each CC pin. Diodes AP2552W6: 1 IN, 2 GND, 3 EN active low, 4 FAULT, 5 ILIM, 6 OUT",
+      "problems": []
+    },
+    {
+      "check": "Heights declared for the case",
+      "source": "tallest body in each maker's drawing, mm",
+      "problems": []
+    },
+    {
+      "check": "Parts can be ordered",
+      "source": "found discontinued or not sold during the Rev C review",
+      "problems": []
+    },
+    {
+      "check": "Assembly file matches the board",
+      "source": "",
+      "problems": []
+    },
+    {
+      "check": "Capacitors close to their pins",
+      "source": "distances centre to centre. Buck, converter and radio pins: as tight as Nordic's layouts. Plain 1.8 V pins: own via to the 1.8 V plane, capacitor within 3.5 mm",
+      "problems": []
+    },
+    {
+      "check": "Switching loops and crystal lines are short",
+      "source": "Nordic layout guidance; Rev C had 12.4 mm to the 32 MHz crystal and an 8.6 mm switch loop",
+      "problems": []
+    },
+    {
+      "check": "Fast lines change layer beside a ground via",
+      "source": "good practice for edges of a few nanoseconds: the return current needs its own way between the ground layers close by",
+      "problems": []
+    },
+    {
+      "check": "Antenna line over solid ground",
+      "source": "50 ohm +/- 10 % by the IPC-2141 formula on the board's own layer stack, one layer, unbroken ground right below",
+      "problems": []
+    },
+    {
+      "check": "Nothing but the antenna in its clearance",
+      "source": "Johanson 2450AT18D0100 rev 5.0: 4 x 6 mm free of copper on every layer, ground on both sides",
+      "problems": []
+    },
+    {
+      "check": "Dock contacts are flat pads",
+      "source": "a via inside a contact pad leaves a dimple a spring pin wears through",
+      "problems": []
+    },
+    {
+      "check": "Dock pins land on the card's contacts",
+      "source": "both boards placed in the case's coordinates",
+      "problems": []
+    },
+    {
+      "check": "Case and dock fit",
+      "source": "mcad/fit_check.py, solid models with every part at its tallest",
+      "problems": []
+    },
+    {
+      "check": "voxcard_main: electrical check",
+      "source": "KiCad, run on the files as they are now",
+      "problems": []
+    },
+    {
+      "check": "voxcard_main: layout check",
+      "source": "KiCad, run on the files as they are now",
+      "problems": []
+    },
+    {
+      "check": "voxcard_main: factory files",
+      "source": "KiCad, run on the files as they are now",
+      "problems": []
+    },
+    {
+      "check": "voxdock: electrical check",
+      "source": "KiCad, run on the files as they are now",
+      "problems": []
+    },
+    {
+      "check": "voxdock: layout check",
+      "source": "KiCad, run on the files as they are now",
+      "problems": []
+    },
+    {
+      "check": "voxdock: factory files",
+      "source": "KiCad, run on the files as they are now",
+      "problems": []
+    }
+  ],
+  "planted_faults": [
+    {
+      "fault": "LED wired backwards, as in Rev C",
+      "check": "Status LED polarity",
+      "caught": true
+    },
+    {
+      "fault": "button also tied to a processor pin, as in Rev C",
+      "check": "Record button stays off the processor",
+      "caught": true
+    },
+    {
+      "fault": "chip-select pull-up missing",
+      "check": "Flash on ordinary SPI",
+      "caught": true
+    },
+    {
+      "fault": "/HOLD left floating",
+      "check": "Flash on ordinary SPI",
+      "caught": true
+    },
+    {
+      "fault": "radio supply pin left open, as in Rev C",
+      "check": "Processor supplies",
+      "caught": true
+    },
+    {
+      "fault": "DECA and DECN capacitors swapped, as in Rev C",
+      "check": "Processor supplies",
+      "caught": true
+    },
+    {
+      "fault": "USB supply resistor missing, as in Rev C",
+      "check": "Processor supplies",
+      "caught": true
+    },
+    {
+      "fault": "12.5 pF version of the 32 kHz crystal, as in Rev C",
+      "check": "Crystals",
+      "caught": true
+    },
+    {
+      "fault": "antenna pins 1 and 2 swapped",
+      "check": "Radio path",
+      "caught": true
+    },
+    {
+      "fault": "one 10 uF on VSYS instead of three, as in Rev C",
+      "check": "Power chip",
+      "caught": true
+    },
+    {
+      "fault": "load-switch pin left floating, as in Rev C",
+      "check": "Power chip",
+      "caught": true
+    },
+    {
+      "fault": "VSET resistors swapped",
+      "check": "Power chip",
+      "caught": true
+    },
+    {
+      "fault": "both microphones on the same channel",
+      "check": "Microphones",
+      "caught": true
+    },
+    {
+      "fault": "regulator input and output swapped",
+      "check": "Microphones",
+      "caught": true
+    },
+    {
+      "fault": "D+ and D- crossed in the dock",
+      "check": "USB data lines",
+      "caught": true
+    },
+    {
+      "fault": "interrupt not connected",
+      "check": "Motion sensor",
+      "caught": true
+    },
+    {
+      "fault": "enable pull-down missing",
+      "check": "Motor driver",
+      "caught": true
+    },
+    {
+      "fault": "no pull-up on SDA",
+      "check": "Shared two-wire bus",
+      "caught": true
+    },
+    {
+      "fault": "clamp missing on the button",
+      "check": "Static-discharge parts",
+      "caught": true
+    },
+    {
+      "fault": "SWDIO and SWCLK crossed",
+      "check": "Programming contacts",
+      "caught": true
+    },
+    {
+      "fault": "one CC resistor missing",
+      "check": "Dock power",
+      "caught": true
+    },
+    {
+      "fault": "current limiter bypassed",
+      "check": "Dock power",
+      "caught": true
+    },
+    {
+      "fault": "switch height typed too low",
+      "check": "Heights declared for the case",
+      "caught": true
+    },
+    {
+      "fault": "discontinued sensor back on the list",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "battery missing from the list, as in Rev C",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "one part shifted 1 mm",
+      "check": "Assembly file matches the board",
+      "caught": true
+    },
+    {
+      "fault": "buck input capacitor 8 mm away, as in Rev C",
+      "check": "Capacitors close to their pins",
+      "caught": true
+    },
+    {
+      "fault": "a supply pin without its via to the 1.8 V plane",
+      "check": "Capacitors close to their pins",
+      "caught": true
+    },
+    {
+      "fault": "32 MHz line 12 mm long, as in Rev C",
+      "check": "Switching loops and crystal lines are short",
+      "caught": true
+    },
+    {
+      "fault": "crystal line beside the antenna line, as in Rev C",
+      "check": "Switching loops and crystal lines are short",
+      "caught": true
+    },
+    {
+      "fault": "no ground vias near the flash clock",
+      "check": "Fast lines change layer beside a ground via",
+      "caught": true
+    },
+    {
+      "fault": "antenna line 0.19 mm wide, about 43 ohm",
+      "check": "Antenna line over solid ground",
+      "caught": true
+    },
+    {
+      "fault": "ground plane under the line removed",
+      "check": "Antenna line over solid ground",
+      "caught": true
+    },
+    {
+      "fault": "a track through the clearance",
+      "check": "Nothing but the antenna in its clearance",
+      "caught": true
+    },
+    {
+      "fault": "ground track running on past the antenna's pad",
+      "check": "Nothing but the antenna in its clearance",
+      "caught": true
+    },
+    {
+      "fault": "ground poured under the antenna",
+      "check": "Nothing but the antenna in its clearance",
+      "caught": true
+    },
+    {
+      "fault": "a via in a contact",
+      "check": "Dock contacts are flat pads",
+      "caught": true
+    },
+    {
+      "fault": "dock pins one position over",
+      "check": "Dock pins land on the card's contacts",
+      "caught": true
+    },
+    {
+      "fault": "two supplies joined together",
+      "check": "KiCad electrical check",
+      "caught": true
+    },
+    {
+      "fault": "a flash select line cut",
+      "check": "KiCad electrical check",
+      "caught": true
+    },
+    {
+      "fault": "a track shorting two pins",
+      "check": "KiCad layout check",
+      "caught": true
+    },
+    {
+      "fault": "a track added after the factory files were made",
+      "check": "Factory files",
+      "caught": true
+    },
+    {
+      "fault": "a connection changed after the netlist was saved",
+      "check": "Factory files",
+      "caught": true
+    }
+  ],
+  "not_covered": [
+    "No board has been built. Radio range, battery life, sound quality and charging are unmeasured.",
+    "The slide switch's height comes from a distributor listing, not a drawing.",
+    "There is no product firmware. The test program in firmware/bringup has never run on a board."
+  ]
+}
