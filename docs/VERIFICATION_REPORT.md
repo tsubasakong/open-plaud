@@ -1,71 +1,182 @@
-# VoxCard Rev C (Proto-1 Build-Ready) — Automated Engineering Verification Report
+# What was checked on Rev D, and what was not
 
-**Date**: 2026-12-25  
-**Toolchain**: Zero-License Open-Source Stack — KiCad `10.0.8`, FreeRouting `2.1.0` (headless Java 21), Build123d `0.12.0` / OpenCASCADE `7.9.3.1.1`, Ngspice `47`, Gmsh `5.0.0`, CalculiX `2.24` (Native ARM64), plus `scripts/pcb_quality_gate.py`.  
-**Integrity Standard**: `STRICT_REAL_SOLVE = True` (all metrics computed directly by native kernels; zero fabricated numbers).
+**Nothing has been built.** Every result here comes from a computer check or a simulation. There is no firmware.
 
----
+| Area | Result | What the result is worth |
+|---|---|---|
+| Wiring and board files | Pass | Strong. KiCad and a second, independent check agree, and both notice planted faults |
+| Card, case and dock fit | Pass | Good. Every part is taken at the tallest its maker allows, but one switch size comes from a shop listing |
+| Heat | Pass in a room up to about 34 °C | Good for comparing designs. How well still air cools the case is an assumed figure |
+| Strength | Pass for bending, weak against a firm thumb press | Fair. How the screwed lid behaves is unknown, so both extremes were run |
+| Antenna | 35 % of the radio power leaves the card | Fair. It ranks designs well, but the real card has to be measured and tuned |
+| Supplies and data bus | Pass | Fair. The power chip's own control loop is not modelled |
+| Recording time | 15 to 37 h | Weak. Added up from datasheets, never measured |
+| Firmware, sound, radio range, charging | **Not checked** | Needs a board |
 
-## 1. ECAD Verification (`kicad-cli 10.0.8` + `FreeRouting 2.1.0` + `pcb_quality_gate.py`)
+## Run it again
 
-| Board | Layers & Stackup | Footprints / BOM / Segs / Vias | ERC Errors / Warnings | DRC Violations / Unconnected / Sch Parity | RF (`RF-01`) & Stubs (`RT-34`) | Gerber/Drill Gate (`GBR-01`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`voxcard_main` (Rev C)** | **6L, `0.80 mm` POFV** (`37×48 mm`, `0.30/0.15 mm`) | `68` / `64` / `482` / `253` | **`0` / `0`** (`erc_clean: true`) | **`0` / `0` / `0`** (`drc_clean: true`) | **`0` / `0`** (`PASS`) | **`PASS`** (`22` files, `257/257` drills) |
-| **`voxdock` (Rev C)** | **2L, `1.60 mm`** (`50×16 mm`, 16-pin USB-C) | `14` / `12` / `74` / `23` | **`0` / `0`** (`erc_clean: true`) | **`0` / `0` / `0`** (`drc_clean: true`) | **`0` / `0`** (`PASS`) | **`PASS`** (`16` files, `35/35` drills/slots) |
+```bash
+python3 scripts/check_rev_d.py --kicad
+```
 
-### 1.1 Rev C Proto-1 P0 Hardware & Silicon Fixes Verified
-- **100% Real IPC-7351 & Official Vendor Datasheet Footprints**:
-  - `U1`: Nordic `nRF5340-QKAA-R` (`Nordic_AQFN-94-1EP_7x7mm_P0.4mm` — full 95 pads, 4×4 thermal POFV array in `EP`, 16 inner-row POFV fanouts).
-  - `U2`: Nordic `nPM1300-QEAA-R` (`QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm` — full 33 pads, `VSET1=47 kΩ (1.8 V)`, `VSET2=100 kΩ (2.7 V)`, `VSYS`/`VBAT`/`VBUS` bulk decoupling).
-  - `U3/U4`: Dual Winbond `W25N04KWZEIR` (`WSON-8-1EP_8x6mm_P1.27mm` — full 4-bit Quad-SPI).
-  - `U6`: ST `LIS25BATR` (`ST_LGA-14_2.5x2.5mm_P0.5mm` — verified against official ST `DocID031510 Rev 4 Fig. 15`, full 4-wire TDM + required `10 µF` `C22`).
-  - `MK1/MK2`: Dual ST `MP34DT06JTR` Top-Port 1.8 V PDM MEMS (`ST_HCLGA-4_3.0x4.0mm_MP34DT06J` — verified against official ST `DS12698 Rev 3 Fig. 12`; Top acoustic port aligns directly with `Top_Lid_Al6061` micro-ports).
-  - `U7`: TI `DRV2605LDGSR` (`MSOP-10_3x3mm_P0.5mm` — zero BGA, full `1.0 µF` `REG` cap `C23`).
-  - `Dock J1`: Real 16-pin `HRO TYPE-C-31-M-12` (+ 4 slotted `SH` shield drills & 2 `0.65 mm` NPTH alignment holes).
-  - `Dock U2`: `AP2552W6-7` (`SOT-23-6`) with active-low `EN# (Pin 3)` grounded to `GND` (fixes Rev A/B active-high bug!).
-- **Bring-Up & Electrical P0 Closures**:
-  - `J1` 4-pin ENIG gold pogo targets flipped to **`B.Cu`** (facing `-Z` PEEK bezel, zero drilled vias inside contact wear zone of `VBUS_5V`/`USB_DM`/`USB_DP`).
-  - 5× `B.Cu` SWD debug/flash pads (`TP1..TP5`: `SWDIO`, `SWDCLK`, `nRESET`, `VDD_1V8`, `GND`) at `2.15 mm` pitch (`0` courtyard overlap).
-  - `D1` dual status LED driven by `nPM1300 LED0/LED1` low-side current sinks (eliminates `2.8 V → 1.8 V` MCU GPIO back-powering).
-  - Full `nRF5340` support network: `Y1 32 MHz`, `Y2 32.768 kHz`, `L4/L5 10 µH` dual DC/DC inductors, full `DECA/DECD/DECN/DECR/DECRF/DECUSB` & `VDD_1V8` cap array, full `C27/L3/C28` 2.4 GHz Pi-match with 45°-mitered 50 Ω microstrip, and `ESD1/ESD2 (PESD5V0U1UB)` on side controls `SW1/SW2`.
-- **Transparent Note on Fine-Pitch HDI / FreeRouting Heuristics (`docs/rev_c_quality_gate.json`)**:
-  - While Rev B's coarse synthetic footprints achieved `100/100` against EasyEDA 2-layer bend-spacing thresholds (`RT-25 >= 2.0 mm`, `RT-26 >= 0.50 mm`), Rev C's genuine `0.40 mm` pitch `aQFN-94` and `0.50 mm` pitch `QFN-32`/`LGA-14`/`USB-C` fanouts physically require sub-`0.50 mm` pad-escape segments and tight push-and-shove jogs (`RT-25: 85/13`, `RT-26: 55/4`). All hard electrical, DFM, RF, stub, and fabrication gates pass cleanly: **`0` KiCad ERC, `0` KiCad DRC, `0` Unconnected, `0` Schematic Parity, `RF-01 = 0`, `RT-34 = 0`, `GBR-01 = PASS (257/257 + 35/35 drills)`, and 100% of active clock/data/USB/RF vias have companion `L18` GND return vias `<= 1.0 mm`** (the single remaining `L18` notice on `voxcard_main` is static DC boot-resistor net `PMIC_VSET2`).
+This re-runs KiCad on the files as they are now, compares the factory files with the boards, and checks the wiring
+against the makers' datasheets. It needs KiCad 10 and takes less than a minute. The saved result is
+[rev_d_quality_gate.json](rev_d_quality_gate.json). The gate refuses an old fit check: if a board or a case model
+changes, `mcad/fit_check.py` has to run again first. How to run the simulations is in [sim/README.md](../sim/README.md).
 
----
+## 1. KiCad's own checks
 
-## 2. MCAD B-Rep, Spatial & CNC DFM Verification (`Build123d 0.12.0` / `OCCT 7.9.3`)
+| | Card | Dock |
+|---|---|---|
+| Size | 37 × 48 × 0.80 mm, 6 layers | 41 × 17.5 × 1.60 mm, 2 layers |
+| Track pieces / vias | 559 / 649 | 67 / 83 |
+| Electrical check | 0 findings | 0 findings |
+| Layout check | 0 findings, 0 unconnected | 0 findings, 0 unconnected |
+| Board matches schematic | 0 differences | 0 differences |
+| Checks switched off | none | none |
 
-| Assembly | Envelope (mm) | Solids | Valid B-Rep (`gemcad_check_step`) | Colliding Pairs | Floating Parts | Enclosure Contained | Spatial Audit |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`voxcard_assembly.step` (Rev C)** | `85.60 × 54.00 × 3.40` | `27` | **`27/27` (`true`, `0` invalid)** | **`0`** (`0.0 mm³`) | **`0`** (1 component) | **`true`** (`0` protrusions) | **`PASS`** |
-| **`voxdock_assembly.step` (Rev C)** | `58.00 × 22.00 × 9.50` | `10` | **`10/10` (`true`, `0` invalid)** | **`0`** (`0.0 mm³`) | **`0`** (1 component) | **`true`** (`0` protrusions) | **`PASS`** |
-| **`voxcard_thermal_shell.step`** | `85.60 × 54.00 × 3.40` | `1` | **`true`** (watertight) | N/A | N/A | N/A | **Manifold (`0` boundary edges)** |
+Pins have their real types, so the electrical check can fail. In Rev C all pins were "passive" and it could not.
 
-### 2.1 Rev C MCAD P0 Mechanical Fixes Verified
-- **Dual-Sided PEEK RF Windows**: Added `RF_Window_PEEK_Bot` (`9.60 × 10.60 × 0.50 mm`) directly beneath `ANT1` in `Bottom_Tray_Al6061` (zero aluminum below or above the 2.4 GHz chip antenna).
-- **6-Layer `0.80 mm` PCB Z-Stackup**: Re-balanced `Main_PCB_6L_FR4` at `Z = 0.90..1.70 mm` on `0.40 mm` M1.2 standoffs with `0.40 mm` VPU silicone coupler, `0.90 mm` PEEK pogo bezel, `0.35 mm` PMIC TIM pad, and `0.20 mm` EPDM acoustic rings over `1.00 mm` Top-Port `MP34DT06J` mics.
-- **Anti-Fallout T-Flange Retained Controls**: Added integral inner retention flanges (`X = +40.40..+41.00 mm`, wider than the `+X` wall U-notches) on both `Record_Button_Al` and `Mode_Slider_Al` so neither control can slide out.
-- **4-Point Lid Shear Registration**: Added 4 integral `0.30 mm` CNC shear tabs on `Top_Lid_Al6061` nesting cleanly into precision pockets in the thermal rib & perimeter walls.
-- **0.00 mm Coaxial Card-on-Dock Mating**: Re-oriented `VoxDock` `Pogo_Pin_1..4` along the **`X`-axis** (`X_dock = +12.19..+19.81 mm`) and shifted keyed `N52_Key_L/R` magnets (`X_dock = -17.50, -6.50 mm`) + stadium-profile `USB_C_Receptacle` shell so all 4 pogo pins (`VBUS/D-/D+/GND`) and both keyed N52 magnets lock **`0.00 mm` dead-center** with `VoxCard` when docked.
+## 2. A second check that knows the datasheets
 
----
+KiCad cannot know that a light is wired backwards or that a crystal is the wrong version.
+[check_rev_d.py](../scripts/check_rev_d.py) holds those facts separately from the design, taken from the makers'
+datasheets. It reads the finished netlist and board, not the scripts that made them.
 
-## 3. Analog & Power SPICE Verification (`Ngspice 47`)
+**32 of 32 checks pass.** They cover the status light, record button, flash, processor supplies, crystals, radio path,
+power chip, microphones, USB, motion sensor, motor driver, shared bus, static protection, programming contacts, dock
+power, part heights, part availability, assembly file, capacitor distances, switching loops, fast lines, antenna line,
+antenna clearance, dock contacts, and the fit of card and dock.
 
-| Deck | Operating Point & Assumptions | Simulated Result (`ngspice -b`) | Engineering Target | Status |
-| :--- | :--- | :--- | :--- | :---: |
-| `buck1_vdd1v8.cir` | `3.7 V → 1.8 V`, `200 mA` burst, `2 MHz`, `2.2 µH` (`115 mΩ` DCR), `7 µF` eff. X5R | `Vout = 1.8047 V`, **`Vrip = 2.69 mVpp`**, `I_peak = 0.304 A` (`7.9×` < `2.4 A` `I_sat`) | `≤ 20 mVpp`, `I_sat ≥ 1.25·I_peak` | **PASS** |
-| `ldo_avdd1v8_psrr.cir` | `TPS7A2018` (`2.7 V → 1.8 V`, `50 mA` mics/VPU, `4.7 µF` Cout, `50 mΩ` ESR) | **`-72.95 dB` @ 1 kHz**, **`-83.19 dB` @ 100 kHz**, **`-97.58 dB` @ 1 MHz`** | `≥ 60 dB` audio band, `≤ 1 mVpp` out ripple | **PASS** |
-| `i2c0_400khz_rise.cir` | `VDD = 1.8 V`, `R_p = 2.2 kΩ`, `C_bus = 45 pF` (4 ICs on I2C0) | **`t_rise = 83.90 ns`** (`30%→70%`), `V_OL = 8.14 mV` | `≤ 300 ns` (400 kHz Fast-Mode) | **PASS** |
+**The checks are tested too.** The script plants 43 faults one at a time, more than a dozen of them real Rev C
+mistakes, and every one is caught. A check without a planted fault stops the script.
 
----
+## 3. Does it fit
 
-## 4. 3D Finite-Element Thermal & Structural Verification (`Gmsh 5.0.0` + `CalculiX 2.24`)
+[fit_check.py](../mcad/fit_check.py) builds the card and dock as solid models from the board files and measures them.
+No parts collide, and all 8 planted faults are caught.
 
-### 4.1 Steady-State 3D Thermal FEA — Worst-Case 500 mA Fast Charging (`voxcard_thermal.inp`)
-- **Mesh**: `45,797` nodes, `23,266` quadratic `C3D10` tetrahedral elements, `0` solver warnings.
-- **Results**: **Peak Enclosure Temperature = `28.47 °C`** (`ΔT = +3.47 °C` above `25.0 °C` ambient) — **14.5 °C margin below IEC 62368-1 `43 °C` continuous skin-contact limit**.
+| Measured | Value |
+|---|---|
+| Lid to the tallest part, the record switch | 0.10 mm |
+| The same with a board 0.10 mm too thick | 0.0 mm, just touching |
+| Antenna to the plastic above it | 0.15 mm |
+| Antenna to the nearest metal of the case | 7.30 mm |
+| Room for the battery to swell | 0.30 mm |
+| Dock pins compressed when docked | 0.70 mm, with 0.30 mm to spare either way in the worst case |
+| Dock pins off centre | 0.0 mm |
+| Magnets pull / pins push | 8.3 N / 2.4 N |
+| Weight without the parts on the board | 26 g |
 
-### 4.2 Static 3D Pocket-Bending Structural FEA (`voxcard_static_bending.inp`)
-- **Mesh**: `32,572` nodes, `16,425` quadratic `C3D10` tetrahedral elements, `0` solver warnings (`fea_trust = trusted`, `force_error_pct = 0.0%`).
-- **Results**: **Max von Mises Stress = `23.06 MPa`** → **`Safety Factor = 11.97×`** against yield; **Max Deflection = `0.186 mm`** (< `0.40 mm` PORON battery swelling gap).
+The record switch is taken at 1.55 mm, the tallest Panasonic allows; the usual one is 1.35 mm. So the last row needs
+the worst board and the worst switch in the same card. A lid milled or printed too low is not covered: measure the
+first ones.
+
+## 4. Heat while charging
+
+Solved by CalculiX on the real case, board and battery ([heat.py](../sim/thermal_fea/heat.py)). The power chip burns
+0.45 W, which is the start of a 210 mA charge into an empty battery. Results are degrees above room temperature.
+
+| | Case, warmest point | Battery |
+|---|---|---|
+| In the dock, still air | +12.2 °C | +11.0 °C |
+| In the dock, normal room air | +8.6 °C | +7.4 °C |
+| Held in the open, still air | +7.3 °C | +6.0 °C |
+
+Lithium cells are usually not to be charged above 45 °C. In still air that is reached at a room temperature of about
+34 °C, so the firmware has to use the battery's temperature sensor. Heat put in and taken out agree, and a coarser mesh
+gives the same battery temperature.
+
+![Card temperature while charging](../sim/thermal_fea/exports/voxcard_thermal_contour.png)
+
+## 5. Strength
+
+Solved by CalculiX ([bending.py](../sim/structural_fea/bending.py)). The six screws hold the lid down, but between them
+it may slide on the walls. Reality lies between the two columns.
+
+| | Lid free to slide | Lid as if glued |
+|---|---|---|
+| 100 N in the middle of a 75 mm span: card bends | 0.57 mm | 0.21 mm |
+| Springs back fully up to | 122 to 144 N | 273 N |
+| Thumb on the lid: touches the battery at | 28 N | 45 N |
+
+100 N is roughly the weight of 10 kg. The battery, board and foam are left out, so the real card is a little stiffer.
+The support pad behind the contacts cuts how far the dock's pins bow the board from 0.071 to 0.026 mm.
+
+![Card under a bending load](../sim/structural_fea/exports/voxcard_static_bending_contour.png)
+
+## 6. Radio
+
+**Antenna line:** 49.1 Ω as drawn, target 50 Ω. It stays between 46 and 52 Ω with 10 % thinner or thicker insulation,
+a different board material, or 0.02 mm of etching error ([line_impedance.py](../sim/rf/line_impedance.py)).
+
+**Share of the radio power that leaves the card**, at 2.44 GHz ([antenna.py](../sim/rf/antenna.py)):
+
+| | Share |
+|---|---|
+| Antenna maker's own test board, measured by the maker | 72 % |
+| Rev D board without a case | 35 % |
+| **Rev D card** | **35 %** |
+| Same card with a metal corner, as in Rev C | below 1 % |
+
+The solver was tested on two textbook antennas and was 1 to 2 % off. The case and battery count as perfect metal. A
+card on the back of a phone or in the dock was not simulated, and both will take some of the signal.
+
+![Share of the radio power that leaves the card](../sim/rf/antenna_efficiency.png)
+
+## 7. Supplies, bus and microphones
+
+Simulated in ngspice ([run.py](../sim/spice/run.py)).
+
+| | Result | Limit |
+|---|---|---|
+| 1.8 V supply, ripple | 1.4 mV | 10 mV |
+| 3.0 V supply, ripple | 1.2 mV | 10 mV |
+| Coil current, peak | 258 mA | 850 mA, half of the lowest rating sellers list |
+| Shared bus, rise time | 179 ns | 300 ns |
+| Supply noise in a recording | −171 dBFS | −110 dBFS, 20 dB below the microphone's own noise |
+
+The ripple is for the power chip's fixed-frequency mode. In its battery-saving mode Nordic lists 50 mV. If that can be
+heard in recordings, firmware can switch the mode while recording. The microphone supply noise is calculated from the
+makers' figures, not simulated.
+
+## 8. Recording time and sleep
+
+Added up from datasheets. **None of it has been measured.**
+
+| While recording a meeting | mA |
+|---|---|
+| Processor at 64 MHz, always busy | 3.2 |
+| Two microphones | 1.0 |
+| Microphone interface | 0.6 |
+| Everything else | 0.1 |
+| **Total, best case** | **4.9** |
+
+Real firmware will use more. Between 5 and 13 mA, 90 % of a 210 mAh battery lasts 37 down to 15 hours.
+
+In sleep the listed currents add up to about 12 µA: processor 0.9, flash 4, sensor 2.6, motor driver 4. The power
+chip's own current and the battery's self-discharge come on top. That is months of standby, not days.
+
+## 9. The old quality score
+
+`scripts/pcb_quality_gate.py` scored Rev B and Rev C. It mostly rates tidiness, such as the distance between bends.
+
+| | Rev C | Rev D |
+|---|---|---|
+| Card | 0 of 100, 192 remarks, fail | 0 of 100, 341 remarks, fail |
+| Dock | 70.5 of 100, 26 remarks, fail | 2.5 of 100, 24 remarks, fail |
+| Factory files match the board | yes | yes |
+
+I went through each kind of remark on Rev D. The "loose ends" are false alarms that KiCad's own check does not share.
+Tracks between small parts are legal, and two of them copy Nordic's layout. One kind was worth fixing, fast lines that
+change layer far from a ground via, and it is fixed and now has its own check. The rest is tidiness. The script stays
+for comparison but decides nothing.
+
+## 10. Not covered
+
+- **No hardware.** Sound quality, phone-call recording through the vibration sensor, radio range, charging, sleep current and wear of the contacts can only be measured.
+- **No firmware.** Without it the card does not even charge.
+- **Board maker.** The layer stack is a request. No maker has confirmed or quoted it.
+- **Mode slider.** Its height and travel come from a shop listing.
+- **Phone magnets.** One of the card's dock magnets sits under the phone's magnet ring.
+- **Approvals.** No radio, safety or battery transport tests (FCC, CE, UN 38.3).

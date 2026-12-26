@@ -1,72 +1,110 @@
-# VoxCard Rev A — Open-Source Firmware Architecture (Zephyr RTOS / nRF Connect SDK)
+# Firmware plan for VoxCard Rev D
 
-> **License**: MIT / Apache-2.0 compatible with Zephyr RTOS.
-> **Target SoC**: Nordic Semiconductor `nRF5340` (Dual-Core Arm Cortex-M33: `128 MHz` Application Core + `64 MHz` Network Core).
+**No firmware exists.** This is the plan, and the list of facts about the board that the first program needs. Without
+firmware the card does not even charge.
 
----
+Planned base: Zephyr 4.4 or newer, or a Nordic nRF Connect SDK built on it. That is the first Zephyr release with the
+NAND flash support the recordings need.
 
-## 1. Dual-Core Responsibility Split
+## Pins of the processor
 
-| Core | Clock / Power State | Responsibilities |
-| :--- | :--- | :--- |
-| **Application Core (`cpuapp`)** | `64 MHz` active / `128 MHz` Opus burst / System OFF sleep | PDM (`2× ICS-41350`) & TDM (`LIS25BA`) DMA audio capture, fixed-point **Opus 16 kbps / 24 kbps** encoding, LittleFS / ring-buffer QSPI NAND (`2× W25N04KW`) storage, `nPM1300` PMIC I2C fuel-gauge & charger telemetry, `DRV2605L` haptic cues, USB 2.0 MSC/CDC offload when docked |
-| **Network Core (`cpunet`)** | `64 MHz` duty-cycled BLE 5.4 | Low-energy BLE GATT control service (start/stop, battery SoC, mode telemetry), high-throughput BLE 2M PHY chunked audio transfer (with CRC32 + resume offset), OTA DFU via MCUboot |
+| Signal | Pin | Use |
+|---|---|---|
+| `NAND_SCK`, `NAND_MOSI`, `NAND_MISO` | P0.08, P0.09, P0.10 | SPIM4, the fast SPI port, up to 32 MHz |
+| `NAND_CS0`, `NAND_CS1` | P0.11, P0.13 | select one of the two flash chips |
+| `IMU_SCK`, `IMU_MOSI`, `IMU_MISO` | P0.19, P0.21, P1.04 | vibration sensor on its own SPI port, up to 8 MHz |
+| `IMU_CS`, `IMU_INT` | P1.06, P1.08 | sensor select, sensor interrupt |
+| `PDM_CLK`, `PDM_DATA` | P0.07, P0.06 | both microphones: `MK1` left, `MK2` right |
+| `MIC_PWR_EN` | P0.04 | high switches the microphone supply on |
+| `HAPT_EN` | P0.05 | high wakes the motor driver |
+| `I2C_SDA`, `I2C_SCL` | P1.02, P1.03 | power chip and motor driver, 400 kHz |
+| `PMIC_INT` | P0.16 | interrupt from the power chip's GPIO3 |
+| `SW_MODE` | P0.28 | mode slider: low at one end, high at the other |
+| `XL1`, `XL2` | P0.00, P0.01 | 32.768 kHz crystal |
 
----
+`python3 scripts/check_rev_d.py` checks these connections against the datasheets. The full netlist is
+[voxcard_main.net](../ecad/voxcard_main/exports/voxcard_main.net).
 
-## 2. Recording Pipeline & State Machine
+## What the first program must do
 
-```
-[DEEP SLEEP (<3 uA)]
-    |-- Long-press SW1 (0.6s) / BLE START_REC --> [HAPTIC PULSE (1x sharp click)]
-                                                        |
-                                                        v
-                                           [CHECK SW2 MODE SLIDER]
-                                            /                   \
-                             SW2 = AMBIENT /                     \ SW2 = CALL_VPU
-                                          v                       v
-                         Enable 2x ICS-41350 PDM         Enable ST LIS25BA TDM
-                         (16kHz Stereo -> Beamform)      (16kHz Mono Bone-Conduction)
-                                          \                       /
-                                           v                     v
-                                  [DSP Front-End: HPF 80Hz + AGC + VAD]
-                                                    |
-                                                    v
-                                  [Opus Encoder: 16 kbps Wideband (20ms frames)]
-                                                    |
-                                                    v
-                                  [64 KB RAM Ring Buffer -> QSPI NAND Burst Write]
-                                                    |
-    |-- Long-press SW1 / Dock Insert / Low Batt --> [FLUSH + CLOSE OGG/OPUS + HAPTIC (2x pulse)]
-```
+1. **Clocks.** Both crystals rely on the processor's internal capacitors, so nothing is fitted outside. Set 8 pF for the 32 MHz crystal (`&hfxo`, `load-capacitance-femtofarad = <8000>`) and 9 pF for the 32.768 kHz crystal (`&lfxo`, `load-capacitance-picofarad = <9>`).
+2. **Converters.** Switch on the processor's DC/DC converters for the main and the radio supply; the coils are fitted. The high-voltage converter is not used, because the processor runs from 1.8 V.
+3. **Charging.** The power chip waits for software. The table below has the values.
+4. **USB current.** The power chip draws at most 100 mA from USB until software raises the limit (500 mA on newer chips, according to Nordic's forum). The dock allows about 600 mA. The limit falls back when the card is lifted off, so set it again each time.
+5. **Record button.** It is wired to the power chip, not to the processor. Read press and release as power chip events after `PMIC_INT`. Holding it for 10 seconds restarts the whole card, because that is the power chip's default. This rescues a card that hangs, but it also cuts off a recording. Either switch it off in the chip's `LPRESETCONFIG` register or make sure that the file survives.
+6. **Status light.** Both colours hang on the power chip's light drivers `LED0` (red) and `LED1` (green). Red must be on while recording.
+7. **Supplies.** Never switch 3.0 V off while 1.8 V is on. The bus would feed current into the motor driver.
 
-### 2.1 Why RAM-Buffered Burst Writes Matter for Battery Life
-Writing continuously to NAND flash keeps flash charge pumps active. Buffering `64 KB` in `nRF5340` SRAM (`512 KB` total) accumulates **`32 seconds`** of `16 kbps` Opus audio before waking `W25N04KW` for a single `< 15 ms` QSPI page-program burst — keeping average flash power under `0.4 mW`.
+Charger settings, with the names used by Zephyr's
+[nordic,npm1300-charger](https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/nordic,npm1300-charger.html):
 
----
+| Property | Value | Why |
+|---|---|---|
+| `term-microvolt` | 4200000 | ordinary lithium-polymer cell |
+| `current-microamp` | 100000 to begin with, 210000 at most | half and full rate of a 210 mAh cell. The cell's datasheet has the last word |
+| `dischg-limit-microamp` | 200000 | the smaller of the two allowed values |
+| `vbus-limit-microamp` | 500000 | below the dock's limiter |
+| `thermistor-ohms`, `thermistor-beta` | 10000, 3380 | the battery's sensor |
+| `thermistor-cold-millidegrees`, `thermistor-hot-millidegrees` | 0, 45000 | usual limits for lithium cells |
+| `charging-enable` | set | off otherwise |
 
-## 3. Host Sync & Open AI Transcription Integration (BYO Cloud or Local)
+In the dock the battery gets about 11 °C warmer than the room at 210 mA. In a room above 34 °C the charge has to slow
+down, not just stop and start at the limit.
 
-VoxCard intentionally decouples hardware from proprietary subscriptions:
-- **USB-C Dock Mode (Fastest)**: Snapping VoxCard onto **VoxDock** enumerates as a standard **USB Mass Storage (`.opus` files) + CDC-ACM JSON CLI** device. A 10-hour recording (`~72 MB`) transfers in `< 70 seconds` over USB 2.0 Full-Speed (`12 Mbps`).
-- **BLE Mobile Sync**: Open GATT protocol (`UUID 0x5643xxxx`, documented JSON-over-GATT + L2CAP CoC bulk channel) pairs with any open-source iOS/Android/macOS companion app.
-- **Pluggable AI Pipeline**: `.opus` recordings feed directly into local **Whisper.cpp / SenseVoice / FunASR** or cloud LLMs (Gemini / OpenAI / Claude) for speaker diarization, chapter summaries, and action items — **zero mandatory cloud lock-in**.
+## Recording
 
----
+1. A press on the button wakes the processor. The motor gives a short pulse and the red light comes on.
+2. The slider decides the source: both microphones for a meeting, the vibration sensor for a phone call.
+3. Sound is cut into frames and packed with Opus at 16 to 24 kbit/s.
+4. Packed sound collects in memory and goes to flash in bursts. 64 KB holds 32 seconds at 16 kbit/s, so the flash sleeps most of the time. A sudden loss of power costs at most that much.
+5. A second press closes the file. So does a nearly empty battery.
 
-## 4. Proposed Repository Layout for Firmware Bring-Up (`Rev A -> Rev B`)
+**Meetings.** Microphones at 16 kHz in stereo. Switch their supply on first and throw away the first tenth of a second.
 
-```text
-firmware/
-├── ARCHITECTURE.md            # This document
-├── CMakeLists.txt             # (Planned) Zephyr west application root
-├── prj.conf                   # (Planned) CONFIG_AUDIO_DMIC, CONFIG_OPUS, CONFIG_USB_DEVICE_STACK
-├── boards/arm/voxcard_reva/
-│   ├── voxcard_reva_cpuapp.dts  # Pinmux matching KiCad Rev A netlist
-│   └── voxcard_reva_cpunet.dts
-└── src/
-    ├── audio_capture.c        # PDM + LIS25BA TDM switcher
-    ├── opus_storage.c         # 64 KB ring buffer -> W25N04KW QSPI NAND
-    ├── pmic_npm1300.c         # I2C0 charger, fuel gauge, thermal throttle (>42°C)
-    └── ble_sync_service.c     # GATT control + L2CAP bulk offload
-```
+**Phone calls.** The LSM6DSV16X runs at 7.68 kHz with all three axes going through its internal buffer: about 54 KB/s
+including its tags. Firmware picks the axis with the most speech or mixes them, filters out slow movement, and resamples
+to 16 kHz. Whether that gives understandable speech through the back of a phone has not been tried. It can be tried now,
+with an ST evaluation board and a Nordic development kit.
+
+If a whistle from the supplies can be heard, set both converters to forced PWM while recording. It costs battery, so
+measure first.
+
+## Storage
+
+Two Winbond W25N04KW chips of 512 MB each hold about 149 hours at 16 kbit/s. They are NAND flash: some blocks are bad
+from the factory and more go bad with use, so raw writing is not possible.
+
+- Driver: Zephyr's [jedec,spi-nand](https://docs.zephyrproject.org/latest/build/dts/api/bindings/mtd/jedec%2Cspi-nand.html), which needs the chip's ID, sizes and timings from the Winbond datasheet.
+- Wear and bad blocks: Zephyr's Dhara layer, `zephyr,ftl-dhara`, one per chip.
+- Files on top of that, one per recording.
+
+Whether this combination works with this chip and keeps up at 32 MHz has not been tried.
+
+## Getting recordings out
+
+- **USB in the dock:** the card shows up as a drive. The processor's USB runs at full speed, 12 Mbit/s, so ten hours of sound (72 MB) take a bit over a minute at best.
+- **Bluetooth:** start, stop, battery level and mode, and slow copying of recordings with a checksum and resume.
+- **Transcription** happens on the user's own computer or service. Recordings are ordinary Opus files, so Whisper and similar tools can read them. No account or subscription is needed.
+
+Recordings of people are sensitive. Before anyone uses the card for real, decide on encryption in flash, pairing that
+needs the button, and a light that cannot be switched off while recording.
+
+## Power states
+
+| State | On | How it ends |
+|---|---|---|
+| Ship mode | power chip only | button or dock |
+| Sleep | both supplies, processor in System OFF, flash in deep power-down, sensor and motor driver off | button through `PMIC_INT`, or dock |
+| Recording | everything it needs | button |
+| Docked | USB, charging | lifting the card |
+
+Sleep needs about 12 µA plus the power chip's own current by the datasheets. The flash has to be told to go into deep
+power-down: in plain standby the two chips take ten times as much.
+
+## Order of work
+
+1. Test program for the first boards: steps 3.6 and 3.7 of the [assembly guide](../docs/ASSEMBLY_GUIDE.md#3-test-each-board-before-it-goes-into-a-case).
+2. Phone call through the vibration sensor, on development kits. It decides whether the product works as planned.
+3. Charging, with the limits above.
+4. Record to flash, copy over USB.
+5. Bluetooth, updates over the air, encryption.

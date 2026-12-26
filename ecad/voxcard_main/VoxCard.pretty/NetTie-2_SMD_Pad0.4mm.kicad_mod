@@ -1,0 +1,12 @@
+(footprint "NetTie-2_SMD_Pad0.4mm"
+  (version 20240108)
+  (generator "voxcard_revd")
+  (layer "F.Cu")
+  (descr "Joins a buck's local ground (pad 1) to the ground plane (pad 2) at one point")
+  (property "Reference" "REF**" (at 0 -1 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "Value" "NetTie-2_SMD_Pad0.4mm" (at 0 1 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (attr exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
+  (net_tie_pad_groups "1,2")
+  (pad "1" smd rect (at -0.15 0) (size 0.3 0.7) (layers "F.Cu"))
+  (pad "2" smd rect (at 0.275 0) (size 0.55 0.7) (layers "F.Cu"))
+)

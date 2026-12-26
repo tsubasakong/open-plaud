@@ -1,0 +1,16 @@
+{
+  "revision": "D",
+  "made_from": {
+    "files": [
+      "ecad/revd/parts.py",
+      "ecad/revd/circuits.py",
+      "ecad/voxcard_main/voxcard_main.kicad_pcb",
+      "mcad/board_data.py",
+      "mcad/voxcard_assembly.py",
+      "ecad/voxdock/voxdock.kicad_pcb",
+      "mcad/voxdock_assembly.py",
+      "mcad/export_case.py"
+    ],
+    "sha256": "9f071c7816cff4032c24f2d278664b4760c507a9fe2c6ec09a7ca609f3514981"
+  }
+}

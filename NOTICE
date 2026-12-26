@@ -1,4 +1,4 @@
-VoxCard — Open-Source Ultra-Slim Magnetic AI Voice Recorder (Rev C)
+VoxCard — Open-Source Magnetic AI Voice Recorder (Rev D)
 LEGAL & ATTRIBUTION NOTICE
 
 1. INDEPENDENT CLEAN-ROOM DESIGN (NON-AFFILIATION)
@@ -11,47 +11,39 @@ trademarks from any commercial product were used in creating this repository.
 All mechanical enclosure styling, internal Z-stackup, acoustic routing, PCB
 layouts, and documentation are original engineering works.
 
-2. PROTOTYPE VERIFICATION STATUS ("UNBUILT REV C · PROTO-1 BUILD-READY")
-Rev C is an UNBUILT Proto-1 build-ready reference design upgraded with 100%
-real IPC-7351 / official vendor full-pinout footprints (95-pad nRF5340 aQFN-94,
-33-pad nPM1300 QFN-32, ST LIS25BA LGA-14, Top-Port ST MP34DT06J HCLGA-4,
-TI DRV2605LDGS MSOP-10, 16-pin HRO TYPE-C-31-M-12) routed on a JLCPCB 6-Layer
-0.80 mm POFV stackup (0.30/0.15 mm Via-in-Pad) using headless FreeRouting v2.1.0.
-Before release, the design underwent automated real-kernel engineering checks:
-  - KiCad 10.0.8 ERC / DRC / Schematic Parity (0 errors, 0 warnings, 0 unconnected,
-    0 parity mismatches across both VoxCard 6L and VoxDock 2L boards)
-  - Native KiCad & Gerber/Excellon Consistency Gate (`scripts/pcb_quality_gate.py`:
-    RF-01 2.4 GHz RF integrity, RT-34 zero dangling stubs, L18 return-path GND vias,
-    and GBR-01 exact 6L/2L Gerber outline & Excellon drill/slot count verification)
-  - Parametric OpenCASCADE B-Rep validation, interference/containment audit,
-    dual-sided PEEK RF windows, T-flange retained controls, shear-registered lid,
-    and 0.00 mm coaxial Card-on-Dock mating alignment
-  - Batch SPICE power-rail / PSRR / I2C rise-time simulations (Ngspice 47)
-  - 3D Finite-element steady-state thermal & static bending FEA (CalculiX 2.24)
-Physical PCB fabrication, SMT bring-up, acoustic chamber calibration, RF antenna
-matching (VNA), and FCC/CE/SRRC regulatory compliance testing remain the
-responsibility of any party manufacturing physical units.
+2. STATUS: UNBUILT DESIGN, NO FIRMWARE
+Rev D has been designed and checked on a computer only. No circuit board, case
+or dock has been made from it, nothing has been measured, and no firmware
+exists. It is not a finished or certified product.
+What was checked, how, and what was not checked is in
+docs/VERIFICATION_REPORT.md. The checks do not replace testing real hardware.
+Whoever builds units from these files is responsible for fabrication, assembly,
+battery safety, radio matching, sound tests, and compliance (FCC, CE, SRRC,
+UN 38.3 and others).
+Rev A, B and C are superseded. Rev C was published as "build-ready"; a later
+review found that it would not have worked. See docs/REV_D_CHANGES.md.
 
 3. THIRD-PARTY LIBRARIES, METHODOLOGY & LAYERED LICENSING
-- Original ECAD layouts, parametric Build123d MCAD scripts, STEP assemblies,
-  SPICE decks, FEA inputs, verification scripts, firmware architecture, and
-  documentation in this repository are licensed under the MIT License (see LICENSE).
+- Original board layouts, case models and scripts, STEP files, simulations,
+  verification scripts, firmware plan, and documentation in this repository are
+  licensed under the MIT License (see LICENSE).
 - Official KiCad 10 standard library symbols, footprints, and 3D STEP/WRL models
   bundled or referenced in `VoxCard.pretty` / `VoxDock.pretty` remain subject to
   the KiCad Library License: Creative Commons Attribution-ShareAlike 4.0
   International (CC BY-SA 4.0) with the KiCad Library License Exception (which
   permits using library footprints/symbols in board designs without requiring the
   board design itself to be licensed under CC BY-SA 4.0).
-- Routing utilizes free open-source FreeRouting v2.1.0 (GPL-3.0 external CLI tool;
-  not bundled in this repository — invoked externally to generate Specctra SES
-  routes).
-- The quantitative PCB routing cleanliness and signal-integrity criteria
-  implemented in `scripts/pcb_quality_gate.py` (RT-11..34, L18, RF-01, GBR-01)
-  are independently ported to native KiCad S-expressions and Gerber/Excellon
-  files with inspiration from `staystrongluo-eng/lceda-layout-skill` (v0.6.0).
-- All third-party IC part numbers (Nordic Semiconductor nRF5340-QKAA-R /
-  nPM1300-QEAA-R, Winbond W25N04KWZEIR, STMicroelectronics MP34DT06JTR /
-  LIS25BATR / USBLC6-2SC6, Texas Instruments TPS7A2018PDBVR / DRV2605LDGSR,
-  Johanson 2450AT18D0100, Murata, Diodes Inc. AP2552W6-7, HRO TYPE-C-31-M-12)
-  are cited strictly as publicly available COTS components per their official
-  public datasheets.
+- Rev D is routed by scripts in this repository. Rev C and its download were
+  routed with FreeRouting v2.1.0 (GPL-3.0, an external tool, not bundled).
+- The routing and signal-integrity criteria in `scripts/pcb_quality_gate.py`
+  (RT-11..34, L18, RF-01, GBR-01) are independently ported to native KiCad
+  S-expressions and Gerber/Excellon files with inspiration from
+  `staystrongluo-eng/lceda-layout-skill` (v0.6.0).
+- Rev D follows published reference circuits of Nordic Semiconductor (nRF5340
+  configuration 2, nPM1300 configuration 1) and the antenna layout in the
+  Johanson Technology 2450AT18D0100 datasheet.
+- Part numbers of Nordic Semiconductor, Winbond, STMicroelectronics, Texas
+  Instruments, Johanson Technology, Murata, Taiyo Yuden, Yageo, Epson, ECS,
+  Nexperia, Kingbright, Panasonic, Shou Han, Diodes Inc., Littelfuse, Korean
+  Hroparts, Mill-Max, Tag-Connect and INEED are cited only to name parts anyone
+  can buy. All trademarks belong to their owners.

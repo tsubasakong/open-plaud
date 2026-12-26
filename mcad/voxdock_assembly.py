@@ -1,155 +1,176 @@
 #!/usr/bin/env python3
+"""VoxDock Rev D: a cradle shaped to the whole card, with the circuit board hanging underneath.
+
+Drawn in the card's own coordinates: Z = 0 is the cradle floor where a docked card's back rests, so the
+docked fit can be checked by simply putting both models in one space. Board data comes from KiCad.
+
+What changed from Rev C, and why
+  - The card now sits in a recess of its own size. The old 10 mm groove was narrower than the 54 mm card.
+  - The spring pins are modelled at their real 6.99 mm height and compress 0.70 mm, half their travel.
+  - One magnet each side of the pins pulls the card down with about 7 N; the pins push up with about 2.4 N.
+  - The circuit board hangs from the cradle, so the pin height depends on one printed part only.
+  - Screws bite into 1.6 mm holes (M2), not 2.1 mm clearance holes.
 """
-VoxDock Rev C (Proto-1 Build-Ready) — Companion Magnetic USB-C Charging & Data Dock (Build123d / OpenCASCADE)
+from __future__ import annotations
 
-Dimensions: 58.00 x 22.00 x 9.50 mm CNC 6061-T6 aluminum base + TPU elastomer cradle
-Synchronized 1:1 with ecad/voxdock/voxdock.kicad_pcb (50.00 x 16.00 x 1.60 mm 2-layer PCB)
-AND exact 0.00 mm Card-on-Dock mating geometry with VoxCard Rev C (dock origin at VoxCard X=+2.50, Y=-21.25):
-  - 2x Diagonal M2 mounting posts at KiCad (14.0, 2.8) & (47.2, 13.2) -> Dock X/Y = (-11.0, +5.2) & (+22.2, -5.2)
-  - Real 16-pin USB-C receptacle cutout on -X end matching J1 (KiCad X = 5.50, rot=-90 deg)
-  - 4x Spring-loaded gold pogo pins arrayed along X at Dock X = +12.19, +14.73, +17.27, +19.81 (Y = 0.00)
-    -> mates 0.00 mm dead-center with VoxCard B.Cu J1 pogo pads (X_card = +14.69..+22.31, Y_card = -21.25)!
-  - 2x Keyed N52 alignment magnets at Dock X = -17.50, -6.50 (Y = 0.00)
-    -> mates 0.00 mm dead-center with VoxCard N52 magnets (X_card = -15.00, -4.00, Y_card = -21.25)!
-"""
+import sys
+from pathlib import Path
+from typing import List
 
-from build123d import *
+from build123d import Align, Box, BuildPart, BuildSketch, Color, Compound, Cylinder, Locations, Mode, Plane, RectangleRounded, Solid, chamfer, extrude
 
-# Named Parametric Variables
-DOCK_LEN = 58.00
-DOCK_WID = 22.00
-DOCK_HGT = 9.50
-DOCK_R = 3.20
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import board_data  # noqa: E402
+
+BOARD = board_data.load("dock")
+P = BOARD.parts
+CARD = board_data.load("main").parts
+
+# ---- Card and recess ---------------------------------------------------------------------------
+CARD_LEN, CARD_WID, CARD_R = 85.60, 54.00, 3.20
+GAP = 0.20                                                   # clearance around the card
+X0, X1, Y0, Y1 = -46.0, 46.0, -31.0, 29.0                    # outside of the dock
+RIM = 1.60                                                   # recess depth; the card stands 1.8 mm proud
+FLOOR = 2.00
 WALL = 2.00
-BASE_FLOOR = 1.60
 
-PCB_LEN = 50.00
-PCB_WID = 16.00
-PCB_THK = 1.60
-PCB_Z0 = 2.60
-PCB_Z1 = PCB_Z0 + PCB_THK  # 4.20 mm
+# ---- Spring pins: Mill-Max 0908-1 -----------------------------------------------------------------
+PIN_H, PIN_TOL = 6.985, 0.15                                 # tip above the circuit board, uncompressed
+PIN_TRAVEL, PIN_MAX_TRAVEL = 0.70, 1.40
+PIN_FORCE = 0.59                                             # 60 gram-force at 0.70 mm
+PIN_BODY_D, PIN_TIP_D = 1.63, 1.07
+CARD_RECESS = 0.70                                           # card contacts sit this far inside the card's back
+PCB_TOP = -(PIN_H - PIN_TRAVEL - CARD_RECESS)                # -5.585
+PCB_BOT = PCB_TOP - BOARD.thickness                          # -7.185
 
-TOP_COVER_Z0 = 7.50
-TOP_COVER_H = DOCK_HGT - TOP_COVER_Z0  # 2.00 mm
+# ---- Magnets -----------------------------------------------------------------------------------------
+PINS = [P["J2"].pads[str(i)] for i in range(1, 5)]
+PIN_X = sum(x for x, _ in PINS) / 4
+PIN_Y = PINS[0][1]
+MAGNETS = [(PIN_X - 10.0, PIN_Y), (PIN_X + 10.0, PIN_Y)]
+MAGNET_D, MAGNET_T, SKIN = 5.00, 3.00, 0.30
 
-# Exact KiCad -> Dock coordinate mapping (PCB center at Dock X=0, Y=0)
-MTG_HOLES_DOCK = [(-11.00, 5.20), (22.20, -5.20)]
-POGO_XS_DOCK = [12.19, 14.73, 17.27, 19.81]  # Matches VoxDock J2 (37.19..44.81) & VoxCard J1!
-MAG_XS_DOCK = [-17.50, -6.50]                # Matches VoxCard Dock_Magnet_N52_L/R (-15.0, -4.0)!
+BASE_Z = -10.20                                              # underside of the dock
+BASE_T = 2.00
+SCREWS = [(P[f"H{i}"].x, P[f"H{i}"].y) for i in range(1, 5)]
+CORNERS = [(-41.0, 24.0), (41.0, 24.0), (-41.0, -26.0), (41.0, -26.0)]
+TAP_M2 = 1.60
+USB = P["J1"]
+USB_Z = PCB_TOP + 1.66                                       # middle of the port
+LED = P["D2"]
+CUT = Mode.SUBTRACT
 
 
-# 1. CNC 6061-T6 Aluminum Lower Housing (Z = 0.00 .. 7.50 mm)
-with BuildPart() as base_bp:
-    with BuildSketch(Plane.XY):
-        RectangleRounded(DOCK_LEN, DOCK_WID, DOCK_R)
-    extrude(amount=TOP_COVER_Z0)
+def _slab(x0, y0, x1, y1, z0, z1, mode=Mode.ADD) -> None:
+    with Locations(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)):
+        Box(x1 - x0, y1 - y0, z1 - z0, mode=mode)
 
-    bottom_edges = base_bp.edges().filter_by(lambda e: abs(e.center().Z) < 0.05)
-    chamfer(bottom_edges, length=0.45)
 
-    # Internal PCB pocket (54.0 x 18.0 mm, Z = 1.60 .. 7.50 mm)
-    with BuildSketch(Plane.XY.offset(BASE_FLOOR)):
-        RectangleRounded(DOCK_LEN - 2 * WALL, DOCK_WID - 2 * WALL, 2.00)
-    extrude(amount=TOP_COVER_Z0 - BASE_FLOOR + 0.1, mode=Mode.SUBTRACT)
+def _rod(x, y, d, z0, z1, mode=Mode.ADD) -> None:
+    with Locations((x, y, z0)):
+        Cylinder(d / 2, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=mode)
 
-    # 2x Diagonal M2 PCB Standoff Bosses (Z = 1.60 .. 2.60 mm)
-    for mx, my in MTG_HOLES_DOCK:
-        with Locations((mx, my, (BASE_FLOOR + PCB_Z0) / 2.0)):
-            Cylinder(radius=2.10, height=PCB_Z0 - BASE_FLOOR, mode=Mode.ADD)
-        with Locations((mx, my, (BASE_FLOOR + PCB_Z0) / 2.0)):
-            Cylinder(radius=1.05, height=PCB_Z0 - BASE_FLOOR + 0.2, mode=Mode.SUBTRACT)
 
-    # USB-C Receptacle Cutout on -X end wall (9.2 x 3.6 mm oval/rect centered at Z = 5.78 mm)
-    with BuildSketch(Plane.YZ.offset(-DOCK_LEN / 2 - 0.1)):
-        with Locations((0.0, PCB_Z1 + 1.58)):
-            RectangleRounded(9.20, 3.60, 1.40)
-    extrude(amount=WALL + 1.5, mode=Mode.SUBTRACT)
+def _rounded(x0, y0, x1, y1, r, z0, z1, mode=Mode.ADD) -> None:
+    with BuildSketch(Plane.XY.offset(z0)) as sk:
+        with Locations(((x0 + x1) / 2, (y0 + y1) / 2)):
+            RectangleRounded(x1 - x0, y1 - y0, r)
+    extrude(sk.sketch, amount=z1 - z0, mode=mode)
 
-dock_base = base_bp.part.solid()
-dock_base.label = "VoxDock_Base_Al6061"
-dock_base.color = Color(0.56, 0.58, 0.62)
 
-# 2. Elastomer Top Cradle Plate (Z = 7.50 .. 9.50 mm, with X-axis pogo + N52 magnet pockets)
-with BuildPart() as cradle_bp:
-    with BuildSketch(Plane.XY.offset(TOP_COVER_Z0)):
-        RectangleRounded(DOCK_LEN, DOCK_WID, DOCK_R)
-    extrude(amount=TOP_COVER_H)
+def _done(b: BuildPart, label: str, color: Color) -> Solid:
+    s = b.part.solids()
+    if len(s) != 1:
+        raise ValueError(f"{label}: expected one piece, got {len(s)}")
+    s[0].label, s[0].color = label, color
+    return s[0]
 
-    top_edges = cradle_bp.edges().filter_by(lambda e: abs(e.center().Z - DOCK_HGT) < 0.05)
-    chamfer(top_edges, length=0.40)
 
-    # Recessed Card Alignment Cradle Groove on Top (0.60 mm deep -> Z = 8.90 .. 9.50 mm,
-    # leaving 0.20 mm elastomer skin protecting magnets from scratching VoxCard aluminum!)
-    with BuildSketch(Plane.XY.offset(DOCK_HGT - 0.60)):
-        RectangleRounded(DOCK_LEN - 6.0, 10.0, 1.50)
-    extrude(amount=0.65, mode=Mode.SUBTRACT)
+_px0, _py0, _px1, _py1 = BOARD.outline
+_lx, _ly = CARD_LEN / 2 + GAP, CARD_WID / 2 + GAP
 
-    # 4x Pogo Pin Pass-Through Bores along X (Y = 0.00, exact match to VoxCard J1!)
-    for px in POGO_XS_DOCK:
-        with Locations((px, 0.0, TOP_COVER_Z0 + TOP_COVER_H / 2.0)):
-            Cylinder(radius=0.55, height=TOP_COVER_H + 0.2, mode=Mode.SUBTRACT)
+with BuildPart() as _c:
+    _rounded(X0, Y0, X1, Y1, 6.0, BASE_Z, RIM)
+    chamfer(_c.edges().filter_by(lambda e: abs(e.center().Z - RIM) < 0.01), length=0.6)
+    _rounded(-_lx, -_ly, _lx, _ly, CARD_R + GAP, 0.0, RIM + 0.1, CUT)
+    _slab(X0 - 0.1, -11.0, X0 + 6.0, 11.0, -1.0, RIM + 0.1, CUT)                         # thumb notch, left end
+    _slab(X1 - 6.0, CARD["SW2"].y - 9.0, X1 + 0.1, CARD["SW1"].y + 6.0, -1.0, RIM + 0.1, CUT)  # keeps the rim off the card's button and slider
+    _rounded(X0 + WALL, Y0 + WALL, X1 - WALL, Y1 - WALL, 4.0, BASE_Z - 0.1, -FLOOR, CUT)
+    for _x, _y in MAGNETS:
+        _rod(_x, _y, MAGNET_D + 2.4, -SKIN - MAGNET_T - 0.20, -FLOOR + 0.1)
+    for _x, _y in SCREWS:
+        _rod(_x, _y, 4.40, PCB_TOP, -FLOOR + 0.1)
+    for _x, _y in CORNERS:
+        _rod(_x, _y, 6.0, BASE_Z + BASE_T, -FLOOR + 0.1)
+        _slab(min(_x, _x / abs(_x) * (X1 - WALL + 0.1)), _y - 1.0, max(_x, _x / abs(_x) * (X1 - WALL + 0.1)), _y + 1.0, BASE_Z + BASE_T, -FLOOR + 0.1)
+    # The back wall is thinned where the board and the USB port come through.
+    _slab(_px0 - 0.4, _py0 - 0.2, _px1 + 0.4, Y0 + WALL + 0.1, BASE_Z + BASE_T, -FLOOR, CUT)
+    _slab(USB.x - 4.70, Y0 - 0.1, USB.x + 4.70, _py0, USB_Z - 1.85, USB_Z + 1.85, CUT)
+    _slab(LED.x - 1.5, Y0 - 0.1, LED.x + 1.5, _py0, PCB_TOP + 0.3, PCB_TOP + 2.0, CUT)
+    for _x, _y in MAGNETS:
+        _rod(_x, _y, MAGNET_D + 0.10, -SKIN - MAGNET_T - 0.30, -SKIN, CUT)
+    for _x, _y in SCREWS:
+        _rod(_x, _y, TAP_M2, PCB_TOP - 0.1, -1.0, CUT)
+    for _x, _y in CORNERS:
+        _rod(_x, _y, TAP_M2, BASE_Z + BASE_T - 0.1, -FLOOR, CUT)
+    for _x, _y in PINS:
+        _rod(_x, _y, 1.95, -FLOOR - 0.1, 0.1, CUT)
+dock_cradle = _done(_c, "VoxDock_Cradle", Color(0.16, 0.18, 0.22))
 
-    # 2x Keyed N52 Magnet Blind Pockets (bottom of cradle, Z = 7.50 .. 8.70 mm)
-    for mx in MAG_XS_DOCK:
-        with Locations((mx, 0.0, TOP_COVER_Z0 + 0.60)):
-            Cylinder(radius=2.00, height=1.20, mode=Mode.SUBTRACT)
+with BuildPart() as _b:
+    _rounded(X0 + WALL + 0.2, Y0 + WALL + 0.2, X1 - WALL - 0.2, Y1 - WALL - 0.2, 3.8, BASE_Z, BASE_Z + BASE_T)
+    for _x, _y in CORNERS:
+        _rod(_x, _y, 2.30, BASE_Z - 0.1, BASE_Z + BASE_T + 0.1, CUT)
+        _rod(_x, _y, 4.20, BASE_Z - 0.1, BASE_Z + 1.10, CUT)
+dock_base = _done(_b, "VoxDock_Base", Color(0.30, 0.32, 0.36))
 
-dock_cradle = cradle_bp.part.solid()
-dock_cradle.label = "VoxDock_Cradle_TPU"
-dock_cradle.color = Color(0.16, 0.18, 0.22)
+with BuildPart() as _b:
+    _rounded(_px0, _py0, _px1, _py1, 1.5, PCB_BOT, PCB_TOP)
+    for _p in P.values():
+        for _x, _y, _d in _p.holes:
+            if _p.ref.startswith(("H", "J2")):
+                _rod(_x, _y, _d, PCB_BOT - 0.1, PCB_TOP + 0.1, CUT)
+dock_pcb = _done(_b, "VoxDock_PCB_2L_FR4", Color(0.11, 0.36, 0.22))
 
-# 3. VoxDock 2-Layer 1.60 mm FR-4 PCB (50.0 x 16.0 x 1.60 mm, Z = 2.60 .. 4.20 mm)
-with BuildPart() as dpcb_bp:
-    with BuildSketch(Plane.XY.offset(PCB_Z0)):
-        RectangleRounded(PCB_LEN, PCB_WID, 2.00)
-    extrude(amount=PCB_THK)
-    for mx, my in MTG_HOLES_DOCK:
-        with Locations((mx, my, PCB_Z0 + PCB_THK / 2.0)):
-            Cylinder(radius=1.10, height=PCB_THK + 0.1, mode=Mode.SUBTRACT)
-dock_pcb = dpcb_bp.part.solid()
-dock_pcb.label = "VoxDock_PCB_2L_FR4"
-dock_pcb.color = Color(0.11, 0.36, 0.22)
+dock_parts: List[Solid] = []
+for _p in P.values():
+    if _p.height <= 0 or _p.ref in ("J2",):
+        continue
+    with BuildPart() as _b:
+        _slab(_p.box[0], _p.box[1], _p.box[2], _p.box[3], PCB_TOP, PCB_TOP + _p.height)
+    dock_parts.append(_done(_b, "USB_C_Receptacle" if _p.ref == "J1" else _p.ref, Color(0.76, 0.78, 0.80) if _p.ref == "J1" else Color(0.18, 0.18, 0.20)))
 
-# 4. USB-C 2.0 Metal Receptacle Stadium Shell (Z = 4.20 .. 7.36 mm, flush to -X rounded cutout)
-with BuildPart() as usbc_bp:
-    with BuildSketch(Plane.YZ.offset(-29.00)):
-        with Locations((0.0, PCB_Z1 + 1.58)):
-            RectangleRounded(8.94, 3.16, 1.25)
-    extrude(amount=8.90)
-usbc_shell = usbc_bp.part.solid()
-usbc_shell.label = "USB_C_Receptacle"
-usbc_shell.color = Color(0.76, 0.78, 0.80)
 
-# 5-8. Four Gold Spring-Loaded Pogo Pins arrayed along X (Z = 4.20 .. 9.40 mm)
-pogo_pins = []
-for idx, px in enumerate(POGO_XS_DOCK, 1):
-    with BuildPart() as pin_bp:
-        with Locations((px, 0.0, (PCB_Z1 + DOCK_HGT - 0.10) / 2.0)):
-            Cylinder(radius=0.55, height=(DOCK_HGT - 0.10) - PCB_Z1)
-    ps = pin_bp.part.solid()
-    ps.label = f"Pogo_Pin_{idx}"
-    ps.color = Color(0.88, 0.72, 0.26)
-    pogo_pins.append(ps)
+def spring_pin(i: int, travel: float) -> Solid:
+    """travel: how far the plunger is pushed in, mm."""
+    x, y = PINS[i]
+    with BuildPart() as b:
+        _rod(x, y, 1.83, PCB_TOP, PCB_TOP + 0.41)
+        _rod(x, y, PIN_BODY_D, PCB_TOP, PCB_TOP + 5.0)
+        _rod(x, y, PIN_TIP_D, PCB_TOP, PCB_TOP + PIN_H - travel)
+        _rod(x, y, 0.43, PCB_TOP - 1.75, PCB_TOP)
+    return _done(b, f"Spring_Pin_{i + 1}", Color(0.88, 0.72, 0.26))
 
-# 9 & 10. Keyed N52 Alignment Magnets inside Cradle Pockets (Z = 7.50 .. 8.70 mm)
-dock_mags = []
-for tag, mx in zip(["N52_Key_L", "N52_Key_R"], MAG_XS_DOCK):
-    with BuildPart() as mp:
-        with Locations((mx, 0.0, TOP_COVER_Z0 + 0.60)):
-            Cylinder(radius=2.00, height=1.20)
-    ms = mp.part.solid()
-    ms.label = f"VoxDock_Magnet_{tag}"
-    ms.color = Color(0.78, 0.80, 0.84)
-    dock_mags.append(ms)
 
-all_dock_solids = [
-    dock_base,
-    dock_cradle,
-    dock_pcb,
-    usbc_shell,
-    *pogo_pins,
-    *dock_mags,
-]
+spring_pins = [spring_pin(i, 0.0) for i in range(4)]
+dock_magnets = []
+for _t, (_x, _y) in zip("LR", MAGNETS):
+    with BuildPart() as _b:
+        _rod(_x, _y, MAGNET_D, -SKIN - MAGNET_T, -SKIN)
+    dock_magnets.append(_done(_b, f"VoxDock_Magnet_{_t}", Color(0.78, 0.80, 0.84)))
+dock_screws = []
+for _i, (_x, _y) in enumerate(SCREWS + CORNERS, 1):
+    _seat = PCB_BOT if _i <= 4 else BASE_Z + 1.10
+    with BuildPart() as _b:
+        _rod(_x, _y, 3.80 if _i > 4 else 3.60, _seat - (0.90 if _i > 4 else 0.80), _seat)
+        _rod(_x, _y, TAP_M2, _seat, _seat + (4.5 if _i <= 4 else 5.0))
+    dock_screws.append(_done(_b, f"Screw_M2x5_{_i}", Color(0.30, 0.31, 0.33)))
 
-model = Compound(children=all_dock_solids, label="VoxDock_RevC_Assembly")
+all_dock_solids = [dock_cradle, dock_base, dock_pcb, *dock_parts, *spring_pins, *dock_magnets, *dock_screws]
+model = Compound(children=all_dock_solids, label="VoxDock_RevD_Assembly")
 result = model
+
+if __name__ == "__main__":
+    for s in all_dock_solids:
+        b = s.bounding_box()
+        print(f"{s.label:22s} Z {b.min.Z:6.2f} .. {b.max.Z:5.2f}   X {b.min.X:6.2f} .. {b.max.X:6.2f}   Y {b.min.Y:6.2f} .. {b.max.Y:6.2f}   {s.volume:9.2f} mm3")

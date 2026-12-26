@@ -1,0 +1,61 @@
+{
+  "revision": "D",
+  "made_from": {
+    "files": [
+      "ecad/revd/parts.py",
+      "ecad/revd/circuits.py",
+      "ecad/voxcard_main/voxcard_main.kicad_pcb",
+      "mcad/board_data.py",
+      "mcad/voxcard_assembly.py",
+      "sim/card_grid.py",
+      "sim/thermal_fea/heat.py"
+    ],
+    "sha256": "4d46cc7f36a6eff4db24d61a6c0f63840d92b0022f78f4f9da53ca61cee6f8bd"
+  },
+  "watts": {
+    "power chip": 0.45,
+    "processor": 0.03
+  },
+  "degrees above room temperature": {
+    "in the dock, still air": {
+      "rise": {
+        "warmest point of the case": 12.2,
+        "case, average of the metal lid": 10.9,
+        "battery, warmest": 11.0,
+        "power chip, average": 14.4
+      },
+      "cells": 77644,
+      "heat out / heat in": 1.0
+    },
+    "in the dock, coarser mesh": {
+      "rise": {
+        "warmest point of the case": 12.0,
+        "case, average of the metal lid": 10.9,
+        "battery, warmest": 11.0,
+        "power chip, average": 15.0
+      },
+      "cells": 23100,
+      "heat out / heat in": 1.0
+    },
+    "in the dock, normal room air": {
+      "rise": {
+        "warmest point of the case": 8.6,
+        "case, average of the metal lid": 7.3,
+        "battery, warmest": 7.4,
+        "power chip, average": 10.8
+      },
+      "cells": 77644,
+      "heat out / heat in": 1.0
+    },
+    "held free in air, still air": {
+      "rise": {
+        "warmest point of the case": 7.3,
+        "case, average of the metal lid": 6.0,
+        "battery, warmest": 6.0,
+        "power chip, average": 9.4
+      },
+      "cells": 77644,
+      "heat out / heat in": 1.0
+    }
+  }
+}

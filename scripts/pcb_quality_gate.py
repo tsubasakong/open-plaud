@@ -637,7 +637,7 @@ def verify_gerber_dir(board: Dict[str, Any], gerber_dir: Path, is_4layer: bool =
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="VoxCard KiCad PCB Quality & Gerber Consistency Gate")
-    parser.add_argument("--root", default="/Users/frankhe/open-ai-recorder/ecad", help="ECAD root directory")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "ecad"), help="ECAD root directory")
     parser.add_argument("--out", default="", help="Optional JSON report output path")
     args = parser.parse_args()
 

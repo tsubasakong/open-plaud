@@ -1,0 +1,20 @@
+For,Part,Quantity,Size,Notes
+Card,Tray and lid,1,"3D print: print_card_tray.stl, print_card_lid.stl","Resin or MJF nylon, 0.05 mm layers or finer. Later in 6061-T6 aluminium with a glued corner of glass-filled polycarbonate. Never plate, paint with metal or anodise the corner"
+Card,"Record button, mode slider, contact bezel",1,"3D print: print_card_button.stl, print_card_slider.stl, print_card_contact_bezel.stl",One of each
+Card,Battery,1,at most 2.0 x 37.5 x 38 mm including tape and label,"Lithium-polymer, 3.7 V, about 210 mAh, with protection circuit and 10 k NTC (B 3380). Custom order. For first prototypes a stock 2.0 x 30 x 40 mm cell of about 180 mAh, protected, plus a separate 10 k NTC"
+Card,Vibration motor,1,8 x 2.0 mm coin,INEED C0820BE03L27
+Card,Dock magnets,2,"5 x 2 mm disc, N52, magnetised through the thickness",The one nearer the middle of the card: north towards the back. The one nearer the record button: south towards the back
+Card,Phone ring,1,"C-shaped, 46 mm inside, 52 mm outside, 0.2 mm thick, 28 degree opening","430 stainless steel, laser cut or etched, with 0.05 mm adhesive"
+Card,Battery foam,1,"35.5 x 36 mm, fills 0.30 mm","Very soft open foam that crushes to a third, so the battery can swell"
+Card,Microphone gaskets,2,"2.4 mm outside, 1.0 mm hole, fills 0.30 to 0.40 mm","0.5 mm closed-cell foam with adhesive on one side. The hole must sit on the sound port, not on the middle of the microphone"
+Card,Thermal pad,1,"4.8 x 4.8 mm, fills 0.50 mm","Soft gap filler, 3 W/mK or better, bought about 0.2 mm thicker than the gap"
+Card,Contact support pad,1,"10 x 3 mm, fills 1.40 mm","Silicone, 45 Shore A. Stops the dock's pins from bowing the board"
+Card,Insulating film,1,"33 x 44 mm, 0.05 mm, cut out around pillars, magnets and contacts","Polyimide with adhesive, on the tray floor under the board. The board's test pads are bare gold"
+Card,Sensor shim,1,"3.4 x 3.0 mm, fills 0.20 mm together with the film","Steel or glass-epoxy, 0.15 mm, glued both sides. Must be stiff: it carries the phone's vibration to the sensor"
+Card,Board washers,4,"3.5 mm outside, 2.6 mm inside, fills 0.25 mm","Silicone, 0.3 mm sheet"
+Card,Light pipe,1,1.55 mm rod with a 2.4 mm foot,Clear acrylic or polycarbonate. A drop of clear UV resin in the hole does for prototypes
+Card,Screws,6,"M1.2 x 2, head 2.35 x 0.35 mm",Ultra-thin flat head
+Dock,Cradle and base,1,"3D print: print_dock_cradle.stl, print_dock_base.stl",One of each
+Dock,Magnets,2,"5 x 3 mm disc, N52, magnetised through the thickness",The one nearer the middle: south up. The one nearer the notch for the record button: north up. Try them against the card before gluing
+Dock,Screws,8,"M2 x 5, thread-forming, head at most 3.8 mm wide and 0.9 mm high","Four for the circuit board, four for the base"
+Dock,Feet,4,8 mm self-adhesive rubber,
