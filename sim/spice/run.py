@@ -63,7 +63,7 @@ def draw(buck: Dict[str, np.ndarray], bus: Dict[str, np.ndarray], got: Dict[str,
     t = (buck["time"] - 150e-6) * 1e6
     k = (t >= 0) & (t <= 1.4)
     fig, axes = plt.subplots(2, 2, figsize=(9.6, 4.8), dpi=160, sharex=True)
-    for col, (name, node, coil) in enumerate((("1.8 V supply at 200 mA", "v(vdd1v8)", "i(l1)"), ("3.0 V supply at 100 mA", "v(vdd3v0)", "i(l2)"))):
+    for col, (name, node, coil) in enumerate((("1.8 V supply at 200 mA", "v(vdd1v8)", "i(l1)"), ("3.0 V supply at 200 mA", "v(vdd3v0)", "i(l2)"))):
         v = buck[node]
         axes[0, col].plot(t[k], (v[k] - v[k].mean()) * 1e3, color=LINE, lw=2)
         axes[0, col].set_title(f"{name}: ripple, mV", fontsize=10, loc="left", color=INK)

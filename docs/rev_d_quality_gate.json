@@ -14,7 +14,7 @@
       "docs/rev_d_fit_check.json",
       "scripts/check_rev_d.py"
     ],
-    "sha256": "d9c1164183cd9913894a8936f7471e5652c54879936a1fd6168afc3110fb61b8"
+    "sha256": "efb6398b5f27be042f4797d49b0df84cbed2b44ef0aedc13b52215c011b5b95e"
   },
   "checks": [
     {
@@ -398,6 +398,6 @@
   "not_covered": [
     "No board has been built. Radio range, battery life, sound quality and charging are unmeasured.",
     "The slide switch's height comes from a distributor listing, not a drawing.",
-    "There is no firmware."
+    "There is no product firmware. The test program in firmware/bringup has never run on a board."
   ]
 }

@@ -1,6 +1,7 @@
 # What was checked on Rev D, and what was not
 
-**Nothing has been built.** Every result here comes from a computer check or a simulation. There is no firmware.
+**Nothing has been built.** Every result here comes from a computer check or a simulation. There is no product
+firmware, only a test program that has never run on a board.
 
 | Area | Result | What the result is worth |
 |---|---|---|
@@ -11,7 +12,8 @@
 | Antenna | 35 % of the radio power leaves the card | Fair. It ranks designs well, but the real card has to be measured and tuned |
 | Supplies and data bus | Pass | Fair. The power chip's own control loop is not modelled |
 | Recording time | 15 to 37 h | Weak. Added up from datasheets, never measured |
-| Firmware, sound, radio range, charging | **Not checked** | Needs a board |
+| Test program for the first boards | It compiles, and its pins match the netlist | Weak. It has never run on a board |
+| Product firmware, sound, radio range, charging | **Not checked** | Needs a board |
 
 ## Run it again
 
@@ -136,6 +138,10 @@ Simulated in ngspice ([run.py](../sim/spice/run.py)).
 | Shared bus, rise time | 179 ns | 300 ns |
 | Supply noise in a recording | −171 dBFS | −110 dBFS, 20 dB below the microphone's own noise |
 
+Both supplies were run at 200 mA, the most each is rated for. The 3.0 V supply comes close to that when the motor starts:
+[a supplier lists up to 190 mA](https://datasheet.sic-components.com/small-electric-vibrator-motor.html). How far the voltage dips at that moment was not simulated. The
+[assembly guide](ASSEMBLY_GUIDE.md) lists the motor start among the things to measure on the first boards.
+
 The ripple is for the power chip's fixed-frequency mode. In its battery-saving mode Nordic lists 50 mV. If that can be
 heard in recordings, firmware can switch the mode while recording. The microphone supply noise is calculated from the
 makers' figures, not simulated.
@@ -175,7 +181,7 @@ for comparison but decides nothing.
 ## 10. Not covered
 
 - **No hardware.** Sound quality, phone-call recording through the vibration sensor, radio range, charging, sleep current and wear of the contacts can only be measured.
-- **No firmware.** Without it the card does not even charge.
+- **No product firmware.** Without it the card does not even charge. The [test program](../firmware/bringup/README.md) leaves charging off on purpose.
 - **Board maker.** The layer stack is a request. No maker has confirmed or quoted it.
 - **Mode slider.** Its height and travel come from a shop listing.
 - **Phone magnets.** One of the card's dock magnets sits under the phone's magnet ring.

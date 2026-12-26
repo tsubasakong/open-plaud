@@ -1,2 +1,2 @@
-587b06484596b5459094c4e528cdf6010b19bb825ed42c6d7f7f18bfce93d34f  VoxCard-RevD-Design-Files.zip
+13f8d64525cddb7b322a7c2cf80ed976a7bfbd13236fe195653ae38a2a944d95  VoxCard-RevD-Design-Files.zip
 9aae3a141c65d03611fd610493cf4c7eb74e27dc2444e552668f1c0d12b71b6a  VoxCard-RevC-OpenHardware-Release.zip

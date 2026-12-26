@@ -165,7 +165,7 @@ def pack() -> dict:
     """Same input, same bytes: the times inside the zip are fixed, so the checksum only changes when a file does."""
     listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *PACK], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     files = sorted({f for f in listed.split("\0") if f and (ROOT / f).is_file()})
-    manifest = {"project": "VoxCard", "revision": "D", "status": "Designed and checked on the computer. Not built. No firmware.", "license": "MIT; KiCad library parts CC BY-SA 4.0 with the KiCad library exception",
+    manifest = {"project": "VoxCard", "revision": "D", "status": "Designed and checked on the computer. Not built. No product firmware, only a test program that has never run on a board.", "license": "MIT; KiCad library parts CC BY-SA 4.0 with the KiCad library exception",
                 "files": [{"path": f, "bytes": (ROOT / f).stat().st_size, "sha256": hashlib.sha256((ROOT / f).read_bytes()).hexdigest()} for f in files]}
     RELEASES.mkdir(exist_ok=True)
     out = RELEASES / f"{NAME}.zip"

@@ -1,0 +1,214 @@
+/*
+ * VoxCard Rev D, application core of the nRF5340.
+ *
+ * check_pins.py compares every pin in this file with ecad/voxcard_main/exports/voxcard_main.net.
+ * No board has been built yet, so nothing here has been tried on one.
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/dts-v1/;
+#include <nordic/nrf5340_cpuapp_qkaa.dtsi>
+#include "voxcard_nrf5340_cpuapp-pinctrl.dtsi"
+
+/ {
+	model = "VoxCard Rev D (nRF5340 application core)";
+	compatible = "voxcard,rev-d";
+
+	chosen {
+		zephyr,sram = &sram0_image;
+		zephyr,flash = &flash0;
+	};
+
+	/* U5 feeds both microphones. It stays off until a program switches it on. */
+	mic_supply: mic-supply {
+		compatible = "regulator-fixed";
+		regulator-name = "mic-supply";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		enable-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+		startup-delay-us = <2000>;
+	};
+
+	/* SW2, the recording mode: low at one end, high at the other. Its resistors are on the board. */
+	switches {
+		compatible = "gpio-keys";
+
+		mode_slider: mode-slider {
+			label = "Recording mode";
+			gpios = <&gpio0 28 GPIO_ACTIVE_HIGH>;
+		};
+	};
+};
+
+/*
+ * Both crystals use the processor's internal capacitors. The two properties do not mean the same thing:
+ *
+ * - 32 MHz (Y1, made for a load of 8 pF): the value is one capacitor on each side of the crystal. Load = half of
+ *   (capacitor + 2.5 pF of the pin + 0.5 to 1 pF of the board), so 8 pF needs 12.5 to 13 pF. Source: "HFXO" in
+ *   Nordic's nRF5340 specification.
+ * - 32.768 kHz (Y2, made for a load of 9 pF): the value is the load itself.
+ */
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <13000>;
+};
+
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-picofarad = <9>;
+};
+
+/* DC/DC converters. The coils L4 and L5 are fitted. &vregh stays off, because the card runs from 1.8 V. */
+&vregmain {
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&vregradio {
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&gpiote {
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&i2c1 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&i2c1_default>;
+	pinctrl-1 = <&i2c1_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	/* U2 */
+	pmic: pmic@6b {
+		compatible = "nordic,npm1300";
+		reg = <0x6b>;
+		host-int-gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
+		pmic-int-pin = <3>;
+
+		/*
+		 * Never switch 3.0 V off while 1.8 V is on: the bus would feed current into the motor driver.
+		 * "always-on" makes Zephyr ignore any request to switch these two off.
+		 *
+		 * The voltages come from the resistors R1 and R2. There are no limits here, because Zephyr would
+		 * correct a wrong voltage without a word and hide a wrong resistor.
+		 *
+		 * There are no LDO nodes: the pins of both load switches are tied to ground.
+		 */
+		regulators {
+			compatible = "nordic,npm1300-regulator";
+
+			vdd_1v8: BUCK1 {
+				regulator-always-on;
+			};
+
+			vdd_3v0: BUCK2 {
+				regulator-always-on;
+			};
+		};
+
+		/* No "charging-enable" on purpose. The product adds it, once charging has been tested. */
+		charger: charger {
+			compatible = "nordic,npm1300-charger";
+			term-microvolt = <4200000>;
+			current-microamp = <100000>;
+			dischg-limit-microamp = <200000>;
+			vbus-limit-microamp = <500000>;
+			thermistor-ohms = <10000>;
+			thermistor-beta = <3380>;
+			thermistor-cold-millidegrees = <0>;
+			thermistor-hot-millidegrees = <45000>;
+		};
+
+		/* Output 0 is the red light, output 1 the green one (D1). Output 2 is not connected. */
+		lights: leds {
+			compatible = "nordic,npm1300-led";
+			nordic,led0-mode = "host";
+			nordic,led1-mode = "host";
+			nordic,led2-mode = "host";
+		};
+	};
+
+	/* U7 */
+	haptic: haptic@5a {
+		compatible = "ti,drv2605";
+		reg = <0x5a>;
+		actuator-mode = "ERM";
+		en-gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+/* Two Winbond W25N04KW. The wiring is laid out for 32 MHz. 8 MHz is enough to read the ID. */
+&spi4 {
+	status = "okay";
+	cs-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>, <&gpio0 13 GPIO_ACTIVE_LOW>;
+	pinctrl-0 = <&spi4_default>;
+	pinctrl-1 = <&spi4_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	/* U3 */
+	nand0: flash@0 {
+		compatible = "jedec,spi-nand";
+		reg = <0>;
+		spi-max-frequency = <DT_FREQ_M(8)>;
+		jedec-id = [ef ba 23];
+		size-bytes = <DT_SIZE_M(512)>;
+		plane-bytes = <DT_SIZE_M(512)>;
+		erase-block-size = <DT_SIZE_K(128)>;
+		write-block-size = <2048>;
+		block-erase-duration-max = <10000>;
+		page-program-duration-max = <700>;
+		page-read-duration-max = <65>;
+	};
+
+	/* U4 */
+	nand1: flash@1 {
+		compatible = "jedec,spi-nand";
+		reg = <1>;
+		spi-max-frequency = <DT_FREQ_M(8)>;
+		jedec-id = [ef ba 23];
+		size-bytes = <DT_SIZE_M(512)>;
+		plane-bytes = <DT_SIZE_M(512)>;
+		erase-block-size = <DT_SIZE_K(128)>;
+		write-block-size = <2048>;
+		block-erase-duration-max = <10000>;
+		page-program-duration-max = <700>;
+		page-read-duration-max = <65>;
+	};
+};
+
+/* The sensor could do 10 MHz, this port stops at 8 */
+&spi2 {
+	status = "okay";
+	cs-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
+	pinctrl-0 = <&spi2_default>;
+	pinctrl-1 = <&spi2_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	/* U6 */
+	imu: imu@0 {
+		compatible = "st,lsm6dsv16x";
+		reg = <0>;
+		spi-max-frequency = <DT_FREQ_M(8)>;
+		int1-gpios = <&gpio1 8 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+/* MK1 and MK2 */
+&pdm0 {
+	status = "okay";
+	pinctrl-0 = <&pdm0_default>;
+	pinctrl-1 = <&pdm0_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+/* The usual split of the memory on this chip. It keeps 64 KB of RAM apart for talking to the radio processor. */
+#include <nordic/nrf5340_cpuapp_partition.dtsi>

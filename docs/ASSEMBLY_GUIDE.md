@@ -3,8 +3,8 @@
 **Nobody has built Rev D yet.** Build about five, in this order, and expect to find mistakes. Do not order metal cases
 until the printed one fits (step 8).
 
-Two things you need do not exist yet: a small test program for the processor, and the full firmware. Without the test
-program the card will not charge.
+The [test program](../firmware/bringup/README.md) for section 3 has never run on a board. The product firmware does not
+exist yet, and without it the card will not charge.
 
 ## 1. Order the boards
 
@@ -60,8 +60,9 @@ For assembly, send the parts list and the placement file: card
 | `TP5` | battery | 3.7 V |
 
 6. Connect a debug probe that works with 1.8 V through a Tag-Connect TC2030-CTX-NL cable (the one wired for Arm Cortex) and read the processor's ID.
-7. Load the test program: read the power chip over the shared bus, read the ID of both flash chips and the vibration sensor, record from both microphones, run the motor, switch both lights.
-8. Only then remove the resistor and solder the battery.
+7. Load the [test program](../firmware/bringup/README.md) and read its report. It checks the power chip, both flash chips, the vibration sensor, both microphones, both lights and the record button. "U7 finds no motor" is right here, because the motor is not soldered yet.
+8. Try the motor. Raise the supply's limit to 300 mA first, because this motor takes [up to 190 mA](https://datasheet.sic-components.com/small-electric-vibrator-motor.html) to start. Hold its two leads on `M+` and `M−` and run the program again. The motor should buzz for half a second.
+9. When everything passes, remove the resistor. The motor and the battery are soldered in section 4.
 
 ## 4. Put the card together
 
@@ -71,7 +72,7 @@ For assembly, send the parts list and the placement file: card
 2. **Tray.** Glue in the contact bezel, the two magnets and the motor. The magnets' poles are in [case_parts.csv](../mcad/case_parts.csv). Try them against the dock's magnets before the glue sets.
 3. **Under the board.** Lay in the insulating film, then glue the sensor shim where the vibration sensor (`U6`) will sit.
 4. **Board.** Set it over the four pillars, parts facing up. Drop the button and slider into their slots from above.
-5. **Battery.** Fix it with thin double-sided tape and lay the foam on top. Lead the wires through the opening in the rib. Solder the motor to `M+` and `M−` first, then the battery: `B−`, `T`, and `B+` last. Keep the bare ends covered until then.
+5. **Battery.** Fix it with thin double-sided tape and lay the foam on top. Lead the wires through the opening in the rib. Solder the motor to `M+` and `M−` first, then the battery: `B−`, `T`, and `B+` last. Keep the bare ends covered until then. Run the test program once more before the lid goes on: the motor must buzz now.
 6. **On the board.** Put on the four washers, the thermal pad on the power chip (`U2`), the silicone pad behind the contacts, and a gasket on each microphone. **The gasket's hole goes over the sound port, which is 0.78 mm off the middle.**
 7. **Lid.** Put in the light pipe, or a drop of clear UV resin. Hook in the antenna corner first, then lay the lid down and tighten the six M1.2 screws by hand, crosswise.
 
@@ -97,6 +98,8 @@ If the lid does not lie flat on its own, stop and find out what is in the way. D
 | Current while recording a meeting | 5 to 13 mA |
 | Current in sleep | about 12 µA plus the power chip |
 | Supply ripple | a few mV, up to 50 mV in the battery-saving mode |
+| Motor start with a nearly empty battery (3.3 V) | the card does not restart. It may take 220 mA, and the power chip allows about 270 mA |
+| Speed of the 32 MHz crystal | less than 40 ppm too fast or too slow. Its setting in the [firmware plan](../firmware/ARCHITECTURE.md) is calculated |
 | Warmest spot on the case, charging at 210 mA | 12 °C above the room |
 | Antenna, with the lid on, from 2.40 to 2.48 GHz | at least 10 dB return loss after tuning `R10` and `C28` to `C30` |
 | Bluetooth range, next to a Nordic development kit | shorter; about half the radiated power |

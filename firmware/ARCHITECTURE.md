@@ -1,7 +1,8 @@
 # Firmware plan for VoxCard Rev D
 
-**No firmware exists.** This is the plan, and the list of facts about the board that the first program needs. Without
-firmware the card does not even charge.
+**No product firmware exists.** This is the plan for it, and the list of facts about the board that it needs. Without it
+the card does not even charge. There is a [test program for the first boards](bringup/README.md), which has never run on
+one.
 
 Planned base: Zephyr 4.4 or newer, or a Nordic nRF Connect SDK built on it. That is the first Zephyr release with the
 NAND flash support the recordings need.
@@ -25,9 +26,9 @@ NAND flash support the recordings need.
 `python3 scripts/check_rev_d.py` checks these connections against the datasheets. The full netlist is
 [voxcard_main.net](../ecad/voxcard_main/exports/voxcard_main.net).
 
-## What the first program must do
+## What the firmware must set up first
 
-1. **Clocks.** Both crystals rely on the processor's internal capacitors, so nothing is fitted outside. Set 8 pF for the 32 MHz crystal (`&hfxo`, `load-capacitance-femtofarad = <8000>`) and 9 pF for the 32.768 kHz crystal (`&lfxo`, `load-capacitance-picofarad = <9>`).
+1. **Clocks.** Both crystals rely on the processor's internal capacitors, so nothing is fitted outside. Set 13 pF for the 32 MHz crystal (`&hfxo`, `load-capacitance-femtofarad = <13000>`) and 9 pF for the 32.768 kHz crystal (`&lfxo`, `load-capacitance-picofarad = <9>`). The two numbers do not mean the same thing. The 13 pF are one capacitor on each side of the crystal. The pin adds 2.5 pF according to Nordic's specification, and the board an estimated 0.5 to 1 pF. The crystal sees half of the sum: about 8 pF, the load it is made for. The 9 pF are the load itself. This is calculated, not measured, so check the frequency of the 32 MHz crystal on the first board.
 2. **Converters.** Switch on the processor's DC/DC converters for the main and the radio supply; the coils are fitted. The high-voltage converter is not used, because the processor runs from 1.8 V.
 3. **Charging.** The power chip waits for software. The table below has the values.
 4. **USB current.** The power chip draws at most 100 mA from USB until software raises the limit (500 mA on newer chips, according to Nordic's forum). The dock allows about 600 mA. The limit falls back when the card is lifted off, so set it again each time.
@@ -42,7 +43,7 @@ Charger settings, with the names used by Zephyr's
 |---|---|---|
 | `term-microvolt` | 4200000 | ordinary lithium-polymer cell |
 | `current-microamp` | 100000 to begin with, 210000 at most | half and full rate of a 210 mAh cell. The cell's datasheet has the last word |
-| `dischg-limit-microamp` | 200000 | the smaller of the two allowed values |
+| `dischg-limit-microamp` | 200000 | the smaller of the two allowed values. The chip then really allows about 270 mA. Starting the motor may take 220 mA of that, so measure it |
 | `vbus-limit-microamp` | 500000 | below the dock's limiter |
 | `thermistor-ohms`, `thermistor-beta` | 10000, 3380 | the battery's sensor |
 | `thermistor-cold-millidegrees`, `thermistor-hot-millidegrees` | 0, 45000 | usual limits for lithium cells |
@@ -103,7 +104,7 @@ power-down: in plain standby the two chips take ten times as much.
 
 ## Order of work
 
-1. Test program for the first boards: steps 3.6 and 3.7 of the [assembly guide](../docs/ASSEMBLY_GUIDE.md#3-test-each-board-before-it-goes-into-a-case).
+1. Run the [test program](bringup/README.md) on the first boards: steps 3.6 to 3.8 of the [assembly guide](../docs/ASSEMBLY_GUIDE.md#3-test-each-board-before-it-goes-into-a-case).
 2. Phone call through the vibration sensor, on development kits. It decides whether the product works as planned.
 3. Charging, with the limits above.
 4. Record to flash, copy over USB.

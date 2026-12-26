@@ -787,7 +787,7 @@ def main() -> int:
             raise SystemExit("--write needs --kicad, so the saved result covers everything")
         out = {"revision": "D", "passed": passed, "made_from": provenance.made_from(GATE_FILES), "checks": rows, "planted_faults": seeded,
                "not_covered": ["No board has been built. Radio range, battery life, sound quality and charging are unmeasured.", "The slide switch's height comes from a distributor listing, not a drawing.",
-                               "There is no firmware."]}
+                               "There is no product firmware. The test program in firmware/bringup has never run on a board."]}
         (ROOT / "docs/rev_d_quality_gate.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
         print("wrote docs/rev_d_quality_gate.json, passed:", passed)
     return 0 if passed else 1

@@ -11,10 +11,11 @@ trademarks from any commercial product were used in creating this repository.
 All mechanical enclosure styling, internal Z-stackup, acoustic routing, PCB
 layouts, and documentation are original engineering works.
 
-2. STATUS: UNBUILT DESIGN, NO FIRMWARE
+2. STATUS: UNBUILT DESIGN, NO PRODUCT FIRMWARE
 Rev D has been designed and checked on a computer only. No circuit board, case
-or dock has been made from it, nothing has been measured, and no firmware
-exists. It is not a finished or certified product.
+or dock has been made from it, and nothing has been measured. There is no
+product firmware, only a test program that has never run on a board. This is
+not a finished or certified product.
 What was checked, how, and what was not checked is in
 docs/VERIFICATION_REPORT.md. The checks do not replace testing real hardware.
 Whoever builds units from these files is responsible for fabrication, assembly,
@@ -25,8 +26,12 @@ review found that it would not have worked. See docs/REV_D_CHANGES.md.
 
 3. THIRD-PARTY LIBRARIES, METHODOLOGY & LAYERED LICENSING
 - Original board layouts, case models and scripts, STEP files, simulations,
-  verification scripts, firmware plan, and documentation in this repository are
-  licensed under the MIT License (see LICENSE).
+  verification scripts, test program, firmware plan, and documentation in this
+  repository are licensed under the MIT License (see LICENSE).
+- The test program in `firmware/bringup` is built with the Zephyr RTOS (Apache
+  License 2.0) and other code that comes with it, such as Nordic's nrfx (BSD
+  3-Clause). None of it is bundled here, but a compiled program contains parts
+  of it, so pass the licence texts on with every copy.
 - Official KiCad 10 standard library symbols, footprints, and 3D STEP/WRL models
   bundled or referenced in `VoxCard.pretty` / `VoxDock.pretty` remain subject to
   the KiCad Library License: Creative Commons Attribution-ShareAlike 4.0

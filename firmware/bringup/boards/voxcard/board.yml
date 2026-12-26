@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+board:
+  name: voxcard
+  full_name: VoxCard Rev D
+  vendor: voxcard
+  socs:
+    - name: nrf5340

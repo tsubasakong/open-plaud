@@ -4,7 +4,7 @@ Rev C was reviewed on 25 December 2026 and got a no-go. As drawn it could not ch
 not close, its status light could not light, and its metal case blocked most of the Bluetooth signal.
 
 Rev D fixes every hardware point of that review. **It has not been built.** Everything below was checked on the
-computer only, and there is still no firmware.
+computer only, and there is still no product firmware.
 
 ## The twelve must-fix points
 
@@ -21,7 +21,7 @@ computer only, and there is still no firmware.
 | 9 | Screw holes too large to grip | 0.95 mm holes for M1.2 and 1.60 mm for M2 |
 | 10 | Crystal, power chip and antenna laid out badly | Nordic's layouts followed for both chips. The numbers are in the next table |
 | 11 | Parts wrong, discontinued or missing from the list | Every part replaced or confirmed. The battery, motor, magnets, foam and screws are now listed |
-| 12 | No firmware | **Still open.** [firmware/ARCHITECTURE.md](../firmware/ARCHITECTURE.md) now lists the pins and what the first program must do |
+| 12 | No firmware | **Still open.** [firmware/ARCHITECTURE.md](../firmware/ARCHITECTURE.md) now lists the pins and what the firmware must set up first. A [test program](../firmware/bringup/README.md) for the first boards is written, but it has never run on one |
 
 Point 10 in numbers, measured on the board files. The gate has a limit for each and fails if one is passed.
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>VoxCard Rev D: an open-source voice recorder, designed by an AI agent</title>
-<meta name="description" content="Circuit boards, case, simulations and checks for a voice recorder the size of a bank card and its USB-C dock. Designed and checked on the computer, not built yet, no firmware. MIT licence." />
+<meta name="description" content="Circuit boards, case, simulations and checks for a voice recorder the size of a bank card and its USB-C dock. Designed and checked on the computer, not built yet, no product firmware. MIT licence." />
 <style>
   :root {
     --bg: #080b12;
@@ -326,7 +326,7 @@
   <section class="hero" style="margin-top: 8px;">
     <div>
       <div class="eyebrow">
-        <span class="pill warn">DESIGNED, NOT BUILT · NO FIRMWARE</span>
+        <span class="pill warn">DESIGNED, NOT BUILT · NO PRODUCT FIRMWARE</span>
         <span class="pill">MADE BY AN AI AGENT</span>
         <span class="pill">MIT LICENCE</span>
       </div>
@@ -427,7 +427,7 @@
           <tr><td><strong>Bluetooth</strong></td><td class="was">Metal case around the antenna. Less than 1 % of the radio power would get out</td><td class="now">A plastic corner. <span data-fact="radio">35 %</span> gets out, in simulation</td></tr>
           <tr><td><strong>Battery</strong></td><td class="was">Listed as 400 mAh and 33 hours</td><td class="now">About 210 mAh, which is what a 2 mm cell this size holds. 15 to 37 hours, not measured</td></tr>
           <tr><td><strong>Checks</strong></td><td class="was">Could not fail. The schematic was generated from the board it was compared with</td><td class="now">Compared with the makers' datasheets, and tested with planted mistakes: <span data-fact="planted">51 of 51</span> caught</td></tr>
-          <tr><td><strong>Firmware</strong></td><td class="was">None</td><td class="now">Still none. There is a plan with every pin</td></tr>
+          <tr><td><strong>Firmware</strong></td><td class="was">None</td><td class="now">Still none for the product. There is a plan with every pin, and a test program for the first boards that has never run on one</td></tr>
         </tbody>
       </table>
     </div>
@@ -516,7 +516,8 @@
 │   ├── case_parts.csv      battery, magnets, screws, foam
 │   └── fit_check.py        does everything fit?
 ├── sim/                    heat, strength, radio, supplies
-├── firmware/               the plan. There is no firmware yet
+├── firmware/               the plan, and a test program
+│                           for the first boards
 └── scripts/check_rev_d.py  the checks, with planted mistakes</pre>
       </div>
     </div>

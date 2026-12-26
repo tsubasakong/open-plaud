@@ -8,7 +8,7 @@ The question behind it: **how far can an AI agent take a hardware product?** The
 simulations and checks here were all made by one.
 
 > [!WARNING]
-> **Rev D is designed and checked on the computer. It has not been built, and there is no firmware.**
+> **Rev D is designed and checked on the computer. It has not been built, and there is no product firmware.**
 > Order test boards if you want to help find the mistakes, but no metal cases yet.
 > The download `v0.3.0-rev-c` is an older design that would not have worked. Do not build it.
 
@@ -23,7 +23,8 @@ simulations and checks here were all made by one.
 | Case and dock | Done, ready for a first 3D print |
 | Heat, strength, antenna, supplies | Simulated |
 | Built and measured | **No** |
-| Firmware | **None.** There is a [plan with all the pins](firmware/ARCHITECTURE.md) |
+| Product firmware | **None.** There is a [plan with all the pins](firmware/ARCHITECTURE.md) |
+| Test program for the first boards | [Written](firmware/bringup/README.md), but it has never run on one |
 | Phone calls through the vibration sensor | **Untested idea.** The biggest open question |
 
 ## What the simulations say
@@ -105,7 +106,7 @@ Do not edit the board in KiCad: the next run would overwrite it.
 | [ecad](ecad) | both circuit boards, factory files, and the scripts that draw them |
 | [mcad](mcad) | case and dock, print files, fit check, [list of non-electronic parts](mcad/case_parts.csv) |
 | [sim](sim) | heat, strength, antenna and circuit simulations |
-| [firmware](firmware) | the firmware plan |
+| [firmware](firmware) | the firmware plan, and the test program for the first boards |
 | [scripts](scripts) | the gate and the release builder |
 | `site` | the website |
 | `archive` | Rev A to C files that Rev D replaced |
@@ -113,8 +114,8 @@ Do not edit the board in KiCad: the next run would overwrite it.
 ## What comes next
 
 1. Try the vibration sensor on development kits: can it pick up a phone call?
-2. Write the test program, order five boards, print the case.
-3. Measure charging, sleep, radio, sound and dock contacts.
+2. Order five boards, run the [test program](firmware/bringup/README.md) on them, print the case.
+3. Write the product firmware, then measure charging, sleep, radio, sound and dock contacts.
 4. Fix what turns up, then order one metal case.
 
 Licence: [MIT](LICENSE) for the original work. KiCad library parts keep their own licence, see [NOTICE](NOTICE).
