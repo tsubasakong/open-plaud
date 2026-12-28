@@ -10,7 +10,7 @@
       "sim/card_grid.py",
       "sim/thermal_fea/heat.py"
     ],
-    "sha256": "8cc27b7c3d721d03d6d9d1247fd4c49790ba91a90409bfe473e54a993658a2a2"
+    "sha256": "dbb9d15d7a04262c219b7d84ee38f932ecdcd8d0bea8f22c68e2d77fe291b26d"
   },
   "watts": {
     "power chip": 0.45,
@@ -60,17 +60,17 @@
     },
     "printed case, in the dock, still air": {
       "rise": {
-        "warmest point of the case": 34.5,
-        "case, average of the lid": 10.8,
+        "warmest point of the case": 34.7,
+        "case, average of the lid": 10.7,
         "battery, warmest": 4.4,
-        "power chip, average": 34.3
+        "power chip, average": 34.5
       },
       "cells": 77644,
       "heat out / heat in": 1.0
     },
     "printed case, in the dock, still air, 90 mA": {
       "rise": {
-        "warmest point of the case": 16.9,
+        "warmest point of the case": 17.0,
         "case, average of the lid": 5.4,
         "battery, warmest": 2.2,
         "power chip, average": 16.9

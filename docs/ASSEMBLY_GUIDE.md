@@ -37,16 +37,17 @@ For assembly, send the parts list and the placement file: card
 ([parts](../ecad/voxdock/voxdock_bom.csv), [placement](../ecad/voxdock/voxdock_pnp.csv)).
 
 - All parts sit on the top side.
-- Leave out the parts marked "by hand": the card's battery and motor, and the dock's four spring pins (`J2`). You solder them yourself in sections 4 and 5. The positions `C28`, `C29` and `C30` stay empty until the antenna is tuned.
+- Leave out the parts marked "by hand": the card's battery and motor, and the dock's four spring pins (`J2`). You solder them yourself in sections 4 and 5. The positions `C28`, `C29` and `C30` stay empty until the antenna is tuned. `U4` stays empty too: it is a place for a second flash chip.
 - **Send these rules along.** The two microphones (`MK1`, `MK2`) and the vibration sensor (`U6`) each have a small open hole. The rules follow the datasheets of the [microphone](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf) and the [sensor](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf):
   - **Picking up:** the nozzle must stay off the holes, and the placement file only gives the middle of each part. On a microphone it belongs 0.7 mm off the middle, on the side of pads 1 and 4. On the sensor it belongs 0.54 mm off the middle, on the side of pads 4 to 6.
   - **Soldering:** the holes stay open. At most 260 °C, 60 to 80 seconds above 217 °C, at most 2.5 °C per second while heating up, and at most three passes. No vapour-phase soldering.
   - **Cleaning:** none. No washing, no brushing, no alcohol, no ultrasonic bath. Ask for no-clean flux.
   - **Air:** no compressed air into the holes, no suction on them, and no quick vacuum-packing.
-- **Look up every order code again on the day you order.** Parts get discontinued: the first Rev D had a microphone that was no longer made. [parts_status.csv](../ecad/parts_status.csv) says what the shops showed on 28 December 2026, with the page for each code. The last column of the parts lists, "Also accepted", names replacements that fit.
-- **Buy the scarce parts first.** On 28 December 2026 Digi-Key had 2,875 vibration sensors and quoted about 31 weeks for more. It had 826 of the flash chips (`U3`, `U4`), with a limit per customer. Several capacitors and resistors were sold out there, but LCSC had them.
+- **Look up every order code again on the day you order.** Parts get discontinued: the first Rev D had a microphone that was no longer made. [parts_status.csv](../ecad/parts_status.csv) says what a shop and the maker showed for each code on 28 December 2026, and on which page. The last column of the parts lists, "Also accepted", names replacements that fit.
+- **Buy the scarce parts first.** On 28 December 2026 Digi-Key had 2,875 vibration sensors and quoted about 31 weeks for more. Several capacitors and resistors were sold out there, but LCSC had them. The flash chip (`U3`) was on sale in one shop only: [LCSC](https://www.lcsc.com/product-detail/C54438339.html) had 452.
+- **Read the flash chip's order code letter by letter.** GD5F8GM8**R**EYIGR runs on 1.8 V. With a **U** in that place it needs 3.3 V and does not work on this board. The same goes for the second choice of the diodes `D2` and `D3`: TPD1E05U06**DPY**R fits, with **DYA** in that place it is too large for the pads.
 - Look at one vibration sensor from below: it must have six pads. An early version has five, in other places, and will not work. Store the sensors dry and away from strong magnets.
-- In the maker's preview, compare pin 1 of every chip, both microphones, both switches and the light with the [assembly drawing](../ecad/voxcard_main/exports/voxcard_main_assembly_drawing.pdf). Makers count rotation differently. On the board, a dot, corner or triangle is printed at pin 1 of each chip and microphone. Two other parts differ: the antenna has its dot at the end that the radio line reaches, and the light (`D1`) has it between pins 2 and 3. Compare the dock with [its drawing](../ecad/voxdock/exports/voxdock_assembly_drawing.pdf) as well, above all the surge clamp `D1`: turned round, it shorts the 5 V.
+- In the maker's preview, compare pin 1 of every chip, both microphones, both switches, the light and the two small diodes (`D2`, `D3`) with the [assembly drawing](../ecad/voxcard_main/exports/voxcard_main_assembly_drawing.pdf). Makers count rotation differently. On the board, a dot, corner or triangle is printed at pin 1 of each chip and microphone. Two other parts differ: the antenna has its dot at the end that the radio line reaches, and the light (`D1`) has it between pins 2 and 3. At the diodes the printed frame is closed at the end of pin 1. Turned round, a diode pulls its line down, and the button or slider stops working. Compare the dock with [its drawing](../ecad/voxdock/exports/voxdock_assembly_drawing.pdf) as well, above all the surge clamp `D1`: turned round, it shorts the 5 V.
 - Order a few mode sliders (MSK12C02) early and measure one. The design allows 1.50 mm of height and 1.6 mm of travel, and both numbers come from a shop listing.
 
 ## 2. Print the case and buy the rest
@@ -75,8 +76,8 @@ For assembly, send the parts list and the placement file: card
 | `TP6` | GND | ground | |
 
 6. Connect a J-Link debug probe that works at 1.8 V through a Tag-Connect TC2030-CTX-NL cable (the one wired for Arm Cortex) and read the processor's ID.
-7. Load the [test program](../firmware/bringup/README.md) and read its report. It checks the power chip, both flash chips, both microphones, the vibration sensor, both lights and the record button. Test 5 has to end with `[OPEN]` here, because the motor is not soldered yet, and all others with `[PASS]`.
-8. Try the motor. Its wires are 15 mm long, but the way to the board is about 50 mm. So first lengthen both by 40 mm, with thin insulated wire (AWG 32) and shrink sleeves. Stick the motor's bare side onto a flash chip (`U3`) with double-sided tape, because the program also checks that the vibration sensor feels it. Save the motor's own tape for the case. Hold red on `M+` and blue on `M−` and run the program again. The motor should buzz for a good second. It takes [at most 50 mA](https://vybronics.hk/wp-content/uploads/datasheet-files/Vybronics-VCLP0820B004L-datasheet.pdf), so the limit of 100 mA can stay. Test 5 must now end with `[PASS]`. The report may say that `U7` finds no motor but `U6` feels one run. That is fine.
+7. Load the [test program](../firmware/bringup/README.md) and read its report. It checks the power chip, the flash chip, both microphones, the vibration sensor, both lights and the record button. Test 5 has to end with `[OPEN]` here, because the motor is not soldered yet, and all others with `[PASS]`.
+8. Try the motor. Its wires are 15 mm long, but the way to the board is about 50 mm. So first lengthen both by 40 mm, with thin insulated wire (AWG 32) and shrink sleeves. Stick the motor's bare side onto the flash chip (`U3`) with double-sided tape, because the program also checks that the vibration sensor feels it. Save the motor's own tape for the case. Hold red on `M+` and blue on `M−` and run the program again. The motor should buzz for a good second. It takes [at most 50 mA](https://vybronics.hk/wp-content/uploads/datasheet-files/Vybronics-VCLP0820B004L-datasheet.pdf), so the limit of 100 mA can stay. Test 5 must now end with `[PASS]`. The report may say that `U7` finds no motor but `U6` feels one run. That is fine.
 9. When everything passes, remove the resistor. The motor and the battery are soldered in section 4.
 
 ## 4. Put the card together
@@ -117,7 +118,7 @@ screws.
 | Measure | The design expects |
 |---|---|
 | Current while recording a meeting | 5 to 13 mA |
-| Current in sleep | about 9 µA plus the power chip |
+| Current in sleep | about 7 µA plus the power chip |
 | Supply ripple | a few mV, up to 50 mV in the battery-saving mode |
 | Motor start with a nearly empty battery (3.3 V) | the card does not restart. The motor takes at most 50 mA, and the power chip allows about 270 mA |
 | Speed of the 32 MHz crystal | less than 40 ppm too fast or too slow. Its setting in the [firmware plan](../firmware/ARCHITECTURE.md) is calculated |

@@ -12,7 +12,7 @@ NAND flash support the recordings need.
 | Signal | Pin | Use |
 |---|---|---|
 | `NAND_SCK`, `NAND_MOSI`, `NAND_MISO` | P0.08, P0.09, P0.10 | SPIM4, the fast SPI port, up to 32 MHz |
-| `NAND_CS0`, `NAND_CS1` | P0.11, P0.13 | select one of the two flash chips |
+| `NAND_CS0`, `NAND_CS1` | P0.11, P0.13 | select the flash chip `U3`, and the empty place for a second one, `U4` |
 | `PDM_CLK`, `PDM_DATA` | P0.07, P0.06 | sound from the microphones and the vibration sensor |
 | `CALL_SEL` | P0.19 | switch `U9`: low for a meeting, high for a phone call |
 | `MIC_PWR_EN` | P0.04 | high switches on the supply of the microphones, the vibration sensor and `U9` |
@@ -97,14 +97,16 @@ measure first.
 
 ## Storage
 
-Two Winbond W25N04KW chips of 512 MB each hold about 149 hours at 16 kbit/s. They are NAND flash: some blocks are bad
-from the factory and more go bad with use, so raw writing is not possible.
+One GigaDevice GD5F8GM8REYIG with 1 GB (`U3`). `U4` is a place for a second one and stays empty. It is NAND flash: some
+blocks are bad from the factory and more go bad with use, so raw writing is not possible.
 
-- Driver: Zephyr's [jedec,spi-nand](https://docs.zephyrproject.org/latest/build/dts/api/bindings/mtd/jedec%2Cspi-nand.html), which needs the chip's ID, sizes and timings from the Winbond datasheet.
-- Wear and bad blocks: Zephyr's Dhara layer, `zephyr,ftl-dhara`, one per chip.
-- Files on top of that, one per recording.
+- Driver: Zephyr's [jedec,spi-nand](https://docs.zephyrproject.org/latest/build/dts/api/bindings/mtd/jedec%2Cspi-nand.html), which needs the chip's ID, sizes and timings from the GigaDevice datasheet. They are in the [test program's board definition](bringup/boards/voxcard/voxcard_nrf5340_cpuapp.dts). It writes pages of 4 KB and erases blocks of 256 KB.
+- Start: the chip takes no command in the first 3 ms after its supply is up. So mark it `zephyr,deferred-init` and start it from the program.
+- Wear and bad blocks: Zephyr's Dhara layer, `zephyr,ftl-dhara`. It keeps a part of the chip for itself. By its own formulas, with its usual setting and as many bad blocks as the datasheet allows, 923 MB are left. That is about 128 hours at 16 kbit/s.
+- Files on top of that, one per recording. With pages of 4 KB the file system needs `CONFIG_FS_FATFS_MAX_SS=4096`.
 
-Whether this combination works with this chip and keeps up at 32 MHz has not been tried.
+Zephyr's driver has run against a simulated chip written from the datasheet, at 8 MHz. It has never run with a real one.
+The two layers above it have not been tried at all, and neither has 32 MHz.
 
 ## Getting recordings out
 
@@ -124,8 +126,9 @@ needs the button, and a light that cannot be switched off while recording.
 | Recording | everything it needs | button |
 | Docked | USB, charging | lifting the card |
 
-Sleep needs about 9 µA plus the power chip's own current by the datasheets. The flash has to be told to go into deep
-power-down: in plain standby the two chips take ten times as much.
+Sleep needs about 7 µA plus the power chip's own current by the datasheets. The flash has to be told to go into deep
+power-down (B9h), which Zephyr's driver does not do. In plain standby it takes 10 µA instead of 2, and up to 60. It wakes
+up with ABh, or with the FFh that the driver sends first.
 
 ## Order of work
 

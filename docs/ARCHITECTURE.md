@@ -31,7 +31,7 @@ flowchart LR
     MIC -- sound --> CPU
     VIB -- voice of the caller --> CPU
     SLIDE[Mode slider] --> CPU
-    CPU <-- recordings --> FLASH[2 flash chips, 1 GB]
+    CPU <-- recordings --> FLASH[Flash chip, 1 GB]
     CPU --> ANT[Bluetooth antenna]
     HAP --> MOT[Vibration motor]
   end
@@ -62,6 +62,7 @@ would push current into the motor driver. To switch everything off, use the powe
 | Choice | Reason |
 |---|---|
 | Flash on ordinary SPI | The processor's fast flash port only runs another kind of flash (NOR). Ordinary SPI at 32 MHz is still far faster than USB can take the recordings |
+| One flash chip, GD5F8GM8REYIG, and an empty place for a second (`U4`) | The maker of the two chips used before advises against them for new designs. The new one holds as much as both and costs about half. The empty place is there for more storage, or for a pair of smaller chips if this one cannot be bought |
 | Vibration sensor SDV01-003 | Made for picking up a voice through a solid body, and connected like a microphone. By [calculation](VERIFICATION_REPORT.md#9-phone-calls) it needs a twentieth of the movement that the motion sensor used before it needs. Whether it picks up a call through a phone's back **has not been tried** |
 | Microphones SPK0641HT4H-1 | They run at the clock of meetings, 1.28 MHz, and also at 768 kHz, the only one for which the vibration sensor's datasheet gives figures. So one clock can serve both in a phone call, if the processor can record at 768 kHz |
 | A switch in the sound clock (`U9`) | One data wire carries two channels. In a phone call the left one takes your own voice and the right one the caller, so a transcript can tell who said what |

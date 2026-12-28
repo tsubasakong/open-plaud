@@ -62,7 +62,7 @@ test: you have one minute to press the record button.
 |---|---|---|
 | 0 crystals | both crystals of the processor run | that they run at exactly the right speed |
 | 1 power chip | it answers, charging is off, its voltages and the battery sensor are plausible | that 1.8 V and 3.0 V are right. The chip cannot measure them, so use TP2 and TP3 |
-| 2 flash chips | both give the right ID | that they store data |
+| 2 flash chip | it gives the right ID | that it stores data |
 | 3 microphones | both deliver sound, and not the same sound | that they sound good |
 | 4 vibration sensor | it delivers a signal of its own once `U9` is set to a phone call | that it feels movement. That comes out in test 5 |
 | 5 motor and lights | the driver chips accept the commands, and the vibration sensor feels the motor run | that a light came on, or that the sensor can pick up a phone call |

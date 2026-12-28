@@ -3456,7 +3456,7 @@
 			)
 		)
 	)
-	(symbol "W25N04KWZEIR"
+	(symbol "GD5F8GM8REYIG"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -3468,7 +3468,7 @@
 				)
 			)
 		)
-		(property "Value" "W25N04KWZEIR"
+		(property "Value" "GD5F8GM8REYIG"
 			(at -11.43 -11.43 0)
 			(effects
 				(font
@@ -3485,7 +3485,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.winbond.com/hq/product/code-storage-flash-memory/qspi-nand-flash/?partNo=W25N04KW"
+		(property "Datasheet" "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -3494,7 +3494,7 @@
 				)
 			)
 		)
-		(property "Description" "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm"
+		(property "Description" "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -3503,7 +3503,7 @@
 				)
 			)
 		)
-		(symbol "W25N04KWZEIR_0_1"
+		(symbol "GD5F8GM8REYIG_0_1"
 			(rectangle
 				(start -11.43 7.62)
 				(end 11.43 -10.16)
@@ -3516,7 +3516,7 @@
 				)
 			)
 		)
-		(symbol "W25N04KWZEIR_1_1"
+		(symbol "GD5F8GM8REYIG_1_1"
 			(pin input line
 				(at -13.97 5.08 0)
 				(length 2.54)

@@ -7,7 +7,8 @@ Rev D fixes every hardware point of that review. **It has not been built.** Ever
 computer only, and there is still no product firmware.
 
 On 28 December 2026 some parts were changed once more: first the [vibration sensor](#changed-again-the-vibration-sensor),
-then the [microphones and seven others](#changed-again-the-microphones-and-seven-other-parts).
+then the [microphones and seven others](#changed-again-the-microphones-and-seven-other-parts), and last the
+[flash memory](#changed-again-the-flash-memory).
 
 ## The twelve must-fix points
 
@@ -67,6 +68,7 @@ These were found while drawing Rev D and are not in the review. All are fixed.
 |---|---|---|---|
 | Phone-call vibration sensor | ST LIS25BA | Goertek SDV01-003 | The old one is being discontinued. Rev D first used ST's LSM6DSV16X: see the next section |
 | Microphones | ST MP34DT06J | Syntiant SPK0641HT4H-1 | The old one is discontinued: see [below](#changed-again-the-microphones-and-seven-other-parts) |
+| Flash memory | two Winbond W25N04KW | one GigaDevice GD5F8GM8REYIG | Its maker no longer wants the old one in new designs: see [below](#changed-again-the-flash-memory) |
 | Dock's current limiter | Diodes AP2552W6-7 | TI TPS2552DBVR | Its maker no longer wants the old one in new designs |
 | Record button | Alps SKRPABE010 | Panasonic EVQP7J01P | The old one is pressed from above, not from the side |
 | Mode slider | Alps SSSA212000 | Shou Han MSK12C02 | The old one was not on sale anywhere I looked |
@@ -89,7 +91,7 @@ have drowned nearly every phone call. It was replaced before any board was order
 | Chance that a caller can be understood, [estimated](VERIFICATION_REPORT.md#9-phone-calls) | at most 3 % at the usual call volume, 1 to 9 % when loud | 68 to 84 % and 91 to 96 % |
 | Connected | on its own SPI port, five wires | on the microphones' data wire. A new switch (`U9`) gives the clock either to the right microphone or to the sensor |
 | Recorded in a phone call | the caller only | the caller, and your own voice through the left microphone |
-| Current in sleep | about 12 µA | about 9 µA. The sensor's supply is switched off |
+| Current in sleep | about 12 µA | about 9 µA, because the sensor's supply is switched off. The [new flash chip](#changed-again-the-flash-memory) has brought it to about 7 µA |
 | Place | next to the motor driver | between two of the pillars, over the edge of the steel ring |
 | Case | | a hollow in the lid above the sensor, a seal on its vent hole, and a shim of glass-epoxy |
 
@@ -141,6 +143,58 @@ corrected since:
 - The dock's order files told the factory to fit the four spring pins. Those have to be soldered by hand, while the cradle holds them straight.
 - The gate's own checks did not notice sixteen planted faults, for example a wrong chip on the parts list. They do now.
 
+## Changed again: the flash memory
+
+The two flash chips came from Winbond, and
+[its own page](https://www.winbond.com/hq/product/code-storage-flash/qspi-nand/w25n-kw/) calls them "Not Recommended for
+New Designs". The gate had let them pass: for these chips the record of parts only held what the shop says, and Digi-Key
+still called them active.
+
+| | Before | Now |
+|---|---|---|
+| Chip | two Winbond W25N04KWZEIR (`U3`, `U4`) | one GigaDevice GD5F8GM8REYIGR (`U3`). `U4` stays empty |
+| What its maker says | "Not Recommended for New Designs" | ["MP"](https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re), mass production |
+| Storage | 1 GB | 1 GB |
+| Price per card on 28 December 2026, bought singly | 68.80 dollars | 37.25 dollars |
+| Current in sleep | 4 µA | 2 µA. That is the usual value, its maker gives no upper limit |
+| Board | | the same tracks, holes and pads. Only the parts list and the placement file are shorter |
+
+What the new chip brings with it:
+
+- **One shop.** Only LCSC had it, 452 pieces on 28 December 2026. Its maker does not say how long it will be made, and its datasheet is from September 2025. So buy it together with the first boards.
+- **A twin that does not work here.** GD5F8GM8**U**EYIGR is the same chip for 3.3 V. The gate now checks the whole order code.
+- **Other firmware settings.** It has larger pages and blocks and needs 3 ms after its supply is up. The [firmware plan](../firmware/ARCHITECTURE.md#storage) lists them.
+
+**If it cannot be bought,** two Micron MT29F4G01ABBFDWB-IT:F in `U3` and `U4` give the same storage for about 45 dollars.
+They have no metal pad under the middle, but the board's stencil puts solder there. So its openings in the middle of `U3`
+and `U4` have to be closed first. In sleep the two take about 30 µA instead of 2.
+
+**Room for 128 hours, not 149.** The first Rev D promised 149 hours. That was the raw size of the chips. The software that
+spreads the wear and replaces bad blocks keeps a part for itself. By its own formulas about 128 hours are left, with the
+old chips as well as with the new one.
+
+## Changed again: one capacitor and a second choice for two diodes
+
+The flash chip had shown that a shop's word is not enough. So the makers' own pages were looked up for every order code in
+use. Many print no status, and two parts have no page. Two entries on the card's parts list needed a change:
+
+| Part | Before | Now | Why |
+|---|---|---|---|
+| Capacitor at the processor's USB supply (`C18`) | Samsung CL10A475KO8NNNC, 16 V | Murata GRM188R61E475KE11D, 25 V. Second choice: Samsung CL10A475KA8NQNC, 25 V | Samsung [advises against](https://product.samsungsem.com/mlcc/CL10A475KO8NNN.do) the old one in new designs |
+| Protection diodes of the record button and the mode slider (`D2`, `D3`) | Nexperia PESD5V0U1UL, no second choice | the same. Second choice: Texas Instruments TPD1E05U06DPYR | An export restriction on Nexperia's factory in China [affects its supply](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8893/CN-202602002F.pdf). Its list of discontinued parts of June 2026 could not be read, but on 28 December its page still called this order code active |
+
+The board has the same tracks, holes and pads as before. The Texas Instruments diode is as large as the other and at most
+0.45 mm tall. It works in one direction as well, with the line on pin 1 and ground on pin 2, and
+[its datasheet](https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf) allows 5.5 V on the line. The order code matters: with
+DYA instead of **DPY** it is a larger part that does not fit the pads. The gate now refuses any other diode there.
+
+**The makers' word is now on record.** [parts_status.csv](../ecad/parts_status.csv) holds it beside the shop's, with the page
+and the day. Of the 60 order codes in use, the makers call 32 in production, and one has a new number. The battery is made to
+order. For the other 26 only a shop says that they are still made, among them the processor, the microphones and the vibration
+sensor: 24 are listed by their maker without a status, and two have no page. The gate now
+refuses a part whose maker advises against it or is ending it, even if a shop still calls it active. That is how the flash
+chips and the capacitor had got through.
+
 ## Rev C numbers that should no longer be quoted
 
 | Published for Rev C | What holds |
@@ -149,7 +203,7 @@ corrected since:
 | 28.47 °C while charging | Rev C: 33 to 36 °C in a 25 °C room. Rev D: 37 °C with its metal case |
 | Bending safety factor 11.97 | It was not a bending test. Rev D springs back fully from at least 122 N |
 | Microphone supply rejects noise by 98 dB at 1 MHz | The regulator's maker lists about 45 dB |
-| Under 3 µA in sleep | About 9 µA in Rev D, plus the power chip's own current |
+| Under 3 µA in sleep | About 7 µA in Rev D, plus the power chip's own current |
 | 400 mAh battery, about 33 h | About 210 mAh, 15 to 37 h |
 | 500 mA charging in 1.1 h | At most 210 mA, so well over an hour |
 | "High-speed" USB | Full speed, 12 Mbit/s |
@@ -161,7 +215,7 @@ corrected since:
 - **No KiCad check is switched off.** The ones KiCad ships switched off are on.
 - **FreeRouting is no longer used.** The sensitive parts are placed and routed by hand-written rules and the rest by a small router in [autoroute.py](../ecad/revd/autoroute.py).
 - **The case is built from the board file.** Hole positions and part heights are read from KiCad, not typed in twice.
-- **The checks are tested.** [check_rev_d.py](../scripts/check_rev_d.py) plants 82 deliberate faults, about twenty of them real mistakes from Rev C or the first Rev D, and [fit_check.py](../mcad/fit_check.py) plants 11 more. If a check misses its fault, the gate fails.
+- **The checks are tested.** [check_rev_d.py](../scripts/check_rev_d.py) plants 90 deliberate faults, about twenty of them real mistakes from Rev C or the first Rev D, and [fit_check.py](../mcad/fit_check.py) plants 11 more. If a check misses its fault, the gate fails.
 
 ## Still weak
 
@@ -171,6 +225,6 @@ corrected since:
 - **Half of the antenna's best performance is lost.** The simulation puts 35 % of the radio power outside the card, against 72 % on the maker's own test board. The case is not to blame: the bare board gives the same 35 %. A card with a metal corner like Rev C's gives less than 1 %.
 - **Charging needs a cool room.** At 210 mA in the dock the battery warms by 11 °C, so above a room temperature of about 34 °C firmware must charge more slowly.
 - **The first cards must charge slowly.** Their printed case does not spread the heat. At 210 mA one spot would get 35 °C warmer than the room, at 90 mA 17 °C.
-- **Some parts are hard to get.** On 28 December 2026 Digi-Key had 826 of the flash chips, with a limit per customer, and 2,875 vibration sensors, which cannot be returned. Several capacitors and resistors were sold out there, but not at LCSC.
+- **Some parts are hard to get.** On 28 December 2026 only one shop had the flash chip, 452 pieces. Digi-Key had 2,875 vibration sensors, which cannot be returned. Several capacitors and resistors were sold out there, but not at LCSC.
 - **The mode slider's size comes from a shop listing,** not from a maker's drawing. Measure one before ordering metal cases.
 - **One dock magnet sits under a phone's magnet ring, and the motor beside it.** The motor's maker advises against magnets nearby. Check on a prototype that none of them disturbs another.

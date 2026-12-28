@@ -80,7 +80,7 @@ CARD = [
     Look(r"Main_PCB_6L_FR4", "Circuit board", "6 layers, 37 x 48 x 0.80 mm", "All parts are on this side. The dock contacts are underneath.", 12),
     Look(r"U1_nRF5340", "Processor and Bluetooth", "Nordic nRF5340", "Runs from 1.8 V.", 12),
     Look(r"U2_nPM1300", "Power and charging", "Nordic nPM1300", "Charges the battery, makes 1.8 V and 3.0 V, reads the record button.", 12),
-    Look(r"U[34]_W25N04KW", "Flash memory (2)", "Winbond W25N04KW", "512 MB each, about 149 hours of recordings together.", 12),
+    Look(r"U3_GD5F8GM8", "Flash memory", "GigaDevice GD5F8GM8REYIG", "1 GB, room for about 128 hours of recordings.", 12),
     Look(r"MK\d_SPK0641HT4H", "Microphones (2)", "Syntiant SPK0641HT4H-1", "Sound comes in from above, 34 mm apart.", 12),
     Look(r"Sensor_Vent_Seal", "Sensor seal", "Thin polyester tape", "Closes the vibration sensor's vent hole. Only after soldering.", 16),
     Look(r"U6_SDV01_003", "Vibration sensor", "Goertek SDV01-003", "Meant to pick up phone calls through the phone's back. Calculated, but not tried yet.", 12),

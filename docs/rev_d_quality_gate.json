@@ -17,7 +17,7 @@
       "docs/rev_d_fit_check.json",
       "scripts/check_rev_d.py"
     ],
-    "sha256": "35aebe97e9836138c77e8f0ccec256316b967f888368e9a0ea1e2d2f7b65500b"
+    "sha256": "50fc45ee911c7a93b8a035ee4f807fe9f5bd3e28ddc03e8a19747f2d70338044"
   },
   "checks": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "check": "Flash on ordinary SPI",
-      "source": "Winbond W25N04KW: 1 /CS, 2 DO, 3 /WP, 4 GND, 5 DI, 6 CLK, 7 /HOLD, 8 VCC. The nRF5340's QSPI block only runs NOR flash",
+      "source": "GigaDevice GD5F8GM8 datasheet Rev 1.0: 1 /CS, 2 SO, 3 /WP, 4 VSS, 5 SI, 6 SCLK, 7 /HOLD, 8 VCC. R in the order code means 1.8 V, U means 3.3 V. U4 stays empty, but is wired for a second chip. The nRF5340's QSPI block only runs NOR flash",
       "problems": []
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "check": "Static-discharge parts",
-      "source": "every line a finger can reach needs a clamp: Nexperia PESD5V0U1UL, pin 2 anode to ground",
+      "source": "every line a finger can reach needs a one-way clamp, 1.0x0.6 mm, with pin 1 on the line and pin 2 on ground. Nexperia PESD5V0U1UL: 1 cathode, 2 anode. TI TPD1E05U06, SLVSBO7O: 1 line, 2 ground; DPY is the size that fits, DYA is 1.6x0.8 mm",
       "problems": []
     },
     {
@@ -102,7 +102,7 @@
     },
     {
       "check": "Heights declared for the case",
-      "source": "tallest body in each maker's drawing, mm",
+      "source": "tallest body in each maker's drawing, mm. Places that stay empty do not count",
       "problems": []
     },
     {
@@ -112,7 +112,7 @@
     },
     {
       "check": "Parts can be ordered",
-      "source": "ecad/parts_status.csv: what the distributor or the maker says about each order code and each second source, with the page and the day. The first four were found discontinued or not sold during the Rev C review",
+      "source": "ecad/parts_status.csv: what a distributor and the maker say about each order code and each second source, with both pages and the day. The first four were found discontinued or not sold during the Rev C review",
       "problems": []
     },
     {
@@ -239,6 +239,11 @@
     },
     {
       "fault": "/HOLD left floating",
+      "check": "Flash on ordinary SPI",
+      "caught": true
+    },
+    {
+      "fault": "3.3 V version of the flash chip, one letter apart in the order code",
       "check": "Flash on ordinary SPI",
       "caught": true
     },
@@ -408,6 +413,16 @@
       "caught": true
     },
     {
+      "fault": "two-way clamp on the slider",
+      "check": "Static-discharge parts",
+      "caught": true
+    },
+    {
+      "fault": "a second choice for the clamps in a package that does not fit",
+      "check": "Static-discharge parts",
+      "caught": true
+    },
+    {
       "fault": "SWDIO and SWCLK crossed",
       "check": "Programming contacts",
       "caught": true
@@ -468,7 +483,32 @@
       "caught": true
     },
     {
+      "fault": "flash chip its maker advises against for new designs, as in the first Rev D",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
       "fault": "a part that nobody has looked up",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "a chip that shops still call active although its maker advises against it, as in the first Rev D",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "a second source whose maker is ending it",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "a part whose maker nobody has looked up",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "a maker's word without the page it is from",
       "check": "Parts can be ordered",
       "caught": true
     },
@@ -637,6 +677,7 @@
     "No board has been built. Radio range, battery life, sound quality and charging are unmeasured.",
     "Whether the vibration sensor picks up a phone call well enough is calculated, not measured.",
     "The slide switch's height comes from a distributor listing, not a drawing.",
-    "There is no product firmware. The test program in firmware/bringup has never run on a board."
+    "There is no product firmware. The test program in firmware/bringup has never run on a board.",
+    "For 26 of the 60 order codes only a shop says that they are still made. Their makers print no status, or nothing of theirs could be read."
   ]
 }

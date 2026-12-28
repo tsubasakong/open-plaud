@@ -7,7 +7,7 @@
       "sim/spice/i2c_rise.cir",
       "sim/spice/run.py"
     ],
-    "sha256": "e87370a1449835a1d255ec1e77676b75df9dd2c6d3fe9337235b253278d0d4da"
+    "sha256": "6cab3b4a309511355130e694ebc3c21eea91179d6def746e8e52f1e18692fe71"
   },
   "results": {
     "1.8 V ripple, mV": 1.4,

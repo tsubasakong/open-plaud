@@ -130,9 +130,9 @@ def main() -> Circuit:
     two("R6", "R1K", 288, 104, "SLIDE_COM", "SW_MODE")
 
     # ---- Storage ---------------------------------------------------------------------------------
-    for ref, y, cs, cap, pull in (("U3", 146, "NAND_CS0", "C31", "R9"), ("U4", 166, "NAND_CS1", "C32", "R11")):
-        add(ref, "W25N04KW", 58, y, {"1": cs, "6": "NAND_SCK", "5": "NAND_MOSI", "2": "NAND_MISO",
-                                     "3": "NAND_HOLD_WP", "7": "NAND_HOLD_WP", "8": V18, "4": GND, "9": GND})
+    for ref, part, y, cs, cap, pull in (("U3", "GD5F8GM8", 146, "NAND_CS0", "C31", "R9"), ("U4", "NAND_DNP", 166, "NAND_CS1", "C32", "R11")):
+        add(ref, part, 58, y, {"1": cs, "6": "NAND_SCK", "5": "NAND_MOSI", "2": "NAND_MISO",
+                               "3": "NAND_HOLD_WP", "7": "NAND_HOLD_WP", "8": V18, "4": GND, "9": GND})
         two(cap, "C100N", 82, y, V18)
         two(pull, "R100K", 90, y, V18, cs)
     two("R12", "R10K", 98, 146, V18, "NAND_HOLD_WP", "single-line SPI: both pins held high")

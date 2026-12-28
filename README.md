@@ -37,7 +37,7 @@ Nothing below has been measured. How far to trust each number is in the
 | Size of the card | 85.6 × 54 × 3.4 mm |
 | Battery | about 210 mAh, a custom cell |
 | Recording time | 15 to 37 hours |
-| Storage | 1 GB, about 149 hours |
+| Storage | 1 GB, room for about 128 hours |
 | Radio power that leaves the card | 35 %, against 72 % on the antenna maker's own test board |
 | Chance that a caller can be understood in a phone call | rough estimate for a quiet place: 68 to 84 % at the usual call volume, 21 to 46 % when the phone is set quiet |
 | Warmest spot while charging | 12 °C above the room with the metal case. The printed case of the first cards does not spread the heat, so they have to charge more slowly |
@@ -52,8 +52,8 @@ had the type "passive", which KiCad never objects to, and the schematic was gene
 Rev D fixes [all of that](docs/REV_D_CHANGES.md) and changes how the design is checked:
 
 - Facts from the makers' datasheets are kept apart from the design and compared with the finished files.
-- Every check is tested with a planted fault: 93 in all, and all are caught.
-- Every order code is on [a list](ecad/parts_status.csv) with its status and the day somebody looked it up. A discontinued part stops the design from passing. That rule is new: the first Rev D still had microphones that were no longer made.
+- Every check is tested with a planted fault: 101 in all, and all are caught.
+- Every order code is on [a list](ecad/parts_status.csv) with what a shop and the maker say about it, and the day somebody looked. A part that is discontinued, or that its maker advises against, stops the design from passing. That rule is new: the first Rev D still had microphones that were no longer made.
 - The case is built from the board file, so holes and heights cannot drift apart.
 - Every saved result carries a checksum of the files it came from. The release script refuses old results, and packs nothing unless [the gate](docs/rev_d_quality_gate.json) says `"passed": true`.
 

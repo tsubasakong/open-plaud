@@ -108,13 +108,13 @@ def npm1300() -> list:
               "https://docs.nordicsemi.com/bundle/ps_npm1300", "Li-ion charger and dual buck power management IC, QFN-32")
 
 
-def w25n04kw() -> list:
+def gd5f8gm8() -> list:
     left = [("1", "~{CS}", "input"), ("6", "CLK", "input"), ("5", "DI/IO0", "bidirectional"),
             ("2", "DO/IO1", "tri_state"), ("3", "~{WP}/IO2", "bidirectional"), ("7", "~{HOLD}/IO3", "bidirectional")]
     right = [("8", "VCC", "power_in"), GAP, GAP, GAP, ("4", "GND", "power_in"), ("9", "EP", "passive")]
-    return ic("W25N04KWZEIR", "U", left, right, 22.86, "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm",
-              "https://www.winbond.com/hq/product/code-storage-flash-memory/qspi-nand-flash/?partNo=W25N04KW",
-              "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+    return ic("GD5F8GM8REYIG", "U", left, right, 22.86, "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm",
+              "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re",
+              "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
 
 
 def spk0641() -> list:
@@ -231,7 +231,7 @@ def build() -> Tuple[Dict[str, list], Dict[str, list]]:
     }
     MAIN.update(copy.deepcopy(shared))
     MAIN.update({
-        "NRF": nrf5340(), "PMIC": npm1300(), "NAND": w25n04kw(), "MIC": spk0641(), "VIB": sdv01(), "CLKSW": lvc1g3157(), "ANT": antenna(),
+        "NRF": nrf5340(), "PMIC": npm1300(), "NAND": gd5f8gm8(), "MIC": spk0641(), "VIB": sdv01(), "CLKSW": lvc1g3157(), "ANT": antenna(),
         "J_CARD": card_contacts(), "J_BATT": battery_pads(), "SW_PUSH": from_kicad("Switch", "SW_Push"),
         "SW_SLIDE": sw_spdt_shielded(), "LDO": from_kicad("Regulator_Linear", "TPS7A20xxxDQN", "TPS7A2018PDQN"),
         "HAPTIC": drv2605(), "ESD_USB": from_kicad("Power_Protection", "USBLC6-2P6"),
