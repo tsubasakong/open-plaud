@@ -1,0 +1,118 @@
+{
+  "revision": "D",
+  "made_from": {
+    "files": [
+      "ecad/voxcard_main/voxcard_main_bom.csv",
+      "sim/phone_call/pickup.py"
+    ],
+    "sha256": "8bb9a4b2aaec12c340776091e004118b39a9939c55f73e8abcd63420a19864ad"
+  },
+  "results": {
+    "index needed": 0.33,
+    "loudness at the ear, dB SPL": {
+      "quiet": [
+        65,
+        75
+      ],
+      "usual": [
+        74,
+        84
+      ],
+      "loud": [
+        80,
+        90
+      ]
+    },
+    "movement needed, mg": {
+      "Goertek SDV01-003": 0.17,
+      "ST LSM6DSV16X, used until 28 December 2026": 3.59
+    },
+    "movement delivered, mg, at 10, 50 and 90 % of the draws": {
+      "quiet, closed earpiece": [
+        0.03,
+        0.09,
+        0.29
+      ],
+      "quiet, open earpiece": [
+        0.04,
+        0.16,
+        0.74
+      ],
+      "usual, closed earpiece": [
+        0.09,
+        0.25,
+        0.81
+      ],
+      "usual, open earpiece": [
+        0.13,
+        0.45,
+        2.09
+      ],
+      "loud, closed earpiece": [
+        0.17,
+        0.5,
+        1.62
+      ],
+      "loud, open earpiece": [
+        0.25,
+        0.89,
+        4.17
+      ]
+    },
+    "share of the draws in which the call can be understood": {
+      "Goertek SDV01-003": {
+        "quiet, closed earpiece": 0.21,
+        "quiet, open earpiece": 0.46,
+        "usual, closed earpiece": 0.68,
+        "usual, open earpiece": 0.84,
+        "loud, closed earpiece": 0.91,
+        "loud, open earpiece": 0.96
+      },
+      "ST LSM6DSV16X, used until 28 December 2026": {
+        "quiet, closed earpiece": 0.0,
+        "quiet, open earpiece": 0.0,
+        "usual, closed earpiece": 0.0,
+        "usual, open earpiece": 0.03,
+        "loud, closed earpiece": 0.01,
+        "loud, open earpiece": 0.09
+      }
+    },
+    "if something is worse": {
+      "clock of 1.28 MHz, and the weaker output gets lost in the rounding to 16 bits": {
+        "movement needed, mg": 0.27,
+        "quiet, closed earpiece": 0.08,
+        "quiet, open earpiece": 0.29,
+        "usual, closed earpiece": 0.45,
+        "usual, open earpiece": 0.68,
+        "loud, closed earpiece": 0.77,
+        "loud, open earpiece": 0.89
+      },
+      "twice the noise": {
+        "movement needed, mg": 0.34,
+        "quiet, closed earpiece": 0.05,
+        "quiet, open earpiece": 0.22,
+        "usual, closed earpiece": 0.35,
+        "usual, open earpiece": 0.59,
+        "loud, closed earpiece": 0.68,
+        "loud, open earpiece": 0.84
+      },
+      "a loud street, 75 dB": {
+        "movement needed, mg": 0.39,
+        "quiet, closed earpiece": 0.03,
+        "quiet, open earpiece": 0.19,
+        "usual, closed earpiece": 0.29,
+        "usual, open earpiece": 0.54,
+        "loud, closed earpiece": 0.61,
+        "loud, open earpiece": 0.8
+      }
+    }
+  },
+  "tests": {
+    "the card carries the sensor calculated here (SDV01-003)": true,
+    "importance of all bands adds up to 1 (1.0000)": true,
+    "speech at normal effort has 62.35 dB, as in the standard (62.35)": true,
+    "the measured ears are close to the standard's artificial one (-0.9 and +2.4 dB)": true,
+    "the new sensor's noise table fits its 77 dB(A) (76.2)": true,
+    "a phone shaking as one piece agrees with a measured one (27 mg, measured 26)": true
+  }
+}

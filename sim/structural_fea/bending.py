@@ -8,12 +8,14 @@
     uv run sim/structural_fea/bending.py
 
   1  bent over two bars 75 mm apart, 100 N in the middle (the usual three-point bending test)
-  2  a thumb pressing 50 N on a 10 mm spot of the lid over the middle of the battery, card lying on a table
+  2  a thumb pressing 50 N on a 10 mm spot of the lid, card lying on a table: over the middle of the battery, and over
+     the vibration sensor
   3  the dock's four spring pins pushing the board up, with and without the silicone support pad
 
 The lid is held by six screws, and between them it can slide on the walls but not lift or sink. How much that sliding
 matters is unknown until a card is built, so cases 1 and 2 are run both ways: free to slide, and as if glued.
-Battery, circuit board and foam are left out of cases 1 and 2, so the real card is a little stiffer.
+Battery, circuit board and foam are left out of cases 1 and 2, so the real card is a little stiffer. The lid's shallow
+hollows are left out too. The one over the vibration sensor is so small that it adds about 0.001 mm.
 """
 from __future__ import annotations
 
@@ -134,16 +136,19 @@ def bend(step: float, slide: bool, keep: Dict) -> Dict:
     return {"bends, mm": round(float(-u[mid, 2].mean()), 2), "stress in aluminium, N/mm2": round(al), "stress in plastic, N/mm2": round(pl, 1), "stays elastic up to, N": round(100 * min(YIELD["aluminium"] / al, YIELD["plastic"] / max(pl, 1e-9)))}
 
 
-def thumb(step: float, slide: bool) -> Dict:
-    m = Mesh(step, (g.ALU, g.PLASTIC), slide)
+THUMB = {"battery": (c.BAT_X, c.BAT_Y, c.TRAY_TOP - c.LID_PAD - c.FLOOR - c.BAT_T), "vibration sensor": (c.VIB.x, c.VIB.y, c.HEADROOM + c.HOLLOW - c.VIB.height - c.SEAL_T)}
+
+
+def thumb(step: float, slide: bool, on: str) -> Dict:
+    x, y, room = THUMB[on]
+    m = Mesh(step, (g.ALU, g.PLASTIC), slide, extra_x=[x] if on != "battery" else (), extra_y=[y] if on != "battery" else ())
     X, Y, H = m.xyz.T
-    spot = m.pick((np.hypot(X - c.BAT_X, Y - c.BAT_Y) < 5.0) & (H > c.CARD_THK - 1e-6))
+    spot = m.pick((np.hypot(X - x, Y - y) < 5.0) & (H > c.CARD_THK - 1e-6))
     u, s = m.solve([(m.pick(H < 1e-6), 1, 3)], (spot, -50.0))
-    under = m.pick((np.hypot(X - c.BAT_X, Y - c.BAT_Y) < 1.5) & (H > 2.5))
-    down = float(-u[under, 2].max())
-    room = c.TRAY_TOP - c.LID_PAD - c.FLOOR - c.BAT_T
+    under = m.pick((np.hypot(X - x, Y - y) < 1.5) & (H > 2.5))
+    down = float(-u[under, 2].min())
     al = m.peak(s, g.ALU, H > 2.5)
-    return {"lid moves down, mm": round(down, 2), "room above the battery, mm": round(room, 2), "touches the battery at, N": round(50 * room / down), "stress in lid, N/mm2": round(al)}
+    return {"lid moves down, mm": round(down, 3), f"room above the {on}, mm": round(room, 2), f"touches the {on} at, N": round(50 * room / down), "stress in lid, N/mm2": round(al)}
 
 
 def pins(step: float, pad: bool) -> Dict:
@@ -193,11 +198,12 @@ def main() -> None:
     a = ap.parse_args()
     keep: Dict = {}
     jobs = {"bending, lid slides": lambda: bend(1.0, True, keep), "bending, lid as if glued": lambda: bend(1.0, False, {}), "bending, lid slides, coarser mesh": lambda: bend(1.6, True, {}),
-            "thumb press, lid slides": lambda: thumb(1.0, True), "thumb press, lid as if glued": lambda: thumb(1.0, False), "dock pins, with support pad": lambda: pins(0.8, True), "dock pins, no support pad": lambda: pins(0.8, False)}
+            "thumb press, lid slides": lambda: thumb(1.0, True, "battery"), "thumb press, lid as if glued": lambda: thumb(1.0, False, "battery"),
+            "thumb press on the vibration sensor, lid slides": lambda: thumb(1.0, True, "vibration sensor"), "thumb press on the vibration sensor, lid as if glued": lambda: thumb(1.0, False, "vibration sensor"), "dock pins, with support pad": lambda: pins(0.8, True), "dock pins, no support pad": lambda: pins(0.8, False)}
     with ThreadPoolExecutor(3) as pool:
         res = dict(zip(jobs, pool.map(lambda f: f(), jobs.values())))
     for k, r in res.items():
-        print(f"{k:36s} " + "; ".join(f"{n} {v}" for n, v in r.items()))
+        print(f"{k:46s} " + "; ".join(f"{n} {v}" for n, v in r.items()))
     if not a.no_write:
         (HERE / "exports").mkdir(exist_ok=True)
         picture(*keep["mesh"], HERE / "exports/voxcard_static_bending_contour.png")

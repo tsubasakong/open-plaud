@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "voxdock.kicad_sch")
-		(date "2026-12-26T09:06:50")
+		(date "2026-12-28T11:32:04")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -12,7 +12,7 @@
 				(title "VoxDock")
 				(company "VoxCard open hardware")
 				(rev "D")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "voxdock.kicad_sch")
 				(comment
 					(number "1")
@@ -130,19 +130,19 @@
 			(ref "C2")
 			(value "1uF 25V")
 			(footprint "VoxDock:C_0603_1608Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E105KA12D")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71E105KA64D")
 			(description "1 uF 25 V X7R 0603")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM188R71E105KA12D")
+					(name "MPN") "GCM188R71E105KA64D")
 				(field
 					(name "MaxHeight") "1")
 				(field
 					(name "Footprint") "VoxDock:C_0603_1608Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E105KA12D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71E105KA64D")
 				(field
 					(name "Description") "1 uF 25 V X7R 0603")
 			)
@@ -157,7 +157,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM188R71E105KA12D")
+				(value "GCM188R71E105KA64D")
 			)
 			(property
 				(name "MaxHeight")
@@ -202,19 +202,19 @@
 			(ref "D1")
 			(value "SMBJ5.0A")
 			(footprint "VoxDock:D_SMB")
-			(datasheet "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj")
+			(datasheet "https://www.st.com/resource/en/datasheet/cd00001366.pdf")
 			(description "VBUS surge clamp")
 			(fields
 				(field
-					(name "Manufacturer") "Littelfuse")
+					(name "Manufacturer") "STMicroelectronics")
 				(field
-					(name "MPN") "SMBJ5.0A")
+					(name "MPN") "SMBJ5.0A-TR")
 				(field
-					(name "MaxHeight") "2.44")
+					(name "MaxHeight") "2.65")
 				(field
 					(name "Footprint") "VoxDock:D_SMB")
 				(field
-					(name "Datasheet") "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj")
+					(name "Datasheet") "https://www.st.com/resource/en/datasheet/cd00001366.pdf")
 				(field
 					(name "Description") "VBUS surge clamp")
 			)
@@ -225,15 +225,15 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Littelfuse")
+				(value "STMicroelectronics")
 			)
 			(property
 				(name "MPN")
-				(value "SMBJ5.0A")
+				(value "SMBJ5.0A-TR")
 			)
 			(property
 				(name "MaxHeight")
-				(value "2.44")
+				(value "2.65")
 			)
 			(property
 				(name "Sheetname")
@@ -1631,36 +1631,36 @@
 		)
 		(comp
 			(ref "U2")
-			(value "AP2552W6-7")
+			(value "TPS2552DBV")
 			(footprint "VoxDock:SOT-23-6")
-			(datasheet "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tps2553.pdf")
 			(description "Current-limited USB power switch")
 			(fields
 				(field
-					(name "Manufacturer") "Diodes Inc.")
+					(name "Manufacturer") "Texas Instruments")
 				(field
-					(name "MPN") "AP2552W6-7")
+					(name "MPN") "TPS2552DBVR")
 				(field
 					(name "MaxHeight") "1.45")
 				(field
 					(name "Footprint") "VoxDock:SOT-23-6")
 				(field
-					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps2553.pdf")
 				(field
 					(name "Description") "Current-limited USB power switch")
 			)
 			(libsource
 				(lib "VoxDock")
-				(part "AP2552W6-7")
+				(part "TPS2552DBVR")
 				(description "Adjustable current-limit USB power switch, SOT-23-6")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Diodes Inc.")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "MPN")
-				(value "AP2552W6-7")
+				(value "TPS2552DBVR")
 			)
 			(property
 				(name "MaxHeight")
@@ -1709,56 +1709,6 @@
 	(groups)
 	(variants)
 	(libparts
-		(libpart
-			(lib "VoxDock")
-			(part "AP2552W6-7")
-			(description "Adjustable current-limit USB power switch, SOT-23-6")
-			(docs "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "AP2552W6-7")
-				(field
-					(name "Footprint") "VoxDock:SOT-23-6")
-				(field
-					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/AP255x.pdf")
-				(field
-					(name "Description") "Adjustable current-limit USB power switch, SOT-23-6")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "IN")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "~{EN}")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "~{FAULT}")
-					(type "open_collector")
-				)
-				(pin
-					(num "5")
-					(name "ILIM")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "OUT")
-					(type "power_out")
-				)
-			)
-		)
 		(libpart
 			(lib "VoxDock")
 			(part "C_Small")
@@ -1983,6 +1933,56 @@
 					(num "2")
 					(name "")
 					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxDock")
+			(part "TPS2552DBVR")
+			(description "Adjustable current-limit USB power switch, SOT-23-6")
+			(docs "https://www.ti.com/lit/ds/symlink/tps2553.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS2552DBVR")
+				(field
+					(name "Footprint") "VoxDock:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps2553.pdf")
+				(field
+					(name "Description") "Adjustable current-limit USB power switch, SOT-23-6")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "~{EN}")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "~{FAULT}")
+					(type "open_collector")
+				)
+				(pin
+					(num "5")
+					(name "ILIM")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "OUT")
+					(type "power_out")
 				)
 			)
 		)

@@ -126,17 +126,6 @@
 			)
 		)
 	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
-		(layer "F.Fab")
-		(uuid "0b8bdf4a-3622-41ae-b951-b4f24098fe4f")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(pad "" np_thru_hole circle
 		(at -2.54 0)
 		(size 0.9906 0.9906)

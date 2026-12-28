@@ -35,17 +35,13 @@ FAR_END = {
     "spi4 SPIM_MISO": "U3.DO/IO1 U4.DO/IO1",
     "spi4 cs-gpios 0": "U3.~{CS}",
     "spi4 cs-gpios 1": "U4.~{CS}",
-    "spi2 SPIM_SCK": "U6.SCL/SPC",
-    "spi2 SPIM_MOSI": "U6.SDA/SDI",
-    "spi2 SPIM_MISO": "U6.SDO/SA0",
-    "spi2 cs-gpios 0": "U6.~{CS}",
-    "imu int1-gpios 0": "U6.INT1",
     "i2c1 TWIM_SDA": "U2.SDA U7.SDA",
     "i2c1 TWIM_SCL": "U2.SCL U7.SCL",
     "pmic host-int-gpios 0": "U2.GPIO?",  # the number comes from pmic-int-pin in the devicetree
     "haptic en-gpios 0": "U7.EN",
-    "pdm0 PDM_CLK": "MK1.CLK MK2.CLK",
-    "pdm0 PDM_DIN": "MK1.DOUT MK2.DOUT",
+    "pdm0 PDM_CLK": "MK1.CLOCK U9.A",  # U9 passes it on to MK2 or U6
+    "pdm0 PDM_DIN": "MK1.DATA MK2.DATA U6.DATA",
+    "zephyr,user call-select-gpios 0": "U9.S",
     "mic_supply enable-gpios 0": "U5.EN",
     "mode_slider gpios 0": "SW2.B D3.A1",  # D3 protects the wire against static
 }

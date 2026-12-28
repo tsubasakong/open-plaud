@@ -52,9 +52,8 @@ def main() -> Circuit:
         "L31": "RF_ANT", "C31": "XC1", "B30": "XC2", "N1": "XL1", "R1": "XL2",
         "W31": "SWDCLK", "AA31": "SWDIO", "AC31": "NRESET",
         "AH2": "NAND_SCK_SRC", "AJ1": "NAND_MOSI", "AK2": "NAND_MISO", "AK4": "NAND_CS0", "AL5": "NAND_CS1",
-        "AL13": "IMU_SCK", "AL15": "IMU_MOSI", "AL19": "IMU_MISO", "AL21": "IMU_CS", "AL23": "IMU_INT",
         "AE1": "I2C_SDA", "AF2": "I2C_SCL", "AL9": "PMIC_INT",
-        "AD2": "PDM_CLK", "AB2": "PDM_DATA", "V2": "MIC_PWR_EN", "Y2": "HAPT_EN", "AE31": "SW_MODE",
+        "AD2": "PDM_CLK", "AB2": "PDM_DATA", "V2": "MIC_PWR_EN", "AL13": "CALL_SEL", "Y2": "HAPT_EN", "AE31": "SW_MODE",
     })
     add("U1", "NRF5340", 110, 88, u1)
     # Decoupling values and pins as drawn in Nordic configuration 2.
@@ -105,7 +104,7 @@ def main() -> Circuit:
     two("C4", "C10U", 214, 110, "VSYS", "PVSS2", "buck input, side 2")
     add("NT2", "NT", 224, 110, {"1": "PVSS2", "2": GND})
     two("C5", "C10U", 160, 128, "VSYS", note="pin 20")
-    two("C6", "C1U_25V", 168, 128, "VBUS_5V", note="pin 21")
+    two("C6", "C1U", 168, 128, "VBUS_5V", note="pin 21")
     two("C7", "C2U2", 176, 128, "VBAT", note="pin 19")
     two("C8", "C1U", 184, 128, "VBUSOUT", note="pin 22")
     two("C9", "C100N", 192, 128, V18, note="pin 12")
@@ -140,19 +139,24 @@ def main() -> Circuit:
     two("R13", "R22", 106, 150, "NAND_SCK_SRC", "NAND_SCK", "at the processor")
     two("C33", "C4U7", 98, 166, V18, note="bulk")
 
-    # ---- Sound and motion ------------------------------------------------------------------------
+    # ---- Sound -------------------------------------------------------------------------------------
     add("U5", "TPS7A2018", 140, 166, {"4": V30, "3": "MIC_PWR_EN", "1": AV18, "2": GND, "5": GND})
     two("C34", "C1U", 156, 166, V30)
     two("C35", "C1U", 164, 166, AV18)
     two("R8", "R100K", 172, 166, "MIC_PWR_EN", note="off until firmware asks")
-    add("MK1", "MP34DT06J", 140, 186, {"3": "PDM_CLK", "2": GND, "4": "PDM_DATA", "1": AV18, "5": GND}, "left channel")
+    add("MK1", "SPK0641HT4H", 140, 186, {"2": "PDM_CLK", "3": GND, "1": "PDM_DATA", "4": AV18, "5": GND, "6": GND, "7": GND, "8": GND}, "left channel")
     two("C36", "C100N", 158, 186, AV18)
-    add("MK2", "MP34DT06J", 176, 186, {"3": "PDM_CLK", "2": AV18, "4": "PDM_DATA", "1": AV18, "5": GND}, "right channel")
+    add("MK2", "SPK0641HT4H", 176, 186, {"2": "PDM_CLK_R", "3": AV18, "1": "PDM_DATA", "4": AV18, "5": GND, "6": GND, "7": GND, "8": GND}, "right channel in a meeting")
     two("C37", "C100N", 194, 186, AV18)
-    add("U6", "LSM6DSV16X", 254, 129, {"12": "IMU_CS", "13": "IMU_SCK", "14": "IMU_MOSI", "1": "IMU_MISO", "4": "IMU_INT", "9": None,
-                                       "2": GND, "3": GND, "8": V18, "5": V18, "10": V18, "11": None, "6": GND, "7": GND})
-    two("C38", "C100N", 270, 128, V18, note="pin 8")
-    two("C39", "C100N", 278, 128, V18, note="pin 5")
+    # The left microphone always gets the clock. The switch sends it on to one part on the right channel. The other one's
+    # clock is held low, and with a still, low clock a part on the right channel sleeps and leaves the data line alone.
+    add("U9", "LVC3157", 252, 123, {"4": "PDM_CLK", "3": "PDM_CLK_R", "1": "PDM_CLK_CALL", "6": "CALL_SEL", "5": AV18, "2": GND}, "low: meeting, high: call")
+    two("C39", "C100N", 270, 123, AV18, note="at U9")
+    two("R16", "R100K", 278, 123, "CALL_SEL", note="meeting until firmware asks")
+    two("R17", "R100K", 286, 123, "PDM_CLK_R", note="holds a cut-off clock low")
+    two("R18", "R100K", 294, 123, "PDM_CLK_CALL", note="holds a cut-off clock low")
+    add("U6", "SDV01", 252, 136, {"2": "PDM_CLK_CALL", "3": "PDM_DATA", "5": AV18, "1": AV18, "4": GND, "6": GND}, "right channel in a phone call")
+    two("C38", "C100N", 270, 136, AV18, note="at U6")
     add("U7", "DRV2605L", 254, 158, {"3": "I2C_SDA", "2": "I2C_SCL", "4": GND, "5": "HAPT_EN", "1": "HAPT_REG", "6": V30, "10": V30,
                                      "8": GND, "7": "MOTOR_P", "9": "MOTOR_N"})
     two("C40", "C1U", 272, 156, "HAPT_REG")
@@ -173,11 +177,12 @@ def main() -> Circuit:
               (154, 40, 234, 152, "Power (Nordic nPM1300, reference configuration 1)"),
               (238, 30, 300, 76, "Dock contacts, battery, motor"), (238, 80, 300, 112, "Buttons"),
               (28, 138, 122, 176, "Recording storage (SPI NAND, plain SPI)"), (126, 156, 204, 200, "Microphones"),
-              (238, 116, 300, 142, "Vibration sensor"), (238, 146, 300, 170, "Motor driver"),
+              (238, 114, 300, 143, "Vibration sensor for phone calls, and its clock switch"), (238, 146, 300, 170, "Motor driver"),
               (208, 174, 300, 194, "Programming and bring-up"),
               (28, 180, 122, 204, "Power flags for the electrical check, fiducials, pillar holes")]
     notes = [(30, 128, "VDD and VDDH both sit at 1.8 V from the first buck.\\nDECR feeds pin A27 and the radio supply pin G31 together."),
-             (156, 148, "The record button goes only to SHPHLD (battery voltage).\\nThe processor reads it over I2C after PMIC_INT."),]
+             (156, 148, "The record button goes only to SHPHLD (battery voltage).\\nThe processor reads it over I2C after PMIC_INT."),
+             (275, 131, "CALL_SEL low: MK1 left, MK2 right (meeting).\\nCALL_SEL high: MK1 left, U6 right (phone call).\\nThe part without a clock sleeps.")]
     return Circuit("VoxCard main board", it, [GND, V18, V30, "PVSS1", "PVSS2", "NRF_VBUS"], frames, notes)
 
 
@@ -199,7 +204,7 @@ def dock() -> Circuit:
     add("D1", "SMBJ5", 82, 40, {"1": "VBUS_IN", "2": GND})
     two("C1", "C10U", 94, 40, "VBUS_IN")
     add("U1", "USBLC6", 84, 62, {"1": "USB_DP", "6": "USB_DP", "3": "USB_DM", "4": "USB_DM", "5": "VBUS_IN", "2": GND})
-    add("U2", "AP2552", 116, 42, {"1": "VBUS_IN", "3": GND, "5": "ILIM", "6": "VBUS_5V", "4": "FAULT_N", "2": GND})
+    add("U2", "TPS2552", 116, 42, {"1": "VBUS_IN", "3": GND, "5": "ILIM", "6": "VBUS_5V", "4": "FAULT_N", "2": GND})
     two("R3", "R43K", 104, 58, "ILIM", note="about 0.6 A")
     two("R5", "R10K", 112, 58, "VBUS_IN", "FAULT_N")
     two("C2", "C1U", 134, 42, "VBUS_5V")

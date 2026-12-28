@@ -56,7 +56,7 @@ def build(path: Path, pretty: Path, netlist: Netlist) -> Pcb:
 
 
 def labels(p: Pcb) -> None:
-    for txt, x, y in (("B+", 4.40, 27.95), ("T", 4.00, 26.0), ("B-", 4.40, 25.0), ("M+", 4.30, 22.00), ("M-", 2.50, 18.80)):
+    for txt, x, y in (("B+", 4.40, 27.95), ("T", 4.00, 26.0), ("B-", 5.30, 24.0), ("M+", 4.30, 22.00), ("M-", 2.50, 18.80)):
         p.silk(txt, x, y, 0.7)
     p.silk("VoxCard Rev D", 26.6, 38.0, 1.0)
     p.silk("MIC L", 3.6, 5.5, 0.8, 90)
@@ -126,9 +126,6 @@ def place(p: Pcb) -> None:
     put("C41", 5.40, 22.90, 0)
     put("C40", 9.30, 22.90, 180)
     put("R14", 9.00, 17.60, 0)
-    put("U6", 13.60, 21.40, 0)
-    put("C38", 15.00, 23.80, 0)
-    put("C39", 12.80, 23.80, 180)
 
     put("MK1", 7.00, 5.50, 0)
     put("C36", 10.10, 5.50, 90)
@@ -138,6 +135,14 @@ def place(p: Pcb) -> None:
     put("R8", 12.60, 10.20, 0)
     put("MK2", 7.00, 39.30, 0)
     put("C37", 10.10, 39.30, 90)
+    # The vibration sensor sits between two pillars, where neither the lid nor the board gives way, and over the outer edge of the steel ring.
+    put("U6", 10.80, 2.10, 180)
+    put("C38", 7.75, 1.22, 180)
+    put("R18", 7.75, 2.25, 180)
+    put("U9", 11.85, 4.95, 0)
+    put("C39", 13.60, 4.95, 90)
+    put("R16", 15.20, 8.00, 180)
+    put("R17", 8.20, 36.40, 180)
 
     put("U3", 25.00, 26.60, 0)
     put("C31", 30.40, 24.30, 0)
@@ -162,7 +167,7 @@ def place(p: Pcb) -> None:
     put("U8", 17.75, 41.30, 270)
     for i, x in enumerate((20.6, 23.0, 25.4, 27.8, 30.2, 32.6)):
         put(f"TP{i + 1}", x, 39.4, 0, bottom=True)
-    for i, (x, y) in enumerate(((12.3, 2.2), (34.6, 38.4), (2.6, 34.6))):
+    for i, (x, y) in enumerate(((20.5, 1.9), (34.6, 38.4), (2.6, 34.6))):
         put(f"FID{i + 1}", x, y)
     for i, (x, y) in enumerate(PILLARS):
         put(f"H{i + 1}", x, y)
@@ -385,6 +390,7 @@ ROUTER_KEEPOUTS = [
     ("programming pads", (F,), (24.20, 18.10, 27.80, 20.50), False, True),
     ("dock contacts", (B,), (12.90, 44.20, 22.60, 46.30), False, True),
     ("test pads", (B,), (20.0, 38.8, 33.2, 40.0), False, True),
+    ("under the vibration sensor", (F,), (10.25, 0.50, 11.35, 3.60), True, True),
 ]
 SIGNAL, POWER = 0, 1
 CLASSES = [{"name": "signal", "width": 0.10}, {"name": "power", "width": 0.25}]
@@ -407,7 +413,7 @@ def pour(p: Pcb) -> None:
         p.zone(GND, (ly,), box, 0, 0.13 if ly != F else 0.15, name=f"Ground fill {nm}")
 
 
-FAST = ("NAND_SCK", "NAND_SCK_SRC", "NAND_MOSI", "NAND_MISO", "IMU_SCK", "IMU_MOSI", "IMU_MISO", "PDM_CLK", "PDM_DATA", "USB_DP", "USB_DM")
+FAST = ("NAND_SCK", "NAND_SCK_SRC", "NAND_MOSI", "NAND_MISO", "PDM_CLK", "PDM_CLK_R", "PDM_CLK_CALL", "PDM_DATA", "USB_DP", "USB_DM")
 
 
 def stitch(p: Pcb, step: float = 1.6) -> int:

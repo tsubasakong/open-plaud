@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from typing import Callable, Dict, List, NamedTuple, Optional, Set, Tuple
 
@@ -99,12 +100,53 @@ class Track(NamedTuple):
         return math.dist(self.a, self.b)
 
 
+DOT = 0.05                                                   # mm between the points that stand for a drawn line
+
+
+def centre(points: List[Point]) -> Point:
+    return sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points)
+
+
+def corners(g: list) -> List[Point]:
+    """The corners of one drawn shape. Closed shapes end where they start."""
+    at = lambda k: (float(sexp.kid(g, k)[1]), float(sexp.kid(g, k)[2]))
+    kind = str(g[0])
+    if kind == "fp_poly":
+        p = [(float(q[1]), float(q[2])) for q in sexp.kids(sexp.kid(g, "pts"), "xy")]
+        return p + p[:1]
+    if kind == "fp_circle":
+        (x, y), r = at("center"), math.dist(at("center"), at("end"))
+        return [(x + r * math.cos(i * math.pi / 12), y + r * math.sin(i * math.pi / 12)) for i in range(25)]
+    if kind == "fp_arc":
+        return [at("start"), at("mid"), at("end")]
+    (x, y), (u, v) = at("start"), at("end")
+    return [(x, y), (u, y), (u, v), (x, v), (x, y)] if kind == "fp_rect" else [(x, y), (u, v)]
+
+
+def dots(shape: List[Point]) -> List[Point]:
+    out = []
+    for (x, y), (u, v) in zip(shape, shape[1:]):
+        n = max(1, round(math.dist((x, y), (u, v)) / DOT))
+        out += [(x + (u - x) * i / n, y + (v - y) * i / n) for i in range(n + 1)]
+    return out
+
+
+def outside(q: Point, pad: Tuple[float, ...]) -> float:
+    """How far a point is from a pad, given as middle, width and height."""
+    return math.hypot(max(abs(q[0] - pad[0]) - pad[2] / 2, 0.0), max(abs(q[1] - pad[1]) - pad[3] / 2, 0.0))
+
+
 class Layout:
     def __init__(self, path: Path):
         tree = sexp.parse(path.read_text(encoding="utf-8"))
         self.pads: Dict[Pin, List[Tuple[float, float, float, float, str]]] = {}
+        self.own: Dict[Pin, List[Tuple[float, float, float, float]]] = {}                    # the same pads in the part's own axes
+        self.net: Dict[Pin, Set[str]] = {}                                                    # what each pad is connected to on the board
+        self.faces: Dict[str, List[Tuple[str, str, Tuple[float, ...], Set[str]]]] = {}        # for each part, its pads: number, kind, place and size, layers
+        self.ink: Dict[Tuple[str, str], List[Tuple[bool, List[Point]]]] = {}                  # what is drawn for a part, by layer: filled or not, and its corners
         self.at: Dict[str, Tuple[float, float, float, str]] = {}
         self.holes: List[Tuple[float, float, float]] = []
+        self.words = [(str(t[1]), float(sexp.kid(t, "at")[1]), float(sexp.kid(t, "at")[2]), str(sexp.kid(t, "layer")[1])) for t in sexp.kids(tree, "gr_text")]
         for fp in sexp.kids(tree, "footprint"):
             ref = next(str(p[2]) for p in sexp.kids(fp, "property") if str(p[1]) == "Reference")
             at = sexp.kid(fp, "at")
@@ -119,6 +161,15 @@ class Layout:
                 if round(turn / 90) % 2:
                     w, h = h, w
                 self.pads.setdefault((ref, str(p[1])), []).append((x + lx * c + ly * s, y - lx * s + ly * c, w, h, layer))
+                mine = (lx, ly, *((float(z[2]), float(z[1])) if round((turn - rot) / 90) % 2 else (float(z[1]), float(z[2]))))
+                self.own.setdefault((ref, str(p[1])), []).append(mine)
+                n = sexp.kid(p, "net")
+                self.net.setdefault((ref, str(p[1])), set()).add(str(n[1]) if n else "")
+                self.faces.setdefault(ref, []).append((str(p[1]), str(p[2]), mine, {str(l) for l in sexp.kid(p, "layers")[1:]}))
+            for g in fp:
+                if isinstance(g, list) and str(g[0]) in ("fp_line", "fp_rect", "fp_circle", "fp_poly", "fp_arc"):
+                    fill = sexp.kid(g, "fill")
+                    self.ink.setdefault((ref, str(sexp.kid(g, "layer")[1])), []).append((bool(fill) and str(fill[1]) in ("yes", "solid"), corners(g)))
         self.tracks = [Track(str(sexp.kid(t, "net")[1]), str(sexp.kid(t, "layer")[1]), float(sexp.kid(t, "width")[1]),
                              (float(sexp.kid(t, "start")[1]), float(sexp.kid(t, "start")[2])), (float(sexp.kid(t, "end")[1]), float(sexp.kid(t, "end")[2])))
                        for t in sexp.kids(tree, "segment")]
@@ -135,6 +186,19 @@ class Layout:
     def impedance(self, width: float) -> float:
         """Surface microstrip, IPC-2141 formula, from the layer stack in the board file. Good to a few ohm."""
         return 87 / math.sqrt(self.epsilon + 1.41) * math.log(5.98 * self.first_gap / (0.8 * width + self.copper_t))
+
+    def mark(self, ref: str, layer: str) -> List[Point]:
+        """What tells one corner of a part from the others: a filled shape, or else the lines that have no mirror image."""
+        ink = self.ink.get((ref, layer), [])
+        solid = [q for filled, shape in ink if filled for q in dots(shape)]
+        if solid:
+            return solid
+        every = [q for _, shape in ink for q in dots(shape)]
+        cells = {(round(x / DOT), round(y / DOT)) for x, y in every}
+        bare = lambda x, y: not any((round(x / DOT) + i, round(y / DOT) + j) in cells for i in (-1, 0, 1) for j in (-1, 0, 1))
+        odd = [(bare(-x, y) + bare(x, -y) + bare(-x, -y), (x, y)) for x, y in every]
+        most = max((n for n, _ in odd), default=0)
+        return [q for n, q in odd if n == most] if most else []
 
     def gap(self, a: Pin, b: Pin) -> float:
         """Shortest centre-to-centre distance between two pads, mm."""
@@ -155,14 +219,17 @@ class Layout:
         return out
 
 
-def to_buy(sheet: Path) -> Set[str]:
-    """Every part the schematic says to buy, including the battery and motor, which KiCad leaves out of the netlist."""
-    out = set()
+def to_buy(sheet: Path) -> Dict[str, str]:
+    """The order code of every part the schematic says to buy, including the battery and motor, which KiCad leaves out of the netlist."""
+    out = {}
     for s in sexp.kids(sexp.parse(sheet.read_text(encoding="utf-8")), "symbol"):
-        ref = next(str(p[2]) for p in sexp.kids(s, "property") if str(p[1]) == "Reference")
-        if sexp.kid(s, "in_bom")[1] == "yes" and sexp.kid(s, "dnp")[1] == "no" and not ref.startswith("#"):
-            out.add(ref)
+        text = {str(p[1]): str(p[2]) for p in sexp.kids(s, "property")}
+        if sexp.kid(s, "in_bom")[1] == "yes" and sexp.kid(s, "dnp")[1] == "no" and not text["Reference"].startswith("#"):
+            out[text["Reference"]] = text.get("MPN", "")
     return out
+
+
+STATUS = "ecad/parts_status.csv"
 
 
 class Design:
@@ -170,9 +237,12 @@ class Design:
         m, d = ROOT / "ecad/voxcard_main", ROOT / "ecad/voxdock"
         self.card, self.dock = Nets(m / "exports/voxcard_main.net"), Nets(d / "exports/voxdock.net")
         self.pcb, self.dock_pcb = Layout(m / "voxcard_main.kicad_pcb"), Layout(d / "voxdock.kicad_pcb")
-        self.to_buy = to_buy(m / "voxcard_main.kicad_sch")
+        self.to_buy, self.dock_to_buy = to_buy(m / "voxcard_main.kicad_sch"), to_buy(d / "voxdock.kicad_sch")
         self.bom = list(csv.DictReader((m / "voxcard_main_bom.csv").open(encoding="utf-8")))
+        self.dock_bom = list(csv.DictReader((d / "voxdock_bom.csv").open(encoding="utf-8")))
+        self.status = {r["MPN"]: r for r in csv.DictReader((ROOT / STATUS).open(encoding="utf-8"))}
         self.pnp = list(csv.DictReader((m / "voxcard_main_pnp.csv").open(encoding="utf-8")))
+        self.dock_pnp = list(csv.DictReader((d / "voxdock_pnp.csv").open(encoding="utf-8")))
 
 
 # =================================================================================================
@@ -284,13 +354,14 @@ def _(d):
                   (u("1") == n.of("U1", "A19"), "the first buck does not feed the processor"), (u("18") == n.of("J2", "2") != "", "battery thermistor"), (u("19") == n.of("J2", "1") != "", "battery plus"))
 
 
-@check("Microphones", "ST MP34DT06J: 1 Vdd, 2 LR, 3 CLK, 4 DOUT, 5 GND; TI TPS7A20 X2SON: 1 OUT, 2 GND, 3 EN, 4 IN")
+@check("Microphones", "Syntiant SPK0641HT4H-1, datasheet Rev D-1: 1 DATA, 2 CLOCK, 3 SELECT, 4 VDD, 5 to 8 GROUND; with SELECT on ground it talks while the clock is low. TI TPS7A20 X2SON: 1 OUT, 2 GND, 3 EN, 4 IN")
 def _(d):
     n = d.card
     rail = n.of("U5", "1")
-    return expect((n.of("MK1", "1") == n.of("MK2", "1") == rail != "", "microphones are not on the regulator's output"), ({n.of("MK1", "2"), n.of("MK2", "2")} == {"GND", rail}, "one microphone must be left, the other right"),
-                  (n.of("MK1", "3") == n.of("MK2", "3") == n.of("U1", "AD2") != "", "clock"), (n.of("MK1", "4") == n.of("MK2", "4") == n.of("U1", "AB2") != "", "data"),
-                  (n.of("MK1", "5") == n.of("MK2", "5") == n.of("U5", "2") == "GND", "ground"), (n.of("U5", "4") == n.of("U2", "32") != "", "the regulator's input is not the 3.0 V rail"),
+    return expect((n.mpn["MK1"] == n.mpn["MK2"] == "SPK0641HT4H-1", "order code: other microphones have other pins"),
+                  (n.of("MK1", "4") == n.of("MK2", "4") == rail != "", "microphones are not on the regulator's output"), (n.of("MK1", "3") == "GND" and n.of("MK2", "3") == rail, "MK1 must be left, MK2 right"),
+                  (n.of("MK1", "2") == n.of("U1", "AD2") != "", "the left microphone must always get the clock"), (n.of("MK1", "1") == n.of("MK2", "1") == n.of("U1", "AB2") != "", "data"),
+                  (all(n.of(m, p) == "GND" for m in ("MK1", "MK2") for p in "5678") and n.of("U5", "2") == "GND", "ground"), (n.of("U5", "4") == n.of("U2", "32") != "", "the regulator's input is not the 3.0 V rail"),
                   (n.total(rail, "GND", "C") >= 1e-6 and n.total(n.of("U5", "4"), "GND", "C") >= 1e-6, "the regulator needs 1 uF on each side"),
                   (bool(n.between(n.of("U5", "3"), "GND", "R")), "the regulator's enable floats while the processor starts"))
 
@@ -305,14 +376,25 @@ def _(d):
                        for x, u, j in ((n, "U8", "J1"), (k, "U1", "J2"))), "static protection is not across both data lines"))
 
 
-@check("Motion sensor", "ST LSM6DSV16X: 1 SDO, 2/3 to GND or VDDIO, 4 INT1, 5 VDDIO, 6/7 GND, 8 VDD, 10 to VDDIO or open, 11 open, 12 CS, 13 SPC, 14 SDI")
+@check("Vibration sensor", "Goertek SDV01-003, datasheet 1.2 of October 2023: 1 VDD, 2 CLK, 3 DATA, 4 GND, 5 L/R, 6 GND. The preliminary 1.0 has five pads in other places, and numbers clock and data the other way round")
 def _(d):
     n = d.card
-    v = n.of("U1", "A19")
-    u1 = lambda p: any(r == "U1" for r, _ in n.on(n.of("U6", p)))
-    return expect((n.of("U6", "5") == n.of("U6", "8") == v, "supplies"), (n.of("U6", "6") == n.of("U6", "7") == "GND", "ground"), (n.of("U6", "2") in ("GND", v) and n.of("U6", "3") in ("GND", v), "pins 2 and 3 float"),
-                  (n.of("U6", "10") in ("", v) and n.of("U6", "11") == "", "auxiliary pins"), (all(u1(p) for p in ("1", "4", "12", "13", "14")), "a bus or interrupt line does not reach the processor"),
-                  (len({n.of("U6", p) for p in ("1", "4", "12", "13", "14")}) == 5, "two sensor lines are shorted"))
+    rail = n.of("U5", "1")
+    return expect((n.mpn["U6"] == "SDV01-003", "order code is not the sensor with the digital output"), (n.of("U6", "1") == rail != "", "supply must be the switched microphone supply, or it drains the battery in sleep"),
+                  (n.of("U6", "4") == n.of("U6", "6") == "GND", "ground"), (n.of("U6", "3") == n.of("MK1", "1") == n.of("U1", "AB2") != "", "data"),
+                  (n.of("U6", "2") not in ("", n.of("U1", "AB2")), "clock"), (n.of("U6", "5") == rail, "must be on the right channel (L/R high), because the left microphone records along with it"))
+
+
+@check("Clock switch", "TI SN74LVC1G3157 DRL: 1 B2, 2 GND, 3 B1, 4 A, 5 VCC, 6 S; S low joins A to B1, S high joins A to B2. A part on the right channel leaves the data line alone while its clock is low")
+def _(d):
+    n = d.card
+    rail, meeting, call, select = n.of("U5", "1"), n.of("U9", "3"), n.of("U9", "1"), n.of("U9", "6")
+    held = lambda net: 47e3 <= n.total(net, "GND", "R") <= 220e3
+    return expect((n.mpn["U9"] == "SN74LVC1G3157DRLR", "order code"), (n.of("U9", "5") == rail and n.of("U9", "2") == "GND", "supply must be the microphones' supply"), (n.of("U9", "4") == n.of("U1", "AD2") != "", "the processor's clock is not on the common pin"),
+                  (meeting == n.of("MK2", "2") != "", "select low (meeting) must clock the right microphone"), (call == n.of("U6", "2") != "", "select high (phone call) must clock the vibration sensor"),
+                  (len({n.of("U9", "4"), meeting, call}) == 3, "a clock goes around the switch, so two parts would talk on the right channel at once"),
+                  (held(meeting) and held(call), "a cut-off clock needs its own pull-down, or that part wakes up and talks"), (held(select), "the select line floats while the processor starts"),
+                  (any(r == "U1" and p in NRF_GPIO for r, p in n.on(select)), "the select line does not reach the processor"))
 
 
 @check("Motor driver", "TI DRV2605L VSSOP: 1 REG, 2 SCL, 3 SDA, 4 IN, 5 EN, 6 VDD/NC, 7 OUT+, 8 GND, 9 OUT-, 10 VDD")
@@ -342,39 +424,100 @@ def _(d):
     return expect((n.of("J3", "1") == n.of("U1", "A19") and n.of("J3", "5") == "GND", "power"), (n.of("J3", "2") == n.of("U1", "AA31") != "", "SWDIO"), (n.of("J3", "3") == n.of("U1", "AC31") != "", "reset"), (n.of("J3", "4") == n.of("U1", "W31") != "", "SWCLK"))
 
 
-@check("Dock power", "USB-C sink: 5.1 k on each CC pin. Diodes AP2552W6: 1 IN, 2 GND, 3 EN active low, 4 FAULT, 5 ILIM, 6 OUT")
+@check("Dock power", "USB-C sink: 5.1 k on each CC pin. TI TPS2552 DBV, SLVS841: 1 IN, 2 GND, 3 EN active low, 4 FAULT, 5 ILIM, 6 OUT; limit at least 25230 / R^1.016 and at most 22980 / R^0.94 mA, R in kilohm from 15 to 232. The card takes up to 0.4 A")
 def _(d):
     k = d.dock
     vin = k.of("J1", "A4")
+    out, fault = k.of("U2", "6"), k.of("U2", "4")
+    r = k.total(k.of("U2", "5"), "GND", "R") / 1e3 or 1e-3
+    least, most = 25230 / (1.01 * r) ** 1.016, 22980 / (0.99 * r) ** 0.94
     return expect((all(k.total(k.of("J1", p), "GND", "R") == 5.1e3 for p in ("A5", "B5")) and k.of("J1", "A5") != k.of("J1", "B5"), "each CC pin needs its own 5.1 k to ground"),
                   (all(k.of("J1", p) == vin != "" for p in ("A9", "B4", "B9")), "port supply pins"), (k.of("U2", "1") == vin and k.of("U2", "6") == k.of("J2", "1") != "" and vin != k.of("J2", "1"), "the current limiter is not between the port and the pins"),
-                  (k.of("U2", "2") == k.of("U2", "3") == "GND", "limiter ground and enable"), (40e3 <= k.total(k.of("U2", "5"), "GND", "R") <= 50e3, "limit resistor"),
-                  (k.of("D1", "1") == vin and k.of("D1", "2") == "GND", "surge clamp"), (k.of("D2", "1") == "GND" and bool(k.between(k.of("D2", "2"), k.of("J2", "1"), "R")), "power LED"))
+                  (k.mpn["U2"] == "TPS2552DBVR", "limiter order code"), (k.of("U2", "2") == k.of("U2", "3") == "GND", "limiter ground and enable"),
+                  (15 <= r <= 232 and least >= 450 and most <= 750, f"with this resistor the limiter stops somewhere between {least:.0f} and {most:.0f} mA"),
+                  (k.of("D1", "1") == vin and k.of("D1", "2") == "GND", "surge clamp"), (k.mpn["D1"].startswith("SMBJ5.0A"), "the surge clamp has to be the one-way kind for 5 V, SMBJ5.0A"),
+                  (1e-6 <= k.total(vin, "GND", "C") <= 10e-6, "USB wants 1 to 10 uF at the port"), (k.total(out, "GND", "C") >= 0.9e-6, "the limiter's output needs its capacitor"),
+                  (fault not in ("", "GND", vin, out) and any(amount(k.value[x]) >= 1e3 for x in k.between(fault, vin, "R") + k.between(fault, out, "R")), "the limiter's fault pin needs a pull-up resistor"), (k.of("D2", "1") == "GND" and bool(k.between(k.of("D2", "2"), k.of("J2", "1"), "R")), "power LED"))
 
 
 @check("Heights declared for the case", "tallest body in each maker's drawing, mm")
 def _(d):
-    tall = {"U1": 0.85, "U2": 0.90, "U3": 0.80, "U4": 0.80, "U5": 0.40, "U6": 0.86, "U7": 1.10, "U8": 0.62, "MK1": 1.10, "MK2": 1.10, "ANT1": 1.40, "L1": 1.00, "L2": 1.00, "L4": 1.00, "L5": 1.00, "D1": 0.45, "SW1": 1.55, "Y1": 0.50, "Y2": 0.60}
+    tall = {"U1": 0.85, "U2": 0.90, "U3": 0.80, "U4": 0.80, "U5": 0.40, "U6": 1.40, "U7": 1.10, "U8": 0.62, "U9": 0.60, "MK1": 1.10, "MK2": 1.10, "ANT1": 1.40, "L1": 1.00, "L2": 1.00, "L4": 1.00, "L5": 1.00, "D1": 0.45, "SW1": 1.55, "Y1": 0.50, "Y2": 0.60}
     return [f"{r} is declared {d.card.height.get(r, 0)} mm tall, the drawing allows {h}" for r, h in tall.items() if d.card.height.get(r, 0) < h - 1e-9]
 
 
-@check("Parts can be ordered", "found discontinued or not sold during the Rev C review")
-def _(d):
-    gone = ("LIS25BA", "SSSA2120", "LQM18FN100M00D", "SKRPABE")
-    have = {r for row in d.bom for r in row["RefDes"].split()}
-    return [f"{row['RefDes']}: {row['MPN']} is no longer sold" for row in d.bom if row["MPN"].startswith(gone)] + \
-        expect((have == d.to_buy, f"parts list and schematic differ: {sorted(have ^ d.to_buy)[:8]}"), ({"BT1", "M1"} <= have, "battery or motor missing from the parts list"), (all(row["MPN"] for row in d.bom), "a part has no order code"))
+SECOND = r"(?:^|, )([^(),]+) \([^()]+\)"
 
 
-@check("Assembly file matches the board")
+def codes(row: dict) -> List[str]:
+    """The order code of one line of a parts list, and the second sources it allows: 'CODE (Maker), CODE (Maker)'."""
+    return [row["MPN"]] + re.findall(SECOND, row["Also accepted"]) + [f"'{rest}', which is not written as CODE (Maker)," for rest in [re.sub(SECOND, "", row["Also accepted"])] if rest]
+
+
+@check("Parts lists match the schematics", "every part once, with the order code and the number of pieces from the schematic. The dock's connector J2 is four single spring pins")
 def _(d):
     bad = []
-    for row in d.pnp:
-        x, y, rot, layer = d.pcb.at[row["Designator"]]
-        px, py = float(row["Mid X"].rstrip("m")), float(row["Mid Y"].rstrip("m"))
-        if abs(px - x) > 0.002 or abs(py + y) > 0.002 or (float(row["Rotation"]) - rot) % 360 > 0.1 or (row["Layer"] == "Top") != (layer == "F.Cu"):
-            bad.append(f"{row['Designator']} sits elsewhere in the assembly file")
-    return bad + expect((sum(r.startswith("FID") for r in d.pcb.at) >= 3, "the assembly machine needs three alignment marks"))
+    for name, rows, sheet in (("card", d.bom, d.to_buy), ("dock", d.dock_bom, d.dock_to_buy)):
+        listed = {ref: row["MPN"] for row in rows for ref in row["RefDes"].split()}
+        bad += [f"{name}: {ref} is {listed.get(ref) or 'missing'} on the parts list and {sheet.get(ref) or 'missing'} in the schematic" for ref in sorted(listed.keys() | sheet.keys()) if not listed.get(ref) or listed.get(ref) != sheet.get(ref)]
+        for row in rows:
+            pieces = 4 if (name, row["RefDes"]) == ("dock", "J2") else len(row["RefDes"].split())
+            bad += expect((row["Quantity"] == str(pieces), f"{name}: {row['RefDes']} is listed {row['Quantity']} times instead of {pieces}"))
+    return bad + expect(({"BT1", "M1"} <= d.to_buy.keys(), "battery or motor missing from the parts list"))
+
+
+@check("Parts can be ordered", f"{STATUS}: what the distributor or the maker says about each order code and each second source, with the page and the day. The first four were found discontinued or not sold during the Rev C review")
+def _(d):
+    gone = ("LIS25BA", "SSSA2120", "LQM18FN100M00D", "SKRPABE")
+    bad = [f"{row['RefDes']}: {row['MPN']} is no longer sold" for row in d.bom + d.dock_bom if row["MPN"].startswith(gone)]
+    for row in d.bom + d.dock_bom:
+        for code in codes(row):
+            seen = d.status.get(code, {"Status": "nobody has looked up whether it is still made", "Note": ""})
+            if seen["Status"] not in ("Active", "Made to order"):
+                bad.append(f"{row['RefDes']}: {code}: {seen['Status']}. {seen['Note']}".rstrip(". "))
+    return bad
+
+
+@check("Assembly file matches the board", "each part that a machine places, and no other, at its place on the board")
+def _(d):
+    bad = []
+    for name, file, rows, b in (("card", d.pnp, d.bom, d.pcb), ("dock", d.dock_pnp, d.dock_bom, d.dock_pcb)):
+        placed = [row["Designator"] for row in file if not row["Designator"].startswith("FID")]
+        wanted = [ref for row in rows if row["Mounted"] == "board" for ref in row["RefDes"].split()]
+        bad += expect((sorted(placed) == sorted(wanted), f"{name}: the assembly file and the parts list differ in {sorted(set(placed) ^ set(wanted))[:8]}"))
+        for row in file:
+            x, y, rot, layer = b.at[row["Designator"]]
+            px, py = float(row["Mid X"].rstrip("m")), float(row["Mid Y"].rstrip("m"))
+            if abs(px - x) > 0.002 or abs(py + y) > 0.002 or (float(row["Rotation"]) - rot) % 360 > 0.1 or (row["Layer"] == "Top") != (layer == "F.Cu"):
+                bad.append(f"{name}: {row['Designator']} sits elsewhere in the assembly file")
+        bad += expect((sum(r.startswith("FID") for r in b.at) >= 3, f"{name}: the assembly machine needs three alignment marks"))
+    return bad
+
+
+@check("Pads are connected as in the schematic", "netlist and board file, read without KiCad")
+def _(d):
+    bad = []
+    for name, nets, b in (("card", d.card, d.pcb), ("dock", d.dock, d.dock_pcb)):
+        for (ref, pin), wanted in sorted(nets.net.items()):
+            on = {n for n in b.net.get((ref, pin), {"no pad"})}
+            if on != {wanted} and not (wanted.startswith("unconnected-") and all(n == "" or n.startswith("unconnected-") for n in on)):
+                bad.append(f"{name}: {ref} pad {pin} is on {' and '.join(sorted(on))} instead of {wanted}")
+    return bad
+
+
+@check("Every placed part can be soldered", "each pad of a part that a machine places needs an opening in the solder mask and, unless a pin goes through it, solder paste. Both may also be drawn as shapes of their own on the pad")
+def _(d):
+    bad = []
+    for name, file, b in (("card", d.pnp, d.pcb), ("dock", d.dock_pnp, d.dock_pcb)):
+        for ref in (row["Designator"] for row in file if not row["Designator"].startswith("FID")):
+            pads = b.faces[ref]
+            drawn = lambda face: [at for number, _, at, layers in pads if not number and face in layers]
+            for number, kind, (x, y, w, h), layers in pads:
+                if not number or not layers & {"F.Cu", "*.Cu"}:
+                    continue
+                has = lambda face: face in layers or any(abs(u - x) <= w / 2 and abs(v - y) <= h / 2 for u, v, _, _ in drawn(face))
+                bad += expect((has("F.Mask") or "*.Mask" in layers, f"{name}: {ref} pad {number} is covered by solder mask"), (has("F.Paste") or kind == "thru_hole", f"{name}: {ref} pad {number} gets no solder paste"))
+    return bad
 
 
 @check("Capacitors close to their pins", "distances centre to centre. Buck, converter and radio pins: as tight as Nordic's layouts. Plain 1.8 V pins: own via to the 1.8 V plane, capacitor within 3.5 mm")
@@ -409,8 +552,79 @@ def _(d):
     near("U5", "1", 1e-6, 3.0)
     for u in ("U3", "U4"):
         near(u, "8", 1e-7, 4.0)
-    for pin in ("5", "8"):
-        near("U6", pin, 1e-7, 3.5)
+    near("U6", "1", 1e-7, 3.5)
+    near("U9", "5", 1e-7, 3.5)
+    return bad
+
+
+@check("Vibration sensor's pads", "Goertek SDV01-003 datasheet 1.2, section 8, seen from above: pin 1 bottom right, then counted against the clock. Same six pads in the library of the distributor LCSC (C7310085)")
+def _(d):
+    pads = {i: d.pcb.pads.get(("U6", i), []) for i in "123456"}
+    if any(len(p) != 1 for p in pads.values()) or len({p for r, p in d.pcb.pads if r == "U6"}) != 6:
+        return ["it needs exactly six pads"]
+    at = {i: p[0][:2] for i, p in pads.items()}
+    side = lambda a, b: (at[b][0] - at[a][0], at[b][1] - at[a][1])
+    (ax, ay), (bx, by) = side("1", "3"), side("1", "6")
+    middle = lambda a, b, m: math.dist(((at[a][0] + at[b][0]) / 2, (at[a][1] + at[b][1]) / 2), at[m]) < 0.01
+    size = sorted(tuple(sorted((round(p[0][2], 3), round(p[0][3], 3)))) for p in pads.values())
+    return expect((abs(math.hypot(ax, ay) - 1.768) < 0.01 and abs(math.hypot(bx, by) - 2.208) < 0.01, "pads are not 1.768 mm along and 2.208 mm across"), (middle("1", "3", "2") and middle("4", "6", "5"), "pins 2 and 5 are not in the middle"),
+                  (ax * by - ay * bx < 0, "the land pattern is mirrored"), (size == [(0.5, 1.032)] * 2 + [(0.622, 1.032)] * 4, "pad sizes"))
+
+
+@check("Microphones' pads", "Syntiant SPK0641HT4H-1 datasheet Rev D-1, page 7, example land pattern, seen from above with the sound hole at the top: 1 bottom left, 2 top left, 3 top right, 4 bottom right, and a ground bar on each side, 5 bottom, 6 left, 7 top, 8 right")
+def _(d):
+    x, y, bar = (0.400 + 0.450) / 2, (0.400 + 0.950) / 2, 0.325
+    want = {"1": (-x, y, 0.45, 0.95), "2": (-x, -y, 0.45, 0.95), "3": (x, -y, 0.45, 0.95), "4": (x, y, 0.45, 0.95),
+            "5": (0, (3.75 - bar) / 2, 1.3, bar), "6": ((bar - 2.75) / 2, 0, bar, 2.3), "7": (0, (bar - 3.75) / 2, 1.3, bar), "8": ((2.75 - bar) / 2, 0, bar, 2.3)}
+    bad = []
+    for m in ("MK1", "MK2"):
+        have = {p: pads for (r, p), pads in d.pcb.own.items() if r == m}
+        bad += expect((have.keys() == want.keys(), f"{m} needs exactly eight pads"))
+        bad += [f"{m} pad {p} is not where the maker draws it" for p in want.keys() & have.keys() if len(have[p]) != 1 or max(abs(a - b) for a, b in zip(have[p][0], want[p])) > 0.01]
+    return sorted(bad)
+
+
+# Which pins the mark on the part itself is nearest to, where that is not pin 1
+MARK_AT = {"card": {"U1": "B2", "ANT1": "1 4", "D1": "2 3"}, "dock": {}}
+
+
+@check("Printed marks point to pin 1", "makers' drawings. The corner pads of Nordic's processor have no number, B2 is the next one inwards. Johanson's antenna has its mark at the end with the feed, pins 1 and 4. Kingbright's two-colour light has it between 2 and 3")
+def _(d):
+    bad = []
+    for name, b in (("card", d.pcb), ("dock", d.dock_pcb)):
+        count = {r: len({p for q, p in b.own if q == r and p}) for r, _ in b.own}
+        for ref in sorted(r for r in count if re.fullmatch(r"(U|MK|D|ANT)\d+", r) or (r.startswith("Y") and count[r] > 2)):
+            box = [q[:2] for (r, _), pads in b.own.items() if r == ref for q in pads]
+            mx, my = [(min(v) + max(v)) / 2 for v in zip(*box)]
+            for layer, where in (("F.SilkS", "on the board"), ("F.Fab", "in the assembly drawing")):
+                pins = "1" if (ref, layer) == ("D1", "F.Fab") else MARK_AT[name].get(ref, "1")
+                ink = b.mark(ref, layer)
+                m = centre(ink) if ink else (mx, my)
+                if math.dist(m, (mx, my)) < 0.2:
+                    bad += expect((layer == "F.Fab", f"{name}: nothing printed at {ref} says which way round it goes"))
+                    continue
+                if layer == "F.SilkS":
+                    bare = [at for _, _, at, layers in b.faces[ref] if layers & {"F.Mask", "*.Mask"}]
+                    far = min(outside(m, at) for p in pins.split() for at in b.own[(ref, p)])
+                    bad += expect((far <= 1.5, f"{name}: the mark of {ref} is {far:.1f} mm away from its pin"),
+                                  (sum(any(outside(q, at) == 0 for at in bare) for q in ink) <= len(ink) / 2, f"{name}: the mark of {ref} lies on bare metal, where the factory leaves it out"))
+                gx, gy = centre([centre([q[:2] for q in b.own[(ref, p)]]) for p in pins.split()])
+                off = abs((math.degrees(math.atan2(m[1] - my, m[0] - mx) - math.atan2(gy - my, gx - mx)) + 180) % 360 - 180)
+                bad += expect((off <= 30, f"{name}: the mark of {ref} {where} is {off:.0f} degrees away from pin {' and '.join(pins.split())}, seen from the middle of the part"))
+    return bad
+
+
+@check("Wire names are printed at their pads", "battery and motor wires are soldered by hand: 1 B+, 2 T (the battery's temperature sensor), 3 B-, 4 M+, 5 M-")
+def _(d):
+    bad = []
+    for word, pin in (("B+", "1"), ("T", "2"), ("B-", "3"), ("M+", "4"), ("M-", "5")):
+        at = [(x, y) for t, x, y, layer in d.pcb.words if t == word and layer == "F.SilkS"]
+        if len(at) != 1:
+            bad.append(f"{word} is printed {len(at)} times")
+            continue
+        far = {p: math.dist(at[0], d.pcb.pads[("J2", p)][0][:2]) for p in "12345"}
+        near = min(v for p, v in far.items() if p != pin)
+        bad += expect((far[pin] * 1.2 <= near, f"{word} is {far[pin]:.1f} mm from its own pad and {near:.1f} mm from another"))
     return bad
 
 
@@ -448,7 +662,7 @@ def segment_gap(a: Track, b: Track) -> float:
     return min(reach(a.a, b), reach(a.b, b), reach(b.a, a), reach(b.b, a)) - (a.width + b.width) / 2
 
 
-FAST = ("NAND_SCK", "NAND_MOSI", "NAND_MISO", "IMU_SCK", "IMU_MOSI", "IMU_MISO", "PDM_CLK", "PDM_DATA", "USB_DP", "USB_DM")
+FAST = ("NAND_SCK", "NAND_MOSI", "NAND_MISO", "PDM_CLK", "PDM_DATA", "USB_DP", "USB_DM")
 
 
 @check("Fast lines change layer beside a ground via", "good practice for edges of a few nanoseconds: the return current needs its own way between the ground layers close by")
@@ -571,6 +785,33 @@ def move(ref: str, dx: float, dy: float) -> Callable[[Design], None]:
     return f
 
 
+def flip(ref: str, layer: str) -> Callable[[Design], None]:
+    """Draws a part's lines on one layer upside down."""
+    def f(d: Design) -> None:
+        d.pcb.ink[(ref, layer)] = [(filled, [(x, -y) for x, y in shape]) for filled, shape in d.pcb.ink[(ref, layer)]]
+    return f
+
+
+def order(sheet: str, ref: str, code: str, column: str = "MPN") -> Callable[[Design], None]:
+    def f(d: Design) -> None:
+        next(r for r in getattr(d, sheet) if ref in r["RefDes"].split())[column] = code
+    return f
+
+
+def redraw(ref: str, change: Callable[[float, float], Point]) -> Callable[[Design], None]:
+    """Moves everything that is printed on the board for a part."""
+    def f(d: Design) -> None:
+        d.pcb.ink[(ref, "F.SilkS")] = [(filled, [change(x, y) for x, y in shape]) for filled, shape in d.pcb.ink[(ref, "F.SilkS")]]
+    return f
+
+
+def cover(ref: str, layer: str) -> Callable[[Design], None]:
+    """Takes a part's pads off one layer: F.Mask leaves them covered, F.Paste without solder."""
+    def f(d: Design) -> None:
+        d.pcb.faces[ref] = [(number, kind, at, layers - {layer}) for number, kind, at, layers in d.pcb.faces[ref]]
+    return f
+
+
 def both(*steps) -> Callable[[Design], None]:
     def f(d: Design) -> None:
         for s in steps:
@@ -591,21 +832,60 @@ FAULTS: List[Tuple[str, str, Callable[[Design], None]]] = [
     ("Power chip", "one 10 uF on VSYS instead of three, as in Rev C", both(rewire("card", "C3", "1", "FAULT"), rewire("card", "C4", "1", "FAULT"))),
     ("Power chip", "load-switch pin left floating, as in Rev C", rewire("card", "U2", "29", "FAULT")),
     ("Power chip", "VSET resistors swapped", both(put("value", "R1", "150k 1%"), put("value", "R2", "47k 1%"))),
-    ("Microphones", "both microphones on the same channel", rewire("card", "MK2", "2", "GND")),
+    ("Microphones", "both microphones on the same channel", rewire("card", "MK2", "3", "GND")),
+    ("Microphones", "supply and data swapped, as when the first Rev D's microphone is wired by the new one's numbers", both(swap("card", ("MK1", "1"), ("MK1", "4")), swap("card", ("MK2", "1"), ("MK2", "4")))),
     ("Microphones", "regulator input and output swapped", swap("card", ("U5", "1"), ("U5", "4"))),
     ("USB data lines", "D+ and D- crossed in the dock", swap("dock", ("J2", "2"), ("J2", "3"))),
-    ("Motion sensor", "interrupt not connected", rewire("card", "U6", "4", "FAULT")),
+    ("Vibration sensor", "clock and data swapped, as numbered in the preliminary datasheet", swap("card", ("U6", "2"), ("U6", "3"))),
+    ("Vibration sensor", "sensor on the left microphone's channel", rewire("card", "U6", "5", "GND")),
+    ("Vibration sensor", "sensor on the 1.8 V supply that never switches off", rewire("card", "U6", "1", "VDD_1V8")),
+    ("Vibration sensor", "analog sister part ordered by mistake", put("mpn", "U6", "SV01-003")),
+    ("Clock switch", "right microphone clocked past the switch", rewire("card", "MK2", "2", "PDM_CLK")),
+    ("Clock switch", "meeting and call crossed", swap("card", ("U9", "1"), ("U9", "3"))),
+    ("Clock switch", "cut-off clock left floating", rewire("card", "R17", "1", "FAULT")),
+    ("Clock switch", "select line floating", rewire("card", "R16", "1", "FAULT")),
+    ("Vibration sensor's pads", "land pattern mirrored", lambda d: d.pcb.pads.update({("U6", i): [(2 * d.pcb.at["U6"][0] - p[0], *p[1:]) for p in d.pcb.pads[("U6", i)]] for i in "123456"})),
+    ("Vibration sensor's pads", "five-pad pattern from the preliminary datasheet", lambda d: d.pcb.pads.pop(("U6", "6"))),
+    ("Microphones' pads", "numbered like the first Rev D's microphone", lambda d: d.pcb.own.update({("MK1", a): d.pcb.own[("MK1", b)] for a, b in (("1", "4"), ("4", "1"), ("2", "3"), ("3", "2"))})),
+    ("Printed marks point to pin 1", "a microphone's mark at the top left, as in the first Rev D", flip("MK1", "F.SilkS")),
+    ("Microphones' pads", "each pad turned by a quarter", lambda d: d.pcb.own.update({(r, p): [(x, y, h, w) for x, y, w, h in pads] for (r, p), pads in d.pcb.own.items() if r == "MK1"})),
+    ("Printed marks point to pin 1", "a mark in the right direction, but five times too far out", redraw("MK1", lambda x, y: (5 * x, 5 * y))),
+    ("Printed marks point to pin 1", "a mark on the bare metal of pad 1, where the factory leaves it out", redraw("MK1", lambda x, y: (-0.425 + 0.1 * x, 0.675 + 0.1 * y))),
+    ("Printed marks point to pin 1", "antenna without a mark at its feed, as in the first Rev D", lambda d: d.pcb.ink.update({("ANT1", "F.SilkS"): [s for s in d.pcb.ink[("ANT1", "F.SilkS")] if not s[0]]})),
+    ("Printed marks point to pin 1", "assembly drawing with pin 1 of a flash chip at the wrong corner", flip("U3", "F.Fab")),
+    ("Wire names are printed at their pads", "battery minus halfway to the next pad, as in the first Rev D", lambda d: d.pcb.words.__setitem__(slice(None), [("B-", 4.4, 25.0, l) if t == "B-" else (t, x, y, l) for t, x, y, l in d.pcb.words])),
     ("Motor driver", "enable pull-down missing", rewire("card", "R14", "1", "FAULT")),
     ("Shared two-wire bus", "no pull-up on SDA", rewire("card", "R3", "2", "FAULT")),
     ("Static-discharge parts", "clamp missing on the button", rewire("card", "D2", "1", "FAULT")),
     ("Programming contacts", "SWDIO and SWCLK crossed", swap("card", ("J3", "2"), ("J3", "4"))),
     ("Dock power", "one CC resistor missing", rewire("dock", "R2", "1", "FAULT")),
     ("Dock power", "current limiter bypassed", rewire("dock", "J2", "1", "VBUS_IN")),
+    ("Dock power", "the limiter's fault pin tied straight to 5 V", rewire("dock", "U2", "4", "VBUS_IN")),
+    ("Dock power", "capacitor at the port missing", rewire("dock", "C1", "1", "FAULT")),
+    ("Dock power", "capacitor behind the limiter missing", rewire("dock", "C2", "1", "FAULT")),
+    ("Dock power", "two-way surge clamp", lambda d: d.dock.mpn.update(D1="SMBJ5.0CA-TR")),
+    ("Dock power", "limit resistor of 18 k, about 1.4 A", lambda d: d.dock.value.update({r: "18k 1%" for r in d.dock.between(d.dock.of("U2", "5"), "GND", "R")})),
     ("Heights declared for the case", "switch height typed too low", put("height", "SW1", 1.20)),
     ("Parts can be ordered", "discontinued sensor back on the list", lambda d: d.bom[0].update(MPN="LIS25BATR")),
-    ("Parts can be ordered", "battery missing from the list, as in Rev C", lambda d: d.bom.__setitem__(slice(None), [r for r in d.bom if r["RefDes"] != "BT1"])),
+    ("Parts can be ordered", "microphone that is no longer made, as in the first Rev D", order("bom", "MK1", "MP34DT06JTR")),
+    ("Parts can be ordered", "dock switch its maker advises against for new designs, as in the first Rev D", order("dock_bom", "U2", "AP2552W6-7")),
+    ("Parts can be ordered", "a part that nobody has looked up", order("bom", "U7", "DRV2605LDGST")),
+    ("Parts can be ordered", "a second source that is no longer sold", lambda d: d.bom[0].update({"Also accepted": "CL05A225KP5NSNC (Samsung), GRM155R61A225KE95D (Murata)"})),
+    ("Parts can be ordered", "a second source written in a way that this check cannot read", order("bom", "C7", "GRM155R61A225KE95D", "Also accepted")),
+    ("Parts lists match the schematics", "battery missing from the list, as in Rev C", lambda d: d.bom.__setitem__(slice(None), [r for r in d.bom if r["RefDes"] != "BT1"])),
+    ("Parts lists match the schematics", "a vibration sensor ordered in place of the microphones", order("bom", "MK1", "SDV01-003")),
+    ("Parts lists match the schematics", "another chip in the same package ordered for the dock", order("dock_bom", "U2", "USBLC6-2SC6")),
+    ("Parts lists match the schematics", "the dock's surge clamp missing from the list", lambda d: d.dock_bom.__setitem__(slice(None), [r for r in d.dock_bom if r["RefDes"] != "D1"])),
+    ("Parts lists match the schematics", "one microphone ordered instead of two", order("bom", "MK1", "1", "Quantity")),
     ("Assembly file matches the board", "one part shifted 1 mm", lambda d: d.pnp[3].update({"Mid X": f"{float(d.pnp[3]['Mid X'].rstrip('m')) + 1:.3f}mm"})),
+    ("Assembly file matches the board", "a microphone missing from the file", lambda d: d.pnp.__setitem__(slice(None), [r for r in d.pnp if r["Designator"] != "MK1"])),
+    ("Assembly file matches the board", "a machine told to place the dock's spring pins, as in the first Rev D", lambda d: d.dock_pnp.append({"Designator": "J2", "Mid X": "31.500mm", "Mid Y": "-8.750mm", "Layer": "Top", "Rotation": "0.0"})),
+    ("Pads are connected as in the schematic", "a microphone's supply and ground exchanged on the board only", lambda d: d.pcb.net.update({("MK1", "3"): d.pcb.net[("MK1", "4")], ("MK1", "4"): d.pcb.net[("MK1", "3")]})),
+    ("Every placed part can be soldered", "a microphone's pads without solder paste", cover("MK1", "F.Paste")),
+    ("Every placed part can be soldered", "a microphone's pads under solder mask", cover("MK2", "F.Mask")),
+    ("Every placed part can be soldered", "the power chip's ground pad without its paste shapes", lambda d: d.pcb.faces.update(U2=[p for p in d.pcb.faces["U2"] if p[0]])),
     ("Capacitors close to their pins", "buck input capacitor 8 mm away, as in Rev C", move("C3", 8.0, 0.0)),
+    ("Capacitors close to their pins", "vibration sensor's capacitor 6 mm away", move("C38", -6.0, 0.0)),
     ("Capacitors close to their pins", "a supply pin without its via to the 1.8 V plane",
      lambda d: d.pcb.vias.__setitem__(slice(None), [v for v in d.pcb.vias if math.dist(v[1:3], d.pcb.pads[("U1", "N31")][0][:2]) > 1.7])),
     ("Switching loops and crystal lines are short", "32 MHz line 12 mm long, as in Rev C", lambda d: d.pcb.tracks.append(Track("XC1", "In2.Cu", 0.1, (10.0, 5.0), (22.0, 5.0)))),
@@ -748,7 +1028,7 @@ def rerun_kicad() -> Tuple[List[dict], List[dict]]:
 
 
 GATE_FILES = ("ecad/voxcard_main/voxcard_main.kicad_pcb", "ecad/voxdock/voxdock.kicad_pcb", "ecad/voxcard_main/voxcard_main.kicad_sch", "ecad/voxdock/voxdock.kicad_sch", "ecad/voxcard_main/exports/voxcard_main.net",
-              "ecad/voxdock/exports/voxdock.net", "ecad/voxcard_main/voxcard_main_bom.csv", "ecad/voxcard_main/voxcard_main_pnp.csv", "docs/rev_d_fit_check.json", "scripts/check_rev_d.py")
+              "ecad/voxdock/exports/voxdock.net", "ecad/voxcard_main/voxcard_main_bom.csv", "ecad/voxdock/voxdock_bom.csv", STATUS, "ecad/voxcard_main/voxcard_main_pnp.csv", "ecad/voxdock/voxdock_pnp.csv", "docs/rev_d_fit_check.json", "scripts/check_rev_d.py")
 
 
 def case_result() -> List[dict]:
@@ -781,12 +1061,16 @@ def main() -> int:
     print(f"\n{sum(not r['problems'] for r in rows)} of {len(rows)} checks pass; {len(seeded) - len(missed)} of {len(seeded)} planted faults caught")
     for s in missed:
         print(f"  NOT CAUGHT: {s['fault']} ({s['check']})")
+    with (ROOT / STATUS).open(encoding="utf-8") as record:
+        days = (date.today() - date.fromisoformat(min(r["Read on"] for r in csv.DictReader(record)))).days
+    if days > 30:
+        print(f"REMINDER: {STATUS} is {days} days old. Parts get discontinued, so look every order code up again before ordering.")
     passed = not missed and all(not r["problems"] for r in rows)
     if a.write:
         if not a.kicad:
             raise SystemExit("--write needs --kicad, so the saved result covers everything")
         out = {"revision": "D", "passed": passed, "made_from": provenance.made_from(GATE_FILES), "checks": rows, "planted_faults": seeded,
-               "not_covered": ["No board has been built. Radio range, battery life, sound quality and charging are unmeasured.", "The slide switch's height comes from a distributor listing, not a drawing.",
+               "not_covered": ["No board has been built. Radio range, battery life, sound quality and charging are unmeasured.", "Whether the vibration sensor picks up a phone call well enough is calculated, not measured.", "The slide switch's height comes from a distributor listing, not a drawing.",
                                "There is no product firmware. The test program in firmware/bringup has never run on a board."]}
         (ROOT / "docs/rev_d_quality_gate.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
         print("wrote docs/rev_d_quality_gate.json, passed:", passed)

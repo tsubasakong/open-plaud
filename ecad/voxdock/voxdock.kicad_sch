@@ -6,182 +6,11 @@
 	(paper "A3")
 	(title_block
 		(title "VoxDock")
-		(date "2026-12-26")
+		(date "2026-12-28")
 		(rev "D")
 		(company "VoxCard open hardware")
 	)
 	(lib_symbols
-		(symbol "VoxDock:AP2552W6-7"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at -8.89 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "AP2552W6-7"
-				(at -8.89 -6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "VoxDock:SOT-23-6"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP255x.pdf"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Adjustable current-limit USB power switch, SOT-23-6"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "AP2552W6-7_0_1"
-				(rectangle
-					(start -8.89 5.08)
-					(end 8.89 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "AP2552W6-7_1_1"
-				(pin power_in line
-					(at -11.43 2.54 0)
-					(length 2.54)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -11.43 0 0)
-					(length 2.54)
-					(name "~{EN}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -11.43 -2.54 0)
-					(length 2.54)
-					(name "ILIM"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 11.43 2.54 180)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 11.43 0 180)
-					(length 2.54)
-					(name "~{FAULT}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 11.43 -2.54 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-		)
 		(symbol "VoxDock:C_Small"
 			(pin_numbers
 				(hide yes)
@@ -1461,6 +1290,177 @@
 				)
 			)
 			(embedded_fonts no)
+		)
+		(symbol "VoxDock:TPS2552DBVR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -8.89 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS2552DBVR"
+				(at -8.89 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "VoxDock:SOT-23-6"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Adjustable current-limit USB power switch, SOT-23-6"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS2552DBVR_0_1"
+				(rectangle
+					(start -8.89 5.08)
+					(end 8.89 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS2552DBVR_1_1"
+				(pin power_in line
+					(at -11.43 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -11.43 0 0)
+					(length 2.54)
+					(name "~{EN}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -11.43 -2.54 0)
+					(length 2.54)
+					(name "ILIM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 11.43 2.54 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 11.43 0 180)
+					(length 2.54)
+					(name "~{FAULT}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 11.43 -2.54 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
 		)
 		(symbol "VoxDock:TestPoint"
 			(pin_numbers
@@ -3574,7 +3574,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/cd00001366.pdf"
 			(at 208.28 101.6 0)
 			(hide yes)
 			(effects
@@ -3592,7 +3592,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Littelfuse"
+		(property "Manufacturer" "STMicroelectronics"
 			(at 208.28 101.6 0)
 			(hide yes)
 			(effects
@@ -3601,7 +3601,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMBJ5.0A"
+		(property "MPN" "SMBJ5.0A-TR"
 			(at 208.28 101.6 0)
 			(hide yes)
 			(effects
@@ -3610,7 +3610,7 @@
 				)
 			)
 		)
-		(property "MaxHeight" "2.44"
+		(property "MaxHeight" "2.65"
 			(at 208.28 101.6 0)
 			(hide yes)
 			(effects
@@ -4113,7 +4113,7 @@
 		(uuid "a1aed388-caeb-518a-b882-8589e693bb55")
 	)
 	(symbol
-		(lib_id "VoxDock:AP2552W6-7")
+		(lib_id "VoxDock:TPS2552DBVR")
 		(at 294.64 106.68 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4129,7 +4129,7 @@
 				)
 			)
 		)
-		(property "Value" "AP2552W6-7"
+		(property "Value" "TPS2552DBV"
 			(at 294.64 97.54 0)
 			(effects
 				(font
@@ -4146,7 +4146,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP255x.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
 			(at 294.64 106.68 0)
 			(hide yes)
 			(effects
@@ -4164,7 +4164,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc."
+		(property "Manufacturer" "Texas Instruments"
 			(at 294.64 106.68 0)
 			(hide yes)
 			(effects
@@ -4173,7 +4173,7 @@
 				)
 			)
 		)
-		(property "MPN" "AP2552W6-7"
+		(property "MPN" "TPS2552DBVR"
 			(at 294.64 106.68 0)
 			(hide yes)
 			(effects
@@ -4702,7 +4702,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E105KA12D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71E105KA64D"
 			(at 340.36 106.68 0)
 			(hide yes)
 			(effects
@@ -4729,7 +4729,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GCM188R71E105KA64D"
 			(at 340.36 106.68 0)
 			(hide yes)
 			(effects

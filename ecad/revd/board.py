@@ -155,7 +155,9 @@ class Pcb:
         r.SetTextSize(vec(0.5, 0.5))
         r.SetTextThickness(mm(0.08))
         r.SetLayer(pcbnew.B_Fab if fp.GetLayer() == B else pcbnew.F_Fab)
-        r.SetPosition(fp.GetPosition())
+        # In the middle of the part. A large pad there carries its own number, so then the name goes above that.
+        under = max((p.GetBoundingBox().GetHeight() for p in fp.Pads() if p.HitTest(fp.GetPosition())), default=0)
+        r.SetPosition(fp.GetPosition() - vec(0, 0.36 * under / mm(1) if under > mm(2) else 0))
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             num = str(pad.GetNumber())

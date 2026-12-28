@@ -7,7 +7,7 @@ docked fit can be checked by simply putting both models in one space. Board data
 What changed from Rev C, and why
   - The card now sits in a recess of its own size. The old 10 mm groove was narrower than the 54 mm card.
   - The spring pins are modelled at their real 6.99 mm height and compress 0.70 mm, half their travel.
-  - One magnet each side of the pins pulls the card down with about 7 N; the pins push up with about 2.4 N.
+  - One magnet each side of the pins pulls the card down, together with about 8 N; the pins push up with about 2.4 N.
   - The circuit board hangs from the cradle, so the pin height depends on one printed part only.
   - Screws bite into 1.6 mm holes (M2), not 2.1 mm clearance holes.
 """

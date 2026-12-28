@@ -7,10 +7,10 @@ Part positions, holes and heights come from the KiCad board through board_data.p
 What changed from Rev C, and why
   - The antenna corner is plastic on all sides (polycarbonate with 20 % glass). An aluminium wall next to the antenna
     left under 1 % radiated power.
-  - The board sits 0.2 mm lower, giving 1.40 mm above it, and the lid is hollowed over the two switches.
+  - The board sits 0.2 mm lower, giving 1.40 mm above it, and the lid is hollowed over the two switches and the vibration sensor.
   - Six M1.2 screws hold the lid, so the battery can be replaced without breaking a glue joint.
   - Pillars pass through the board, locate it and ground the case on bare copper rings.
-  - The lid's sound holes sit over the microphones' real ports, 0.78 mm off the package centre.
+  - The lid's sound holes sit over the microphones' real ports, 0.97 mm off the package centre.
   - Dock magnets sit either side of the contacts, and the contact holes go right through.
   - A cross rib and a thicker lid protect the battery from a thumb press.
 """
@@ -56,8 +56,8 @@ PILLAR_D, PILLAR_TOP, SHOULDER_D = 2.20, 2.50, 3.50
 TAP_D, TAP_BOTTOM = 0.95, 0.65                               # M1.2 x 0.25 tapping drill
 WASHER_T = 0.25                                              # silicone washer between lid and board, fitted height
 
-# ---- Microphones (ST DS12698 figure 11: port 0.78 mm from the centre, away from pin 1) ----------------
-MIC_PORT = 0.78
+# ---- Microphones (Syntiant SPK0641HT4H-1 datasheet Rev D-1, page 7: hole 1.03 mm from the edge at pins 2 and 3) ----
+MIC_PORT = 0.97
 
 
 def _port(ref: str) -> Tuple[float, float]:
@@ -69,14 +69,22 @@ def _port(ref: str) -> Tuple[float, float]:
 
 
 MIC_PORTS = [_port("MK1"), _port("MK2")]
-MIC_HOLE_D, GASKET_ID, GASKET_OD = 1.00, 1.00, 2.40
+MIC_HOLE_D, GASKET_ID, GASKET_OD = 1.30, 1.20, 2.40          # the maker wants 1.0 to 1.5 mm in the case and at least 1.0 mm in the seal
+MIC_LEAST = 0.90                                             # body height 1.00 +/-0.10 mm. The part's own height is the most
+GASKET_T = 0.80                                              # soft foam as bought
+
+# ---- Vibration sensor (Goertek SDV01-003 datasheet 1.2, figures 4 and 5) ------------------------------------
+VIB = P["U6"]
+VENT_X = VIB.x + math.copysign(0.73, VIB.pads["2"][0] - VIB.x)     # the vent hole in its lid, on the side of pads 1 to 3
+SEAL_D, SEAL_T = 2.00, 0.07                                  # tape dot that closes the hole after soldering
+HOLLOW = 0.25                                                # how deep the lid is hollowed over the tallest parts
 
 # ---- Battery bay ---------------------------------------------------------------------------------
 BAT_W, BAT_H, BAT_T = 37.50, 38.00, 2.00                      # largest pack that fits, tape and label included
 BAT_X, BAT_Y = -18.65, 5.00
 LID_PAD = 0.10                                               # extra lid thickness over the battery
 CROSS_RIB = (-15.60, -14.40, -2.00)                          # Y from, Y to, X to
-MOTOR_X, MOTOR_Y, MOTOR_D, MOTOR_T = -28.00, -20.40, 8.00, 2.00
+MOTOR_X, MOTOR_Y, MOTOR_D, MOTOR_T = -28.00, -20.40, 8.10, 2.30            # Vybronics VCLP0820B004L, 2.1 +/-0.1 mm, on its own 0.1 mm tape
 
 # ---- Dock contacts, magnets, phone ring --------------------------------------------------------------
 CONTACTS = [P["J1"].pads[str(i)] for i in range(1, 5)]
@@ -179,7 +187,8 @@ with BuildPart() as _lid:
         _rod(_x, _y, MIC_HOLE_D, TRAY_TOP - 0.1, CARD_THK + 0.1, CUT)
     _rod(P["D1"].x, P["D1"].y, 1.60, TRAY_TOP - 0.1, CARD_THK + 0.1, CUT)
     for _s in (BTN, SLD):                                                          # hollows over the two switches
-        _slab(_s.box[0] - 0.3, _s.box[1] - 0.6, IN_X, _s.box[3] + 0.6, TRAY_TOP - 0.1, TRAY_TOP + 0.25, CUT)   # deep enough for the tallest switch on a 0.90 mm board
+        _slab(_s.box[0] - 0.3, _s.box[1] - 0.6, IN_X, _s.box[3] + 0.6, TRAY_TOP - 0.1, TRAY_TOP + HOLLOW, CUT)   # deep enough for the tallest switch on a 0.90 mm board
+    _slab(VIB.box[0] - 0.3, VIB.box[1] - 0.3, VIB.box[2] + 0.3, VIB.box[3] + 0.3, TRAY_TOP - 0.1, TRAY_TOP + HOLLOW, CUT)   # and over the vibration sensor
 
 _tongue_top = LAP_AL + TONGUE                                # 0.60, just below the board
 with BuildPart() as _claim_t:                                # what the plastic takes out of the tray
@@ -225,8 +234,8 @@ with BuildPart() as _b:
         _slab(_x - 2.80, _y0 - 1.0, _x + 2.80, _y, PCB_Z0 - 0.1, PCB_Z1 + 0.1, CUT)
 main_pcb = _only(_b.part, "Main_PCB_6L_FR4", Color(0.11, 0.36, 0.22))
 
-NAMES = {"U1": "U1_nRF5340", "U2": "U2_nPM1300", "U3": "U3_W25N04KW", "U4": "U4_W25N04KW", "U5": "U5_TPS7A20", "U6": "U6_LSM6DSV16X", "U7": "U7_DRV2605L",
-         "U8": "U8_USBLC6", "MK1": "MK1_MP34DT06J", "MK2": "MK2_MP34DT06J", "ANT1": "ANT1_2450AT18D0100", "D1": "D1_Status_LED", "SW1": "SW1_EVQP7J01P", "SW2": "SW2_MSK12C02"}
+NAMES = {"U1": "U1_nRF5340", "U2": "U2_nPM1300", "U3": "U3_W25N04KW", "U4": "U4_W25N04KW", "U5": "U5_TPS7A20", "U6": "U6_SDV01_003", "U7": "U7_DRV2605L",
+         "U8": "U8_USBLC6", "U9": "U9_SN74LVC1G3157", "MK1": "MK1_SPK0641HT4H", "MK2": "MK2_SPK0641HT4H", "ANT1": "ANT1_2450AT18D0100", "D1": "D1_Status_LED", "SW1": "SW1_EVQP7J01P", "SW2": "SW2_MSK12C02"}
 LOOK = {"MK": Color(0.76, 0.66, 0.38), "AN": Color(0.86, 0.84, 0.78), "SW": Color(0.72, 0.73, 0.75), "D": Color(0.90, 0.92, 0.88), "L": Color(0.35, 0.35, 0.37),
         "C": Color(0.74, 0.62, 0.48), "Y": Color(0.80, 0.80, 0.78)}
 
@@ -276,12 +285,12 @@ def _bezel() -> None:                                        # a plug in the flo
 contact_bezel = _part("Contact_Bezel", PLASTIC, _bezel)
 contact_support = _part("Contact_Support_Pad", Color(0.55, 0.56, 0.60),      # stops the dock's spring pins from bowing the board
                         lambda: _slab(J1_X - 5.0, J1_Y - 1.5, J1_X + 5.0, J1_Y + 1.5, PCB_Z1, TRAY_TOP))
-PMIC, IMU, LED = P["U2"], P["U6"], P["D1"]
+PMIC, LED = P["U2"], P["D1"]
 thermal_pad = _part("Thermal_Pad", Color(0.30, 0.58, 0.82), lambda: _slab(PMIC.x - 2.4, PMIC.y - 2.4, PMIC.x + 2.4, PMIC.y + 2.4, PCB_Z1 + PMIC.height, TRAY_TOP))
 gaskets = [_part(f"Mic_Gasket_{i}", DARK, lambda q=q, i=i: _rod(q[0], q[1], GASKET_OD, PCB_Z1 + P[f"MK{i}"].height, TRAY_TOP),
                  lambda q=q: _rod(q[0], q[1], GASKET_ID, PCB_Z1, TRAY_TOP + 0.1, CUT)) for i, q in enumerate(MIC_PORTS, 1)]
-sensor_shim = _part("Sensor_Shim", Color(0.82, 0.36, 0.28),                  # stiff: carries the phone's vibration from the case into the board
-                    lambda: _slab(IMU.x - 1.7, IMU.y - 1.5, IMU.x + 1.7, IMU.y + 1.5, FLOOR, PCB_Z0))
+sensor_shim = _part("Sensor_Shim", Color(0.82, 0.36, 0.28), lambda: _slab(*VIB.box, FLOOR, PCB_Z0))      # stiff: carries the phone's vibration from the case into the board
+sensor_seal = _part("Sensor_Vent_Seal", Color(0.88, 0.62, 0.20), lambda: _rod(VENT_X, VIB.y, SEAL_D, PCB_Z1 + VIB.height, PCB_Z1 + VIB.height + SEAL_T))
 washers = [_part(f"Board_Washer_{i}", Color(0.86, 0.86, 0.84), lambda q=q: _rod(q[0], q[1], 3.50, PCB_Z1, PCB_Z1 + WASHER_T),
                  lambda q=q: _rod(q[0], q[1], 2.60, PCB_Z1 - 0.1, PCB_Z1 + WASHER_T + 0.1, CUT)) for i, q in enumerate(PILLARS, 1)]
 screws = [_part(f"Screw_M1.2x2_{i}", Color(0.30, 0.31, 0.33), lambda q=q: _rod(q[0], q[1], SCREW_HEAD_D, SCREW_SEAT, SCREW_SEAT + SCREW_HEAD_H),
@@ -306,7 +315,7 @@ record_button = _part("Record_Button", Color(0.84, 0.24, 0.20), _button)
 mode_slider = _part("Mode_Slider", Color(0.26, 0.28, 0.32), _slider)
 
 all_solids: List[Solid] = [bottom_tray, tray_corner, top_lid, lid_corner, magsafe_ring, battery, battery_foam, motor, *dock_magnets, main_pcb, *ic_solids, thermal_pad,
-                           *gaskets, sensor_shim, *washers, contact_bezel, contact_support, light_pipe, record_button, mode_slider, *screws]
+                           *gaskets, sensor_shim, sensor_seal, *washers, contact_bezel, contact_support, light_pipe, record_button, mode_slider, *screws]
 model = Compound(children=all_solids, label="VoxCard_RevD_Assembly")
 result = model
 

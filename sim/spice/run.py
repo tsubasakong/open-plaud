@@ -98,10 +98,11 @@ def draw(buck: Dict[str, np.ndarray], bus: Dict[str, np.ndarray], got: Dict[str,
 
 def microphone_noise() -> Dict[str, float]:
     """Worst case: the 3.0 V supply in its low-power mode, 50 mV peak to peak (Nordic), falling in the band that the
-    regulator suppresses by 75 dB (TPS7A20, 10-100 kHz at 20 mA). The microphone (MP34DT06J) turns 100 mV peak to peak on
-    its supply into -90 dBFS, and its own noise is 64 dB below a 94 dB tone, which is itself 26 dB below full scale."""
+    regulator suppresses by 75 dB (TPS7A20, 10-100 kHz at 20 mA). The microphone (SPK0641HT4H-1) turns 100 mV peak to peak
+    on its supply into at most -90 dBFS, and its own noise is 64.5 dB below a 94 dB tone, which is itself 26 dB below full
+    scale."""
     at_mic = 50e-3 * 10 ** (-75 / 20)
-    return {"ripple reaching the microphones, uV peak to peak": round(at_mic * 1e6, 1), "in the recording, dBFS": round(-90 + 20 * np.log10(at_mic / 0.1)), "the microphone's own noise, dBFS": -26 - 64}
+    return {"ripple reaching the microphones, uV peak to peak": round(at_mic * 1e6, 1), "in the recording, dBFS": round(-90 + 20 * np.log10(at_mic / 0.1)), "the microphone's own noise, dBFS": -26 - 64.5}
 
 
 def main() -> None:

@@ -1687,7 +1687,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "AP2552W6-7"
+	(symbol "TPS2552DBVR"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -1699,7 +1699,7 @@
 				)
 			)
 		)
-		(property "Value" "AP2552W6-7"
+		(property "Value" "TPS2552DBVR"
 			(at -8.89 -6.35 0)
 			(effects
 				(font
@@ -1716,7 +1716,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP255x.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -1734,7 +1734,7 @@
 				)
 			)
 		)
-		(symbol "AP2552W6-7_0_1"
+		(symbol "TPS2552DBVR_0_1"
 			(rectangle
 				(start -8.89 5.08)
 				(end 8.89 -5.08)
@@ -1747,7 +1747,7 @@
 				)
 			)
 		)
-		(symbol "AP2552W6-7_1_1"
+		(symbol "TPS2552DBVR_1_1"
 			(pin power_in line
 				(at -11.43 2.54 0)
 				(length 2.54)

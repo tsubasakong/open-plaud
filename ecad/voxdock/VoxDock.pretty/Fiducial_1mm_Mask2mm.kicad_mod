@@ -57,16 +57,6 @@
 		(fill no)
 		(layer "F.Fab")
 	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
-		(layer "F.Fab")
-		(effects
-			(font
-				(size 0.5 0.5)
-				(thickness 0.08)
-			)
-		)
-	)
 	(pad "" smd circle
 		(at 0 0)
 		(size 1 1)

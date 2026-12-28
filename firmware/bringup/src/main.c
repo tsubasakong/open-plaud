@@ -54,6 +54,9 @@ static const struct device *const lights = DEVICE_DT_GET(DT_NODELABEL(lights));
 
 static uint8_t restart_cause;
 
+/* What a test ends with. OPEN: nothing is wrong, but the test has not proved what it is for. */
+enum verdict { FAILED = false, PASSED = true, OPEN };
+
 /* Prints one finding and says whether it is what a good board gives. */
 static __printf_like(2, 3) bool check(bool good, const char *text, ...)
 {
@@ -82,7 +85,7 @@ static void look(const char *text)
 
 /* ---- 0. Crystals ------------------------------------------------------------------------------------------------ */
 
-static bool test_crystals(void)
+static enum verdict test_crystals(void)
 {
 	const struct device *const hfclk = DEVICE_DT_GET(DT_NODELABEL(hfclk));
 	nrf_clock_lfclk_t source = NRF_CLOCK_LFCLK_RC;
@@ -162,7 +165,7 @@ static int charger_milli(enum sensor_channel channel)
 	return (int)sensor_value_to_milli(&value);
 }
 
-static bool test_power_chip(void)
+static enum verdict test_power_chip(void)
 {
 	const struct device *const vdd_1v8 = DEVICE_DT_GET(DT_NODELABEL(vdd_1v8));
 	const struct device *const vdd_3v0 = DEVICE_DT_GET(DT_NODELABEL(vdd_3v0));
@@ -203,7 +206,7 @@ static bool test_power_chip(void)
 	return yes(button & BUTTON_RELEASED, "record button is released") && good;
 }
 
-/* ---- 2 and 3. Chips on the SPI ports ---------------------------------------------------------------------------- */
+/* ---- 2. Flash chips --------------------------------------------------------------------------------------------- */
 
 #define SPI_BYTES (SPI_WORD_SET(8) | SPI_TRANSFER_MSB)
 
@@ -211,7 +214,6 @@ static const struct spi_dt_spec nand[] = {
 	SPI_DT_SPEC_GET(DT_NODELABEL(nand0), SPI_BYTES),
 	SPI_DT_SPEC_GET(DT_NODELABEL(nand1), SPI_BYTES),
 };
-static const struct spi_dt_spec imu = SPI_DT_SPEC_GET(DT_NODELABEL(imu), SPI_BYTES);
 
 /* Sends one command byte. The answer's first byte arrives together with the command and means nothing. */
 static int spi_ask(const struct spi_dt_spec *chip, uint8_t command, uint8_t *answer, size_t size)
@@ -241,7 +243,7 @@ static bool selects_are_separate(void)
 	return follows == 0;
 }
 
-static bool test_flash(void)
+static enum verdict test_flash(void)
 {
 	static const uint8_t expected[] = DT_PROP(DT_NODELABEL(nand0), jedec_id);
 	static const char *const names[] = {"U3", "U4"};
@@ -267,22 +269,7 @@ static bool test_flash(void)
 	return good;
 }
 
-static bool test_sensor(void)
-{
-	uint8_t answer[2] = {0};
-	int err;
-
-	if (!yes(spi_is_ready_dt(&imu), "SPI port is ready")) {
-		return false;
-	}
-
-	/* Register 0F. The top bit means "read". */
-	err = spi_ask(&imu, 0x80 | 0x0F, answer, sizeof(answer));
-
-	return check(err == 0 && answer[1] == 0x70, "U6 says %02X (70, error %d)", answer[1], err);
-}
-
-/* ---- 4. Microphones --------------------------------------------------------------------------------------------- */
+/* ---- 3 and 4. Sound --------------------------------------------------------------------------------------------- */
 
 #define SAMPLE_RATE	 16000
 #define BLOCK_SAMPLES	 (SAMPLE_RATE / 10)
@@ -293,9 +280,38 @@ static bool test_sensor(void)
 
 K_MEM_SLAB_DEFINE_STATIC(sound_blocks, BLOCK_BYTES, 8, 4);
 
+static const struct device *const sound_supply = DEVICE_DT_GET(DT_NODELABEL(mic_supply));
+static const struct device *const sound_port = DEVICE_DT_GET(DT_NODELABEL(pdm0));
+static const struct gpio_dt_spec call_select = GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), call_select_gpios);
+
+/* The left channel is always the microphone MK1. The switch U9 decides who answers on the right one. */
+enum right_channel {
+	MEETING,    /* the microphone MK2 */
+	PHONE_CALL, /* the vibration sensor U6 */
+};
+
+/*
+ * In dB, on both channels. A quiet room needs the most that the port offers. The datasheet gives U6's output only for a
+ * slower clock. An older one says 16 dB less for a clock like this one: 1 g would be -31 dBFS, and U6's own noise less
+ * than one step of a 16-bit number. The motor gets much less gain, in case U6 is as strong as at the slower clock.
+ */
+#define GAIN_ROOM  20
+#define GAIN_MOTOR (-10)
+
+/* In dBFS, with GAIN_ROOM. The microphones' own noise gives about -70. U6's gives -65 to -90, a dead part -99. */
+#define QUIETEST_MICROPHONE   (-80)
+#define QUIETEST_VIBRATION    (-95)
+#define NOISE_OF_A_LOOSE_WIRE (-10)
+
 struct sound {
 	int64_t sum;
 	int64_t squares;
+};
+
+struct recording {
+	struct sound left;
+	struct sound right;
+	struct sound difference;
 };
 
 static void add_sample(struct sound *sound, int sample)
@@ -305,27 +321,42 @@ static void add_sample(struct sound *sound, int sample)
 }
 
 /* Mean square around the mean, so that a constant offset does not count as sound. */
-static int64_t power(const struct sound *sound)
+static float power(const struct sound *sound)
 {
 	const int64_t n = SAMPLES_MEASURED;
 
-	return (sound->squares * n - sound->sum * sound->sum) / (n * n);
+	return (float)(sound->squares * n - sound->sum * sound->sum) / (float)(n * n);
 }
 
-/* In dBFS: 0 is the loudest pure tone that fits into 16 bits. */
-static int level(int64_t mean_square)
+/* In dBFS: 0 is the loudest pure tone that fits into 16 bits, -99 means no change at all. */
+static int level(const struct sound *sound)
 {
-	return mean_square > 0 ? (int)(10.0f * log10f((float)mean_square / BIT(29)) - 0.5f) : -99;
+	const float mean_square = power(sound);
+
+	return mean_square > 0 ? MAX((int)(10.0f * log10f(mean_square / BIT(29)) - 0.5f), -99) : -99;
 }
 
-/* One second of sound: MK1, MK2, and the difference between the two. */
-static int record(const struct device *port, struct sound heard[3])
+/* The supply stays on once it is on. */
+static bool switch_sound_on(void)
+{
+	static bool on;
+
+	if (!on) {
+		on = device_is_ready(sound_supply) && device_is_ready(sound_port) &&
+		     gpio_is_ready_dt(&call_select) && regulator_enable(sound_supply) == 0;
+		k_msleep(100);
+	}
+
+	return yes(on, "sound supply U5 is switched on");
+}
+
+static int read_blocks(struct recording *heard)
 {
 	for (int block = 0; block < BLOCKS_THROWN + BLOCKS_USED; block++) {
 		const int16_t *samples;
 		void *buffer;
 		size_t size;
-		int err = dmic_read(port, 0, &buffer, &size, 1000);
+		int err = dmic_read(sound_port, 0, &buffer, &size, 1000);
 
 		if (err != 0) {
 			return err;
@@ -333,12 +364,12 @@ static int record(const struct device *port, struct sound heard[3])
 
 		samples = buffer;
 		for (int i = 0; block >= BLOCKS_THROWN && i < BLOCK_SAMPLES; i++) {
-			int mk1 = samples[2 * i];
-			int mk2 = samples[2 * i + 1];
+			int left = samples[2 * i];
+			int right = samples[2 * i + 1];
 
-			add_sample(&heard[0], mk1);
-			add_sample(&heard[1], mk2);
-			add_sample(&heard[2], mk1 - mk2);
+			add_sample(&heard->left, left);
+			add_sample(&heard->right, right);
+			add_sample(&heard->difference, left - right);
 		}
 		k_mem_slab_free(&sound_blocks, buffer);
 	}
@@ -346,22 +377,27 @@ static int record(const struct device *port, struct sound heard[3])
 	return 0;
 }
 
-static bool test_microphones(void)
+/*
+ * One second of sound. U9 may only be turned while the sound clock stands still. The clock's pin is low before the
+ * first recording and after each one.
+ */
+static bool record(enum right_channel source, int8_t gain_db, struct recording *heard)
 {
-	const struct device *const supply = DEVICE_DT_GET(DT_NODELABEL(mic_supply));
-	const struct device *const port = DEVICE_DT_GET(DT_NODELABEL(pdm0));
 	struct pcm_stream_cfg stream = {
 		.pcm_rate = SAMPLE_RATE,
 		.pcm_width = 16,
 		.block_size = BLOCK_BYTES,
-		.gain_db = 10,
+		.gain_db = gain_db,
 		.mem_slab = &sound_blocks,
 	};
 	struct dmic_cfg config = {
-		/* The microphones accept 1.2 to 3.25 MHz. Zephyr picks 1.28 MHz, which gives exactly 16 kHz. */
+		/*
+		 * The microphones accept 1.0 to 4.8 MHz, the vibration sensor 1.17 to 3.1. Zephyr picks 1.28 MHz,
+		 * which gives exactly 16 kHz.
+		 */
 		.io = {
 			.min_pdm_clk_freq = 1200000,
-			.max_pdm_clk_freq = 3250000,
+			.max_pdm_clk_freq = 3100000,
 			.min_pdm_clk_dc = 40,
 			.max_pdm_clk_dc = 60,
 		},
@@ -371,48 +407,76 @@ static bool test_microphones(void)
 			.req_num_chan = 2,
 			/*
 			 * MK1 has its select pin on ground and is read at the rising clock edge. Zephyr's usual
-			 * order starts with the falling edge and would put MK2 first.
+			 * order starts with the falling edge and would put the right channel first.
 			 */
 			.req_chan_map_lo = dmic_build_channel_map(0, 0, PDM_CHAN_RIGHT) |
 					   dmic_build_channel_map(1, 0, PDM_CHAN_LEFT),
 		},
 	};
-	struct sound heard[3] = {0};
-	int64_t mk1, mk2, difference;
-	bool good = true;
 	int err;
 
-	if (!yes(device_is_ready(supply) && device_is_ready(port), "microphone port is ready")) {
-		return false;
+	memset(heard, 0, sizeof(*heard));
+
+	err = gpio_pin_configure_dt(&call_select, source == PHONE_CALL ? GPIO_OUTPUT_ACTIVE : GPIO_OUTPUT_INACTIVE);
+	if (err == 0) {
+		err = dmic_configure(sound_port, &config);
+	}
+	if (err == 0) {
+		err = dmic_trigger(sound_port, DMIC_TRIGGER_START);
+	}
+	if (err == 0) {
+		err = read_blocks(heard);
+		dmic_trigger(sound_port, DMIC_TRIGGER_STOP);
+		k_msleep(10); /* until the clock stands still */
 	}
 
-	good &= yes(regulator_enable(supply) == 0, "microphone supply U5 is switched on");
+	return check(err == 0, "one second of recording ended with error %d (0)", err);
+}
+
+static bool alive(const char *name, const struct sound *sound, int quietest)
+{
+	return check(IN_RANGE(level(sound), quietest, NOISE_OF_A_LOOSE_WIRE), "%s gives %d dBFS (%d to %d), offset %d",
+		     name, level(sound), quietest, NOISE_OF_A_LOOSE_WIRE, (int)(sound->sum / SAMPLES_MEASURED));
+}
+
+/* Both channels share one wire. If the part on one of them is silent, the wire keeps the other one's last bit. */
+static bool two_signals(const struct recording *heard, const char *question)
+{
+	return yes(power(&heard->difference) > power(&heard->left) / 1000, question);
+}
+
+static enum verdict test_microphones(void)
+{
+	struct recording heard;
+	bool good;
+
+	if (!switch_sound_on()) {
+		return false;
+	}
 	look("TP4 should now read about 1.8 V. The supply stays on.");
-	k_msleep(100);
-
-	err = dmic_configure(port, &config);
-	if (err == 0) {
-		err = dmic_trigger(port, DMIC_TRIGGER_START);
-	}
-	if (err == 0) {
-		err = record(port, heard);
-		dmic_trigger(port, DMIC_TRIGGER_STOP);
-	}
-	if (!check(err == 0, "one second of recording ended with error %d (0)", err)) {
+	if (!record(MEETING, GAIN_ROOM, &heard)) {
 		return false;
 	}
 
-	/* Below -87 the numbers hardly change at all. Above -10 it is noise from a loose wire, not a room. */
-	mk1 = power(&heard[0]);
-	mk2 = power(&heard[1]);
-	difference = power(&heard[2]);
-	good &= check(IN_RANGE(level(mk1), -87, -10), "MK1 hears %d dBFS (-87 to -10), offset %d", level(mk1),
-		      (int)(heard[0].sum / SAMPLES_MEASURED));
-	good &= check(IN_RANGE(level(mk2), -87, -10), "MK2 hears %d dBFS (-87 to -10), offset %d", level(mk2),
-		      (int)(heard[1].sum / SAMPLES_MEASURED));
+	good = alive("MK1", &heard.left, QUIETEST_MICROPHONE);
+	good &= alive("MK2", &heard.right, QUIETEST_MICROPHONE);
 
-	/* Both share one wire. If one of them is silent, the wire keeps the other one's last bit. */
-	return yes(difference > mk1 / 1000, "MK1 and MK2 are two different signals") && good;
+	return two_signals(&heard, "MK1 and MK2 are two different signals") && good;
+}
+
+static enum verdict test_vibration_sensor(void)
+{
+	struct recording heard;
+	bool good;
+
+	if (!switch_sound_on() || !record(PHONE_CALL, GAIN_ROOM, &heard)) {
+		return false;
+	}
+
+	good = alive("U6", &heard.right, QUIETEST_VIBRATION);
+	printk("        Whether U6 feels movement comes out in test 5, with the motor on the board.\n");
+
+	return two_signals(&heard, "MK1 and U6 are two different signals") && good;
 }
 
 /* ---- 5. Motor and lights ---------------------------------------------------------------------------------------- */
@@ -453,37 +517,79 @@ static bool diagnose_motor(uint8_t *status)
 	return busy == 0 && i2c_reg_read_byte_dt(&motor, MOTOR_STATUS, status) == 0;
 }
 
-static bool run_motor(void)
+/* By how many dB the right channel is louder than the left one */
+static int lead(const struct recording *heard)
 {
+	return level(&heard->right) - level(&heard->left);
+}
+
+/*
+ * The motor shakes U6 directly, while a microphone mostly hears its buzz. So U6 gains on MK1 once the motor runs, by
+ * about 20 dB or more in a rough calculation. If U9 has not turned, MK2 is still on the right channel, and gains less
+ * than 10. Comparing with a recording at rest leaves out how strong U6's output is, which nobody has measured yet.
+ */
+static int gained(const struct recording *at_rest, const struct recording *running)
+{
+	return lead(running) - lead(at_rest);
+}
+
+/* In dBFS, with GAIN_MOTOR. A motor gives about -60 or more. Without one, rounding alone can look like 13 dB gained. */
+#define QUIETEST_MOTOR (-75)
+
+static bool feels_motor(const struct recording *at_rest, const struct recording *running)
+{
+	return level(&running->right) >= QUIETEST_MOTOR && gained(at_rest, running) >= 12;
+}
+
+static enum verdict run_motor(void)
+{
+	struct recording at_rest, running;
 	uint8_t status = 0;
-	bool good;
+	bool checked, heard, good, noticed;
 	int err;
 
 	err = i2c_reg_read_byte_dt(&motor, MOTOR_STATUS, &status);
 	if (!check(err == 0 && status >> 5 == 7, "U7 is chip type %d (7, error %d)", status >> 5, err)) {
-		return false;
+		return FAILED;
 	}
 
-	good = yes(diagnose_motor(&status), "U7 has finished its own check of the motor");
-	if (good) {
-		look(status & STATUS_NO_MOTOR
-			     ? "U7 finds no motor. Right until the motor is soldered, a fault afterwards."
-			     : "U7 finds a motor.");
-	}
+	good = checked = yes(diagnose_motor(&status), "U7 has finished its own check of the motor");
+
+	heard = switch_sound_on() && record(PHONE_CALL, GAIN_ROOM, &at_rest);
 
 	/* Full strength is 3 V, the motor's rated voltage. */
 	good &= yes(i2c_reg_write_byte_dt(&motor, MOTOR_MODE, MODE_PLAY) == 0 &&
 			    i2c_reg_write_byte_dt(&motor, MOTOR_STRENGTH, 127) == 0,
 		    "U7 drives the motor");
-	k_msleep(500);
+	if (heard) {
+		heard = record(PHONE_CALL, GAIN_MOTOR, &running);
+	} else {
+		k_msleep(1000);
+	}
 	i2c_reg_write_byte_dt(&motor, MOTOR_STRENGTH, 0);
 	i2c_reg_write_byte_dt(&motor, MOTOR_MODE, MODE_STANDBY);
 
+	good &= heard;
+
+	noticed = checked && !(status & STATUS_NO_MOTOR);
+	if (noticed) {
+		look("U7 finds a motor.");
+		good &= heard && check(feels_motor(&at_rest, &running),
+				       "U6 feels the motor: it gives %d dBFS (%d or more) and gains %d dB on MK1 (12 or more)",
+				       level(&running.right), QUIETEST_MOTOR, gained(&at_rest, &running));
+	} else if (heard && feels_motor(&at_rest, &running)) {
+		/* The motor has 80 to 150 ohm. TI does not say up to how many U7 notices one. */
+		noticed = true;
+		look("U7 finds no motor, but U6 feels one run. That is fine, U7 may not notice this kind.");
+	} else {
+		look("No motor noticed. Right until the motor is connected, a fault afterwards.");
+	}
+
 	err = i2c_reg_read_byte_dt(&motor, MOTOR_STATUS, &status);
 	good &= yes(err == 0 && !(status & STATUS_OVERLOAD), "U7 stayed free of overload");
-	look("With the motor soldered: did the card buzz?");
+	look("With a motor connected: did it buzz?");
 
-	return good;
+	return !good ? FAILED : noticed ? PASSED : OPEN;
 }
 
 static bool show_light(uint32_t light)
@@ -495,32 +601,31 @@ static bool show_light(uint32_t light)
 	return led_off(lights, light) == 0 && good;
 }
 
-static bool test_motor_and_lights(void)
+static enum verdict test_motor_and_lights(void)
 {
-	bool good = true;
+	enum verdict verdict = FAILED;
+	bool good;
 
 	if (restart_cause & CAUSE_SUPPLY_LOW) {
 		/* Without this the card would restart itself again and again. */
-		good &= check(false, "motor left out, because the supply collapsed in the last run. "
-				     "Raise the current limit and reset the card.");
+		check(false, "motor left out, because the supply collapsed in the last run. "
+			     "Look for a short circuit at the motor's wires, then reset the card.");
 	} else if (yes(i2c_is_ready_dt(&motor) && gpio_is_ready_dt(&motor_enable) &&
 			       gpio_pin_configure_dt(&motor_enable, GPIO_OUTPUT_ACTIVE) == 0,
 		       "motor driver U7 is switched on")) {
 		k_msleep(1);
-		good &= run_motor();
+		verdict = run_motor();
 		gpio_pin_set_dt(&motor_enable, 0);
-	} else {
-		good = false;
 	}
 
 	if (!yes(device_is_ready(lights), "light driver in U2 is ready")) {
-		return false;
+		return FAILED;
 	}
-	good &= yes(show_light(RED_LIGHT), "U2 has switched red on and off");
+	good = yes(show_light(RED_LIGHT), "U2 has switched red on and off");
 	good &= yes(show_light(GREEN_LIGHT), "U2 has switched green on and off");
 	look("Did D1 light up red, then green, one second each?");
 
-	return good;
+	return good ? verdict : FAILED;
 }
 
 /* ---- 6. Record button ------------------------------------------------------------------------------------------- */
@@ -570,7 +675,7 @@ static void stop_old_interrupts(void)
 	}
 }
 
-static bool test_button(void)
+static enum verdict test_button(void)
 {
 	static struct gpio_callback callback;
 	bool pressed = false;
@@ -611,21 +716,23 @@ static bool test_button(void)
 
 static const struct {
 	const char *name;
-	bool (*run)(void);
+	enum verdict (*run)(void);
 } tests[] = {
 	{"0 crystals", test_crystals},
 	{"1 power chip", test_power_chip},
 	{"2 flash chips", test_flash},
-	{"3 vibration sensor", test_sensor},
-	{"4 microphones", test_microphones},
+	{"3 microphones", test_microphones},
+	{"4 vibration sensor", test_vibration_sensor},
 	{"5 motor and lights", test_motor_and_lights},
 	{"6 record button", test_button},
 };
 
+static const char *const in_words[] = {[FAILED] = "FAIL", [PASSED] = "PASS", [OPEN] = "OPEN"};
+
 int main(void)
 {
-	bool passed[ARRAY_SIZE(tests)];
-	int count = 0;
+	enum verdict verdicts[ARRAY_SIZE(tests)];
+	int count[ARRAY_SIZE(in_words)] = {0};
 
 	/* First of all. Test 1 checks it again and reports it. */
 	stop_charging();
@@ -635,14 +742,15 @@ int main(void)
 
 	for (int i = 0; i < ARRAY_SIZE(tests); i++) {
 		printk("\n%s\n", tests[i].name);
-		passed[i] = tests[i].run();
-		count += passed[i];
-		printk("[%s] %s\n", passed[i] ? "PASS" : "FAIL", tests[i].name);
+		verdicts[i] = tests[i].run();
+		count[verdicts[i]]++;
+		printk("[%s] %s\n", in_words[verdicts[i]], tests[i].name);
 	}
 
-	printk("\nRESULT: %d of %d passed\n", count, (int)ARRAY_SIZE(tests));
+	printk("\nRESULT: %d of %d passed, %d failed, %d open\n", count[PASSED], (int)ARRAY_SIZE(tests), count[FAILED],
+	       count[OPEN]);
 	for (int i = 0; i < ARRAY_SIZE(tests); i++) {
-		printk("[%s] %s\n", passed[i] ? "PASS" : "FAIL", tests[i].name);
+		printk("[%s] %s\n", in_words[verdicts[i]], tests[i].name);
 	}
 	printk("Lines marked LOOK are yours to judge. The record button is reported from here on.\n\n");
 

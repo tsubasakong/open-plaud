@@ -225,17 +225,6 @@
 		(layer "F.Fab")
 		(uuid "d5e1dba0-7571-4f1a-aee5-0d030a470bfb")
 	)
-	(fp_text user "${REFERENCE}"
-		(at -0.127 -1.35 0)
-		(layer "F.Fab")
-		(uuid "04af5aee-23bb-44de-80c6-34c991b7b87b")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(pad "" smd roundrect
 		(at -0.35 0)
 		(size 0.3 0.6)

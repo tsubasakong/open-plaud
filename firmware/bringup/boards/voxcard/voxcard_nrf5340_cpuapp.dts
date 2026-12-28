@@ -20,7 +20,7 @@
 		zephyr,flash = &flash0;
 	};
 
-	/* U5 feeds both microphones. It stays off until a program switches it on. */
+	/* U5 feeds the microphones, the vibration sensor U6 and the switch U9. A program has to switch it on. */
 	mic_supply: mic-supply {
 		compatible = "regulator-fixed";
 		regulator-name = "mic-supply";
@@ -28,6 +28,15 @@
 		regulator-max-microvolt = <1800000>;
 		enable-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
 		startup-delay-us = <2000>;
+	};
+
+	/*
+	 * U9 passes the sound clock on to one part on the right channel. Low: the microphone MK2, for a meeting. High:
+	 * the vibration sensor U6, for a phone call. The other part sleeps, because its clock stands still. Only turn U9
+	 * while PDM_CLK is stopped.
+	 */
+	zephyr,user {
+		call-select-gpios = <&gpio0 19 GPIO_ACTIVE_HIGH>;
 	};
 
 	/* SW2, the recording mode: low at one end, high at the other. Its resistors are on the board. */
@@ -185,24 +194,7 @@
 	};
 };
 
-/* The sensor could do 10 MHz, this port stops at 8 */
-&spi2 {
-	status = "okay";
-	cs-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
-	pinctrl-0 = <&spi2_default>;
-	pinctrl-1 = <&spi2_sleep>;
-	pinctrl-names = "default", "sleep";
-
-	/* U6 */
-	imu: imu@0 {
-		compatible = "st,lsm6dsv16x";
-		reg = <0>;
-		spi-max-frequency = <DT_FREQ_M(8)>;
-		int1-gpios = <&gpio1 8 GPIO_ACTIVE_HIGH>;
-	};
-};
-
-/* MK1 and MK2 */
+/* MK1 on the left channel, MK2 or U6 on the right one */
 &pdm0 {
 	status = "okay";
 	pinctrl-0 = <&pdm0_default>;
