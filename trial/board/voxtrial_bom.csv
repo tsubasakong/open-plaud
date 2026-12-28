@@ -1,0 +1,10 @@
+Comment,Designator,Footprint,Quantity,MPN,Manufacturer,Order code,Description
+M20-8900505,J1,Harwin_M20-89005xx_1x05_P2.54mm_Horizontal,1,M20-8900505,Harwin,Digi-Key 952-3266-ND,"Pin header lying flat, 5 pins, 2.54 mm, surface mount"
+RC0402FR-0747RL,R1,R_0402_1005Metric,1,RC0402FR-0747RL,Yageo,Digi-Key 311-47.0LRCT-ND,47 ohm 1 %
+CL10A106KP8NNNC,C1,C_0603_1608Metric,1,CL10A106KP8NNNC,Samsung Electro-Mechanics,LCSC C19702,10 uF 10 V X5R 0603
+RC0402FR-07100KL,"R4,R5",R_0402_1005Metric,2,RC0402FR-07100KL,Yageo,Digi-Key 311-100KLRCT-ND,100 k 1 %
+RC0402FR-07100RL,"R2,R3",R_0402_1005Metric,2,RC0402FR-07100RL,Yageo,Digi-Key 311-100LRCT-ND,100 ohm 1 %
+SDV01-003,U1,Goertek_LGA-6_3.5x2.65mm_SDV01-003,1,SDV01-003,Goertek Microelectronics,Digi-Key 4090-SDV01-003CT-ND,"Voice vibration sensor with digital sound output (PDM), 3.5x2.65 mm. Datasheet 1.2, with six pads"
+GRM155R71C104KA88D,"C2,C3,C4",C_0402_1005Metric,3,GRM155R71C104KA88D,Murata,Digi-Key 490-3261-1-ND,100 nF 16 V X7R 0402
+SPK0641HT4H-1,MK1,Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1,1,SPK0641HT4H-1,Syntiant,Digi-Key 6017-SPK0641HT4H-1CT-ND,"Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles"
+SN74LVC1G66DBVR,U2,SOT-23-5,1,SN74LVC1G66DBVR,Texas Instruments,Digi-Key 296-13253-1-ND,"Analog switch, SOT-23-5"

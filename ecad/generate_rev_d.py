@@ -23,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 KICAD_PYTHON = os.environ.get("KICAD_PYTHON", "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3")
-REV, DATE = "D", "2026-12-26"
+REV, DATE = "D", "2026-12-28"
 BOARDS = {"main": ("voxcard_main", "VoxCard", "A1"), "dock": ("voxdock", "VoxDock", "A3")}
 
 
@@ -109,7 +109,7 @@ def fabrication(which: str, renders: bool = True) -> None:
         ("pcb", "export", "step", "--subst-models", "--no-dnp", "--force", "-o", str(x / f"{stem}_pcb.step"), pcb),
         ("pcb", "render", "--side", "top", "--width", "1200", "--height", "1200", "--quality", "high", "--background", "opaque", "-o", str(x / f"{stem}_pcb_3d.png"), pcb),
         ("pcb", "render", "--side", "bottom", "--width", "1200", "--height", "1200", "--quality", "high", "--background", "opaque", "-o", str(x / f"{stem}_pcb_bottom_3d.png"), pcb),
-        ("pcb", "export", "pdf", "--mode-single", "--sketch-pads-on-fab-layers", "--no-property-popups", "--scale", "3", "-l", "F.Fab,Edge.Cuts,F.Silkscreen", "-o", str(x / f"{stem}_assembly_drawing.pdf"), pcb),
+        ("pcb", "export", "pdf", "--mode-single", "--black-and-white", "--sketch-pads-on-fab-layers", "--no-property-popups", "--scale", "3", "-l", "F.Fab,Edge.Cuts,F.Silkscreen", "-o", str(x / f"{stem}_assembly_drawing.pdf"), pcb),
         ("sch", "export", "pdf", "-o", str(x / f"{stem}_schematic.pdf"), sch),
         ("sch", "export", "svg", "--exclude-drawing-sheet", "-o", str(x), sch),
     ]
@@ -141,10 +141,10 @@ def fabrication(which: str, renders: bool = True) -> None:
             groups.setdefault(p.mpn, (p, []))[1].append(it.ref)
     with (d / f"{stem}_bom.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["RefDes", "Quantity", "Value", "MPN", "Manufacturer", "Package", "Description", "Mounted"])
+        w.writerow(["RefDes", "Quantity", "Value", "MPN", "Manufacturer", "Package", "Description", "Mounted", "Also accepted"])
         for p, refs in groups.values():
             n = 4 if p.mpn.startswith("0908-1") else len(refs)
-            w.writerow([" ".join(refs), n, p.value, p.mpn, p.maker, p.fp or "-", p.desc, "board" if p.on_board else "wired by hand"])
+            w.writerow([" ".join(refs), n, p.value, p.mpn, p.maker, p.fp or "-", p.desc, "board" if p.on_board and not p.by_hand else "by hand", p.alt])
     print(f"{stem}: fabrication files written, {len(groups)} kinds of part, {len(rows)} placements")
 
 

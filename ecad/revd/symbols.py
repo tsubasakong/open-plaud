@@ -117,29 +117,34 @@ def w25n04kw() -> list:
               "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
 
 
-def mp34dt06j() -> list:
-    left = [("3", "CLK", "input"), ("2", "LR", "input"), ("4", "DOUT", "tri_state")]
-    right = [("1", "VDD", "power_in"), GAP, ("5", "GND", "power_in")]
-    return ic("MP34DT06JTR", "MK", left, right, 17.78, "VoxCard:ST_HCLGA-4_3.0x4.0mm_MP34DT06J",
-              "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf", "PDM MEMS microphone, sound port on top")
+def spk0641() -> list:
+    left = [("2", "CLOCK", "input"), ("3", "SELECT", "input"), ("1", "DATA", "tri_state")]
+    right = [("4", "VDD", "power_in"), ("5", "GND", "power_in"), ("6", "GND", "power_in"), ("7", "GND", "power_in"), ("8", "GND", "power_in")]
+    return ic("SPK0641HT4H-1", "MK", left, right, 17.78, "VoxCard:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1",
+              "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf", "PDM MEMS microphone, sound port on top")
 
 
-def lsm6dsv16x() -> list:
-    left = [("12", "~{CS}", "input"), ("13", "SCL/SPC", "input"), ("14", "SDA/SDI", "bidirectional"),
-            ("1", "SDO/SA0", "tri_state"), GAP, ("4", "INT1", "output"), ("9", "INT2", "output"), GAP,
-            ("2", "SDx/AH1/QVAR1", "input"), ("3", "SCx/AH2/QVAR2", "input")]
-    right = [("8", "VDD", "power_in"), ("5", "VDD_IO", "power_in"), GAP, ("10", "OCS_AUX", "input"),
-             ("11", "SDO_AUX", "output"), GAP, GAP, ("6", "GND", "power_in"), ("7", "GND", "power_in")]
-    return ic("LSM6DSV16XTR", "U", left, right, 30.48, "VoxCard:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
-              "https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf",
-              "6-axis motion sensor, accelerometer output up to 7.68 kHz, LGA-14")
+def sdv01() -> list:
+    """Pads as in datasheet 1.2. The preliminary datasheet 1.0 shows five pads, with clock and data the other way round."""
+    left = [("2", "CLK", "input"), ("3", "DATA", "tri_state"), ("5", "L/R", "input")]
+    right = [("1", "VDD", "power_in"), ("4", "GND", "power_in"), ("6", "GND", "power_in")]
+    return ic("SDV01-003", "U", left, right, 17.78, "VoxCard:Goertek_LGA-6_3.5x2.65mm_SDV01-003",
+              "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf",
+              "Voice vibration sensor with PDM output, LGA-6 3.5x2.65 mm")
 
 
-def ap2552() -> list:
+def lvc1g3157() -> list:
+    left = [("4", "A", "passive"), GAP, ("6", "S", "input")]
+    right = [("3", "B1", "passive"), ("1", "B2", "passive"), GAP, ("5", "VCC", "power_in"), ("2", "GND", "power_in")]
+    return ic("SN74LVC1G3157DRLR", "U", left, right, 17.78, "VoxCard:SOT-563",
+              "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf", "Two-way analog switch, SOT-563")
+
+
+def tps2552() -> list:
     left = [("1", "IN", "power_in"), ("3", "~{EN}", "input"), ("5", "ILIM", "input")]
     right = [("6", "OUT", "power_out"), ("4", "~{FAULT}", "open_collector"), ("2", "GND", "power_in")]
-    return ic("AP2552W6-7", "U", left, right, 17.78, "VoxDock:SOT-23-6",
-              "https://www.diodes.com/assets/Datasheets/AP255x.pdf", "Adjustable current-limit USB power switch, SOT-23-6")
+    return ic("TPS2552DBVR", "U", left, right, 17.78, "VoxDock:SOT-23-6",
+              "https://www.ti.com/lit/ds/symlink/tps2553.pdf", "Adjustable current-limit USB power switch, SOT-23-6")
 
 
 def antenna() -> list:
@@ -226,7 +231,7 @@ def build() -> Tuple[Dict[str, list], Dict[str, list]]:
     }
     MAIN.update(copy.deepcopy(shared))
     MAIN.update({
-        "NRF": nrf5340(), "PMIC": npm1300(), "NAND": w25n04kw(), "MIC": mp34dt06j(), "IMU": lsm6dsv16x(), "ANT": antenna(),
+        "NRF": nrf5340(), "PMIC": npm1300(), "NAND": w25n04kw(), "MIC": spk0641(), "VIB": sdv01(), "CLKSW": lvc1g3157(), "ANT": antenna(),
         "J_CARD": card_contacts(), "J_BATT": battery_pads(), "SW_PUSH": from_kicad("Switch", "SW_Push"),
         "SW_SLIDE": sw_spdt_shielded(), "LDO": from_kicad("Regulator_Linear", "TPS7A20xxxDQN", "TPS7A2018PDQN"),
         "HAPTIC": drv2605(), "ESD_USB": from_kicad("Power_Protection", "USBLC6-2P6"),
@@ -237,7 +242,7 @@ def build() -> Tuple[Dict[str, list], Dict[str, list]]:
     })
     DOCK.update(copy.deepcopy(shared))
     DOCK.update({
-        "USBC": from_kicad("Connector", "USB_C_Receptacle_USB2.0_16P"), "SWITCH": ap2552(), "PINS": dock_pins(),
+        "USBC": from_kicad("Connector", "USB_C_Receptacle_USB2.0_16P"), "SWITCH": tps2552(), "PINS": dock_pins(),
         "ESD_USB": from_kicad("Power_Protection", "USBLC6-2SC6"), "TVS": from_kicad("Device", "D_TVS_Small"),
         "LED": from_kicad("Device", "LED_Small"), "FID": MAIN["FID"],
     })

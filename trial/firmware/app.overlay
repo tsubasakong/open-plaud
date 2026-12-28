@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: MIT */
+
+/* The sound port can take its clock from here. That gives exactly the 768 kHz of the sensor's datasheet. */
+&hfclkaudio {
+	hfclkaudio-frequency = <12288000>;
+};
+
+&zephyr_udc0 {
+	usb_serial: usb_serial {
+		compatible = "zephyr,cdc-acm-uart";
+		tx-fifo-size = <8192>;
+	};
+};

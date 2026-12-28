@@ -2,6 +2,8 @@
 
 `h` is the maximum body height in mm from the maker's drawing (nominal plus tolerance).
 The case is checked against these numbers, so change them only from a datasheet.
+`alt` names order codes that may be bought instead: same size and pads, ratings at least as good, no taller than `h`.
+Whether each code is still made is recorded in ecad/parts_status.csv. scripts/check_rev_d.py refuses a code that is not in it.
 """
 from __future__ import annotations
 
@@ -19,14 +21,16 @@ class Part(NamedTuple):
     url: str = ""
     fitted: bool = True
     on_board: bool = True
+    by_hand: bool = False                                    # on the board, but nobody's machine places it
+    alt: str = ""
 
 
 _C = "https://www.murata.com/en-us/products/productdetail?partno="
 
 
-def _cap(value: str, mpn: str, size: str, desc: str, h: float) -> Part:
+def _cap(value: str, mpn: str, size: str, desc: str, h: float, alt: str = "", maker: str = "Murata", url: str = "") -> Part:
     fp = {"0201": "C_0201_0603Metric", "0402": "C_0402_1005Metric", "0603": "C_0603_1608Metric"}[size]
-    return Part("C", fp, value, mpn, "Murata", desc, h, _C + mpn)
+    return Part("C", fp, value, mpn, maker, desc, h, url or _C + mpn, alt=alt)
 
 
 def _res(value: str, mpn: str, desc: str, fp: str = "R_0402_1005Metric", h: float = 0.40) -> Part:
@@ -42,14 +46,18 @@ MAIN: Dict[str, Part] = {
                      "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm", 0.80, "https://www.winbond.com"),
     "TPS7A2018": Part("LDO", "Texas_X2SON-4_1x1mm_P0.65mm", "TPS7A2018PDQN", "TPS7A2018PDQNR", "Texas Instruments",
                       "1.8 V 300 mA low-noise regulator for the microphones, X2SON-4", 0.40, "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"),
-    "LSM6DSV16X": Part("IMU", "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", "LSM6DSV16X", "LSM6DSV16XTR", "STMicroelectronics",
-                       "6-axis motion sensor, accelerometer to 7.68 kHz, LGA-14", 0.86, "https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf"),
+    "SDV01": Part("VIB", "Goertek_LGA-6_3.5x2.65mm_SDV01-003", "SDV01-003", "SDV01-003", "Goertek Microelectronics",
+                  "Voice vibration sensor with digital sound output (PDM), 3.5x2.65 mm. Datasheet 1.2, with six pads", 1.40,
+                  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf"),
+    "LVC3157": Part("CLKSW", "SOT-563", "SN74LVC1G3157", "SN74LVC1G3157DRLR", "Texas Instruments",
+                    "Two-way analog switch for the sound clock, SOT-563", 0.60, "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf"),
     "DRV2605L": Part("HAPTIC", "MSOP-10_3x3mm_P0.5mm", "DRV2605LDGS", "DRV2605LDGSR", "Texas Instruments",
                      "Vibration motor driver, VSSOP-10", 1.10, "https://www.ti.com/lit/ds/symlink/drv2605l.pdf"),
     "USBLC6": Part("ESD_USB", "SOT-666", "USBLC6-2P6", "USBLC6-2P6", "STMicroelectronics",
                    "USB static-discharge protection, SOT-666", 0.62, "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"),
-    "MP34DT06J": Part("MIC", "ST_HCLGA-4_3.0x4.0mm_MP34DT06J", "MP34DT06J", "MP34DT06JTR", "STMicroelectronics",
-                      "PDM microphone, sound port on top", 1.10, "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf"),
+    "SPK0641HT4H": Part("MIC", "Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1", "SPK0641HT4H-1", "SPK0641HT4H-1", "Syntiant",
+                        "Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles", 1.10,
+                        "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf"),
     "ANT": Part("ANT", "Johanson_2450AT18D0100_4pad", "2450AT18D0100", "2450AT18D0100001E", "Johanson Technology",
                 "2.4 GHz chip antenna, 3.2x1.6 mm", 1.40, "https://www.johansontechnology.com/datasheets/2450AT18D0100/2450AT18D0100.pdf"),
     "X32M": Part("XTAL4", "Crystal_SMD_2016-4Pin_2.0x1.6mm", "32MHz 8pF", "ECS-320-8-37B-CKY-TR", "ECS",
@@ -58,14 +66,14 @@ MAIN: Dict[str, Part] = {
                  "32.768 kHz crystal, 9 pF load, 20 ppm, 2.05x1.2 mm", 0.60, "https://www.digikey.ca/en/products/detail/epson/FC-12M-32-7680KA-AC3/5259892"),
     "L_BUCK": Part("L", "L_Murata_DFE201610P", "2.2uH", "DFE201610E-2R2M=P2", "Murata", "Buck inductor, 2.2 uH 20 %, 2.0x1.6 mm", 1.00, _C + "DFE201610E-2R2M"),
     "L_DCC": Part("L", "L_0603_1608Metric", "10uH", "CBMF1608T100K", "Taiyo Yuden", "Processor DC/DC inductor, 10 uH 10 %, 0.47 ohm max", 1.00,
-                  "https://www.digikey.co.nz/en/products/detail/taiyo-yuden/CBMF1608T100M/6140349"),
+                  "https://www.digikey.com/en/products/detail/taiyo-yuden/CBMF1608T100K/1007994", alt="LSQNB160808T100K (the maker's new number for the same part)"),
     "L_RF": Part("L", "L_0402_1005Metric", "2.2nH", "LQG15HS2N2S02D", "Murata", "Radio matching inductor, 2.2 nH", 0.55, _C + "LQG15HS2N2S02D"),
-    "C10U": _cap("10uF 10V", "GRM188R61A106ME69D", "0603", "10 uF 10 V X5R 0603", 1.00),
-    "C4U7_0603": _cap("4.7uF 10V", "GRM188R61A475KE15D", "0603", "4.7 uF 10 V X5R 0603", 0.95),
-    "C4U7": _cap("4.7uF 10V", "GRM155R61A475MEAAD", "0402", "4.7 uF 10 V X5R 0402", 0.70),
-    "C2U2": _cap("2.2uF 10V", "GRM155R61A225KE95D", "0402", "2.2 uF 10 V X5R 0402", 0.70),
-    "C1U": _cap("1uF 10V", "GRM155R61A105KE15D", "0402", "1 uF 10 V X5R 0402", 0.55),
-    "C1U_25V": _cap("1uF 25V", "GRM155R61E105KA12D", "0402", "1 uF 25 V X5R 0402", 0.55),
+    "C10U": _cap("10uF 10V", "GRM188R61A106ME69D", "0603", "10 uF 10 V X5R 0603", 1.00, "CL10A106KP8NNNC (Samsung)"),
+    "C4U7_0603": _cap("4.7uF 16V", "CL10A475KO8NNNC", "0603", "4.7 uF 16 V X5R 0603", 0.95, "GRM188R61E475KE11D (Murata)", "Samsung",
+                      "https://www.lcsc.com/product-detail/C19666.html"),
+    "C4U7": _cap("4.7uF 10V", "GRM155R61A475MEAAD", "0402", "4.7 uF 10 V X5R 0402", 0.70, "CL05A475KP5NRNC (Samsung)"),
+    "C2U2": _cap("2.2uF 25V", "GRM155R61E225KE11D", "0402", "2.2 uF 25 V X5R 0402", 0.70, "CL05A225KP5NSNC (Samsung, 10 V)"),
+    "C1U": _cap("1uF 25V", "GRM155R61E105KA12D", "0402", "1 uF 25 V X5R 0402", 0.55),
     "C100N": _cap("100nF", "GRM155R71C104KA88D", "0402", "100 nF 16 V X7R 0402", 0.55),
     "C100N_0201": _cap("100nF", "GRM033R61A104KE15D", "0201", "100 nF 10 V X5R 0201", 0.33),
     "C2N2": _cap("2.2nF", "GRM155R71H222KA01D", "0402", "2.2 nF 50 V X7R 0402", 0.55),
@@ -97,20 +105,21 @@ MAIN: Dict[str, Part] = {
     "MH": Part("MH", "MountingHole_2.5mm_Pillar", "Pillar hole", "", "", "2.5 mm hole for a case pillar", 0.0),
     "NT": Part("NT", "NetTie-2_SMD_Pad0.4mm", "Net tie", "", "", "Joins a buck's local ground to the ground plane at one point", 0.0),
     "PACK": Part("PACK", "", "3.7V 210mAh with NTC", "CUSTOM 2.0x37.5x38", "", "Lithium-polymer pack, at most 2.0x37.5x38 mm with tape and label, about 210 mAh, protection and 10 k NTC, custom order", 2.0, "", True, False),
-    "MOTOR": Part("MOTOR", "", "C0820BE03L27", "C0820BE03L27", "INEED", "Coin vibration motor, 8 x 2.0 mm, 3 V, with leads", 2.0,
-                  "https://www.digikey.com.au/en/products/detail/ineed-motor/C0820BE03L27/15796037", True, False),
+    "MOTOR": Part("MOTOR", "", "VCLP0820B004L", "VCLP0820B004L", "Vybronics", "Coin vibration motor, 8 mm wide, 2.1 mm thick plus 0.1 mm tape, 3 V, 35 mA", 2.3,
+                  "https://www.digikey.com/en/products/detail/vybronics-inc/VCLP0820B004L/10285889", True, False),
 }
 
 DOCK: Dict[str, Part] = {
     "USBC": Part("USBC", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", "TYPE-C-31-M-12", "TYPE-C-31-M-12", "Korean Hroparts", "USB-C receptacle, USB 2.0, 16 pin", 3.31,
                  "https://www.lcsc.com/product-detail/C165948.html"),
-    "AP2552": Part("SWITCH", "SOT-23-6", "AP2552W6-7", "AP2552W6-7", "Diodes Inc.", "Current-limited USB power switch", 1.45, "https://www.diodes.com/assets/Datasheets/AP255x.pdf"),
+    "TPS2552": Part("SWITCH", "SOT-23-6", "TPS2552DBV", "TPS2552DBVR", "Texas Instruments", "Current-limited USB power switch", 1.45, "https://www.ti.com/lit/ds/symlink/tps2553.pdf"),
     "USBLC6": Part("ESD_USB", "SOT-23-6", "USBLC6-2SC6", "USBLC6-2SC6", "STMicroelectronics", "USB static-discharge protection", 1.45, "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"),
-    "SMBJ5": Part("TVS", "D_SMB", "SMBJ5.0A", "SMBJ5.0A", "Littelfuse", "VBUS surge clamp", 2.44, "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj"),
+    "SMBJ5": Part("TVS", "D_SMB", "SMBJ5.0A", "SMBJ5.0A-TR", "STMicroelectronics", "VBUS surge clamp", 2.65, "https://www.st.com/resource/en/datasheet/cd00001366.pdf",
+                  alt="SMBJ5.0A-13-F (Diodes Inc.), SMBJ5.0A (Littelfuse)"),
     "PINS": Part("PINS", "MillMax_0908_4P_2.54mm", "4x 0908-1", "0908-1-15-20-75-14-11-0", "Mill-Max", "Spring pin, 6.99 mm tall, 60 g at 0.70 mm travel (4 per dock)", 7.14,
-                 "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0"),
-    "C10U": Part("C", "C_0603_1608Metric", "10uF 16V", "GRM188R61C106MA73D", "Murata", "10 uF 16 V X5R 0603", 1.0, _C + "GRM188R61C106MA73D"),
-    "C1U": Part("C", "C_0603_1608Metric", "1uF 25V", "GRM188R71E105KA12D", "Murata", "1 uF 25 V X7R 0603", 1.0, _C + "GRM188R71E105KA12D"),
+                 "https://www.mill-max.com/products/datasheet/0908-1-15-20-75-14-11-0", by_hand=True),
+    "C10U": _cap("10uF 16V", "GRM188R61C106MA73D", "0603", "10 uF 16 V X5R 0603", 1.0, "CL10A106MA8NRNC (Samsung, 25 V)"),
+    "C1U": _cap("1uF 25V", "GCM188R71E105KA64D", "0603", "1 uF 25 V X7R 0603", 1.0),
     "R5K1": _res("5.1k 1%", "RC0603FR-075K1L", "5.1 k 1 %", "R_0603_1608Metric", 0.55),
     "R43K": _res("43k 1%", "RC0603FR-0743KL", "43 k 1 %, sets the current limit", "R_0603_1608Metric", 0.55),
     "R2K2": _res("2.2k", "RC0603FR-072K2L", "2.2 k 1 %", "R_0603_1608Metric", 0.55),

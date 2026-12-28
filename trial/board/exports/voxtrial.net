@@ -1,0 +1,1843 @@
+(export
+	(version "E")
+	(design
+		(source "voxtrial.kicad_sch")
+		(date "2026-12-28T11:49:56")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "VoxCard call-sensor trial")
+				(company "VoxCard open hardware")
+				(rev "1")
+				(date "2026-12-28")
+				(source "voxtrial.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10uF 10V")
+			(footprint "VoxTrial:C_0603_1608Metric")
+			(datasheet "https://lcsc.com/product-detail/C19702.html")
+			(description "10 uF 10 V X5R 0603")
+			(fields
+				(field
+					(name "Manufacturer") "Samsung Electro-Mechanics")
+				(field
+					(name "MPN") "CL10A106KP8NNNC")
+				(field
+					(name "MaxHeight") "0.9")
+				(field
+					(name "Footprint") "VoxTrial:C_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://lcsc.com/product-detail/C19702.html")
+				(field
+					(name "Description") "10 uF 10 V X5R 0603")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung Electro-Mechanics")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A106KP8NNNC")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.9")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "25098f6d-276d-5a06-9c4f-9686e82eccb5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF")
+			(footprint "VoxTrial:C_0402_1005Metric")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D")
+			(description "100 nF 16 V X7R 0402")
+			(fields
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "MPN") "GRM155R71C104KA88D")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Footprint") "VoxTrial:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D")
+				(field
+					(name "Description") "100 nF 16 V X7R 0402")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "MPN")
+				(value "GRM155R71C104KA88D")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "503e9417-7ae8-5148-9caa-afb6a14e1257")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF")
+			(footprint "VoxTrial:C_0402_1005Metric")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D")
+			(description "100 nF 16 V X7R 0402")
+			(fields
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "MPN") "GRM155R71C104KA88D")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Footprint") "VoxTrial:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D")
+				(field
+					(name "Description") "100 nF 16 V X7R 0402")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "MPN")
+				(value "GRM155R71C104KA88D")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "63bd05ff-519f-5a7f-919c-e071c57baa09")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100nF")
+			(footprint "VoxTrial:C_0402_1005Metric")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D")
+			(description "100 nF 16 V X7R 0402")
+			(fields
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "MPN") "GRM155R71C104KA88D")
+				(field
+					(name "MaxHeight") "0.55")
+				(field
+					(name "Footprint") "VoxTrial:C_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D")
+				(field
+					(name "Description") "100 nF 16 V X7R 0402")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "C_Small")
+				(description "Unpolarized capacitor, small symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "MPN")
+				(value "GRM155R71C104KA88D")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.55")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "capacitor cap")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9047415d-c1fc-591a-b4cc-2a400e29d386")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FID1")
+			(value "Fiducial")
+			(footprint "VoxTrial:Fiducial_1mm_Mask2mm")
+			(description "1 mm fiducial for the assembly machine")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxTrial:Fiducial_1mm_Mask2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1 mm fiducial for the assembly machine")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "Fiducial")
+				(description "Fiducial Marker")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fiducial marker")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Fiducial*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e467640e-1948-5233-905c-5d15a8722b92")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "FID2")
+			(value "Fiducial")
+			(footprint "VoxTrial:Fiducial_1mm_Mask2mm")
+			(description "1 mm fiducial for the assembly machine")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxTrial:Fiducial_1mm_Mask2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1 mm fiducial for the assembly machine")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "Fiducial")
+				(description "Fiducial Marker")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fiducial marker")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Fiducial*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d6d76f16-db99-54fa-a992-c13c410e5036")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "FID3")
+			(value "Fiducial")
+			(footprint "VoxTrial:Fiducial_1mm_Mask2mm")
+			(description "1 mm fiducial for the assembly machine")
+			(fields
+				(field
+					(name "Manufacturer")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "MaxHeight") "0")
+				(field
+					(name "Footprint") "VoxTrial:Fiducial_1mm_Mask2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1 mm fiducial for the assembly machine")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "Fiducial")
+				(description "Fiducial Marker")
+			)
+			(property
+				(name "Manufacturer")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fiducial marker")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Fiducial*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "12747ce1-62ab-573e-a9c8-6e06032b063d")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "M20-8900505")
+			(footprint "VoxTrial:Harwin_M20-89005xx_1x05_P2.54mm_Horizontal")
+			(datasheet "https://cdn.harwin.com/pdfs/M20-890.pdf")
+			(description "Pin header lying flat, 5 pins, 2.54 mm, surface mount")
+			(fields
+				(field
+					(name "Manufacturer") "Harwin")
+				(field
+					(name "MPN") "M20-8900505")
+				(field
+					(name "MaxHeight") "3")
+				(field
+					(name "Footprint") "VoxTrial:Harwin_M20-89005xx_1x05_P2.54mm_Horizontal")
+				(field
+					(name "Datasheet") "https://cdn.harwin.com/pdfs/M20-890.pdf")
+				(field
+					(name "Description") "Pin header lying flat, 5 pins, 2.54 mm, surface mount")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "KIT_HEADER")
+				(description "To the pins of the same name on a Nordic nRF5340 development kit")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Harwin")
+			)
+			(property
+				(name "MPN")
+				(value "M20-8900505")
+			)
+			(property
+				(name "MaxHeight")
+				(value "3")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8c7e6f07-a764-5eba-883c-fa3fa3a6688e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "MK1")
+			(value "SPK0641HT4H-1")
+			(footprint "VoxTrial:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
+			(datasheet "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+			(description "Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles")
+			(fields
+				(field
+					(name "Manufacturer") "Syntiant")
+				(field
+					(name "MPN") "SPK0641HT4H-1")
+				(field
+					(name "MaxHeight") "1.1")
+				(field
+					(name "Note") "left channel")
+				(field
+					(name "Footprint") "VoxTrial:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
+				(field
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+				(field
+					(name "Description") "Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "SPK0641HT4H-1")
+				(description "PDM MEMS microphone, sound port on top")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Syntiant")
+			)
+			(property
+				(name "MPN")
+				(value "SPK0641HT4H-1")
+			)
+			(property
+				(name "MaxHeight")
+				(value "1.1")
+			)
+			(property
+				(name "Note")
+				(value "left channel")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9fc1ea3a-41e9-535a-b06e-77e14335dedd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "47R")
+			(footprint "VoxTrial:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "47 ohm 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-0747RL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Note") "with C1: keeps the kit's supply noise out")
+				(field
+					(name "Footprint") "VoxTrial:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "47 ohm 1 %")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-0747RL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Note")
+				(value "with C1: keeps the kit's supply noise out")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e4ed94cf-d822-535c-8df1-24aa9959b1c3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "100R")
+			(footprint "VoxTrial:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "100 ohm 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-07100RL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Note") "against ringing on the wire")
+				(field
+					(name "Footprint") "VoxTrial:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "100 ohm 1 %")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-07100RL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Note")
+				(value "against ringing on the wire")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "19345d44-3a07-5230-bfdf-2cfb967acead")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "100R")
+			(footprint "VoxTrial:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "100 ohm 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-07100RL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Footprint") "VoxTrial:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "100 ohm 1 %")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-07100RL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "638d16ce-8e10-5cfa-b172-49f8bd1e08c4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "100k")
+			(footprint "VoxTrial:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "100 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-07100KL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Note") "without the wire the microphone stays off the data wire, which the judging script notices")
+				(field
+					(name "Footprint") "VoxTrial:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "100 k 1 %")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-07100KL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Note")
+				(value "without the wire the microphone stays off the data wire, which the judging script notices")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "de3eb352-a072-53c9-b112-8dcfc5b2479b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "100k")
+			(footprint "VoxTrial:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "100 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-07100KL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Note") "keeps the clock low until the program starts, as on the card")
+				(field
+					(name "Footprint") "VoxTrial:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "100 k 1 %")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-07100KL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Note")
+				(value "keeps the clock low until the program starts, as on the card")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d7c4094a-bf8d-5a2c-a6e3-be69157396aa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "SDV01-003")
+			(footprint "VoxTrial:Goertek_LGA-6_3.5x2.65mm_SDV01-003")
+			(datasheet "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+			(description "Voice vibration sensor with digital sound output (PDM), 3.5x2.65 mm. Datasheet 1.2, with six pads")
+			(fields
+				(field
+					(name "Manufacturer") "Goertek Microelectronics")
+				(field
+					(name "MPN") "SDV01-003")
+				(field
+					(name "MaxHeight") "1.4")
+				(field
+					(name "Note") "right channel. Seal the hole in the lid after soldering")
+				(field
+					(name "Footprint") "VoxTrial:Goertek_LGA-6_3.5x2.65mm_SDV01-003")
+				(field
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+				(field
+					(name "Description") "Voice vibration sensor with digital sound output (PDM), 3.5x2.65 mm. Datasheet 1.2, with six pads")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "SDV01-003")
+				(description "Voice vibration sensor with PDM output, LGA-6 3.5x2.65 mm")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Goertek Microelectronics")
+			)
+			(property
+				(name "MPN")
+				(value "SDV01-003")
+			)
+			(property
+				(name "MaxHeight")
+				(value "1.4")
+			)
+			(property
+				(name "Note")
+				(value "right channel. Seal the hole in the lid after soldering")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7d53c833-6ca5-5a0e-ab50-f6400a7c218e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "SN74LVC1G66")
+			(footprint "VoxTrial:SOT-23-5")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf")
+			(description "Analog switch, SOT-23-5")
+			(fields
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "MPN") "SN74LVC1G66DBVR")
+				(field
+					(name "MaxHeight") "1.45")
+				(field
+					(name "Note") "takes the microphone off the data wire, so that the program can watch the sensor alone")
+				(field
+					(name "Footprint") "VoxTrial:SOT-23-5")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf")
+				(field
+					(name "Description") "Analog switch, SOT-23-5")
+			)
+			(libsource
+				(lib "VoxTrial")
+				(part "SN74LVC1G66DBVR")
+				(description "Analog switch, closed while C is high")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "MPN")
+				(value "SN74LVC1G66DBVR")
+			)
+			(property
+				(name "MaxHeight")
+				(value "1.45")
+			)
+			(property
+				(name "Note")
+				(value "takes the microphone off the data wire, so that the program can watch the sensor alone")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxtrial")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxtrial.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "deb20779-1cb8-5185-9009-8b653cac88f4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "VoxTrial")
+			(part "C_Small")
+			(description "Unpolarized capacitor, small symbol")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor, small symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxTrial")
+			(part "Fiducial")
+			(description "Fiducial Marker")
+			(footprints
+				(fp "Fiducial*")
+			)
+			(fields
+				(field
+					(name "Reference") "FID")
+				(field
+					(name "Value") "Fiducial")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fiducial Marker")
+			)
+		)
+		(libpart
+			(lib "VoxTrial")
+			(part "KIT_HEADER")
+			(description "To the pins of the same name on a Nordic nRF5340 development kit")
+			(docs "https://cdn.harwin.com/pdfs/M20-890.pdf")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "KIT_HEADER")
+				(field
+					(name "Footprint") "VoxTrial:Harwin_M20-89005xx_1x05_P2.54mm_Horizontal")
+				(field
+					(name "Datasheet") "https://cdn.harwin.com/pdfs/M20-890.pdf")
+				(field
+					(name "Description") "To the pins of the same name on a Nordic nRF5340 development kit")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_out")
+				)
+				(pin
+					(num "2")
+					(name "A3_CLOCK")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "A2_DATA")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "A1_MIC")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "A0_POWER")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxTrial")
+			(part "R_Small_US")
+			(description "Resistor, small US symbol")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R_Small_US")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor, small US symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxTrial")
+			(part "SDV01-003")
+			(description "Voice vibration sensor with PDM output, LGA-6 3.5x2.65 mm")
+			(docs "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SDV01-003")
+				(field
+					(name "Footprint") "VoxCard:Goertek_LGA-6_3.5x2.65mm_SDV01-003")
+				(field
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+				(field
+					(name "Description") "Voice vibration sensor with PDM output, LGA-6 3.5x2.65 mm")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "DATA")
+					(type "tri_state")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "L/R")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxTrial")
+			(part "SN74LVC1G66DBVR")
+			(description "Analog switch, closed while C is high")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74LVC1G66DBVR")
+				(field
+					(name "Footprint") "VoxTrial:SOT-23-5")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf")
+				(field
+					(name "Description") "Analog switch, closed while C is high")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "C")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxTrial")
+			(part "SPK0641HT4H-1")
+			(description "PDM MEMS microphone, sound port on top")
+			(docs "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+			(fields
+				(field
+					(name "Reference") "MK")
+				(field
+					(name "Value") "SPK0641HT4H-1")
+				(field
+					(name "Footprint") "VoxCard:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
+				(field
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+				(field
+					(name "Description") "PDM MEMS microphone, sound port on top")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "DATA")
+					(type "tri_state")
+				)
+				(pin
+					(num "2")
+					(name "CLOCK")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "SELECT")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "VoxTrial")
+			(uri "${KIPRJMOD}/VoxTrial.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_out")
+			)
+			(node
+				(ref "MK1")
+				(pin "3")
+				(pinfunction "SELECT_3")
+				(pintype "input")
+			)
+			(node
+				(ref "MK1")
+				(pin "5")
+				(pinfunction "GND_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK1")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK1")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK1")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "KIT_CLK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "A3_CLOCK_2")
+				(pintype "output")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "KIT_DATA")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "A2_DATA_3")
+				(pintype "input")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "KIT_POWER")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "A0_POWER_5")
+				(pintype "power_out")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "MIC_DATA")
+			(class "Default")
+			(node
+				(ref "MK1")
+				(pin "1")
+				(pinfunction "DATA_1")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "MIC_ON")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "A1_MIC_4")
+				(pintype "output")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "C_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "7")
+			(name "PDM_CLK")
+			(class "Default")
+			(node
+				(ref "MK1")
+				(pin "2")
+				(pinfunction "CLOCK_2")
+				(pintype "input")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "CLK_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "8")
+			(name "PDM_DATA")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "DATA_3")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "VDD")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "MK1")
+				(pin "4")
+				(pinfunction "VDD_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "L/R_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "VCC_5")
+				(pintype "power_in")
+			)
+		)
+	)
+)

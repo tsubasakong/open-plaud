@@ -9,7 +9,7 @@ simulations and checks here were all made by one.
 
 > [!WARNING]
 > **Rev D is designed and checked on the computer. It has not been built, and there is no product firmware.**
-> Order test boards if you want to help find the mistakes, but no metal cases yet.
+> If you want to help find the mistakes, [try the vibration sensor on a phone](trial/README.md) first, then order test boards, but no metal cases yet.
 > The download `v0.3.0-rev-c` is an older design that would not have worked. Do not build it.
 
 ![VoxCard in its dock](mcad/exports/voxdock_with_card.png)
@@ -25,7 +25,7 @@ simulations and checks here were all made by one.
 | Built and measured | **No** |
 | Product firmware | **None.** There is a [plan with all the pins](firmware/ARCHITECTURE.md) |
 | Test program for the first boards | [Written](firmware/bringup/README.md), but it has never run on one |
-| Phone calls through the vibration sensor | **Untested idea.** The biggest open question |
+| Phone calls through the vibration sensor | **Calculated, not tried.** The biggest open question. There is a [test kit](trial/README.md) to find out, but nobody has used it yet |
 
 ## What the simulations say
 
@@ -39,19 +39,21 @@ Nothing below has been measured. How far to trust each number is in the
 | Recording time | 15 to 37 hours |
 | Storage | 1 GB, about 149 hours |
 | Radio power that leaves the card | 35 %, against 72 % on the antenna maker's own test board |
-| Warmest spot while charging | 12 °C above the room |
+| Chance that a caller can be understood in a phone call | rough estimate for a quiet place: 68 to 84 % at the usual call volume, 21 to 46 % when the phone is set quiet |
+| Warmest spot while charging | 12 °C above the room with the metal case. The printed case of the first cards does not spread the heat, so they have to charge more slowly |
 | Force before the card stays bent | at least 122 N, about 12 kg |
 
 ## What went wrong before, and what it taught
 
 Rev C was called "build-ready". A review then found that it could not charge, its lid could not close, its light could
-not light, and its metal case blocked the radio. Its checks had passed because they could not fail: every pin was
-typed "passive", and the schematic was generated from the board it was compared with.
+not light, and its metal case blocked the radio. Its checks had passed because they could not fail: every pin
+had the type "passive", which KiCad never objects to, and the schematic was generated from the board it was compared with.
 
 Rev D fixes [all of that](docs/REV_D_CHANGES.md) and changes how the design is checked:
 
 - Facts from the makers' datasheets are kept apart from the design and compared with the finished files.
-- Every check is tested with a planted fault: 51 in all, and all are caught.
+- Every check is tested with a planted fault: 93 in all, and all are caught.
+- Every order code is on [a list](ecad/parts_status.csv) with its status and the day somebody looked it up. A discontinued part stops the design from passing. That rule is new: the first Rev D still had microphones that were no longer made.
 - The case is built from the board file, so holes and heights cannot drift apart.
 - Every saved result carries a checksum of the files it came from. The release script refuses old results, and packs nothing unless [the gate](docs/rev_d_quality_gate.json) says `"passed": true`.
 
@@ -105,17 +107,19 @@ Do not edit the board in KiCad: the next run would overwrite it.
 | [docs](docs) | [how it works](docs/ARCHITECTURE.md), [what changed](docs/REV_D_CHANGES.md), [what was checked](docs/VERIFICATION_REPORT.md), [how to build it](docs/ASSEMBLY_GUIDE.md) |
 | [ecad](ecad) | both circuit boards, factory files, and the scripts that draw them |
 | [mcad](mcad) | case and dock, print files, fit check, [list of non-electronic parts](mcad/case_parts.csv) |
-| [sim](sim) | heat, strength, antenna and circuit simulations |
+| [sim](sim) | heat, strength, antenna, phone-call and circuit simulations |
 | [firmware](firmware) | the firmware plan, and the test program for the first boards |
+| [trial](trial) | the test kit: can the vibration sensor pick up a phone call? |
 | [scripts](scripts) | the gate and the release builder |
 | `site` | the website |
 | `archive` | Rev A to C files that Rev D replaced |
 
 ## What comes next
 
-1. Try the vibration sensor on development kits: can it pick up a phone call?
+1. Try the vibration sensor with the [test kit](trial/README.md), before any VoxCard board is ordered: can it pick up a phone call?
 2. Order five boards, run the [test program](firmware/bringup/README.md) on them, print the case.
 3. Write the product firmware, then measure charging, sleep, radio, sound and dock contacts.
 4. Fix what turns up, then order one metal case.
 
-Licence: [MIT](LICENSE) for the original work. KiCad library parts keep their own licence, see [NOTICE](NOTICE).
+Licence: [MIT](LICENSE) for the original work. KiCad library parts keep their own licence, and so does the code from
+Zephyr inside the test kit's ready-made program, see [NOTICE](NOTICE).

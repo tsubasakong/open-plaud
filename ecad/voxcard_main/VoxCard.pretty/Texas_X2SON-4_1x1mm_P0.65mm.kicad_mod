@@ -176,17 +176,6 @@
 		(layer "F.Fab")
 		(uuid "83881357-f843-4571-ad3d-d6fe229c4448")
 	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
-		(layer "F.Fab")
-		(uuid "26151383-a914-4c25-ac8f-d32b3b9e0eb2")
-		(effects
-			(font
-				(size 0.2 0.2)
-				(thickness 0.04)
-			)
-		)
-	)
 	(pad "" smd custom
 		(at -0.43 -0.325)
 		(size 0.148492 0.148492)

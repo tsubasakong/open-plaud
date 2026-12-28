@@ -333,12 +333,13 @@
       <h1>VoxCard <span>is an open-source voice recorder the size of a bank card</span></h1>
       <p class="hero-sub">
         It sticks to the back of a phone and records meetings through two microphones. For phone calls it has a vibration
-        sensor that feels the phone's back. Its dock charges it over USB-C. An AI agent made the circuit boards, the case,
-        the simulations and the checks, to see how far one can take a hardware product.
+        sensor that is meant to feel the caller's voice in the phone's back. Its dock charges it over USB-C. An AI agent
+        made the circuit boards, the case, the simulations and the checks, to see how far one can take a hardware product.
       </p>
       <p class="hero-sub">
-        <strong>Nobody has built Rev D yet.</strong> Order test boards if you want to help find the mistakes, but no metal
-        cases. Do not build Rev C: a review found that it would not have worked.
+        <strong>Nobody has built Rev D yet.</strong> If you want to help find the mistakes,
+        <a href="https://github.com/tsubasakong/open-plaud/blob/main/trial/README.md" target="_blank" rel="noopener">try the vibration sensor on a phone</a>
+        first, then order test boards, but no metal cases. Do not build Rev C: a review found that it would not have worked.
       </p>
       <div class="hero-actions">
         <a class="btn primary" href="downloads/VoxCard-RevD-Design-Files.zip" download>↓ Download the design files</a>
@@ -353,7 +354,7 @@
       <div class="row"><span>Power chip</span><strong>Nordic nPM1300</strong></div>
       <div class="row"><span>Storage</span><strong>1 GB, about 149 h</strong></div>
       <div class="row"><span>Battery</span><strong>about 210 mAh, 15 to 37 h</strong></div>
-      <div class="row"><span>Phone calls</span><strong>untested idea</strong></div>
+      <div class="row"><span>Phone calls</span><strong>calculated, not tried</strong></div>
       <div class="row"><span>Download</span><strong data-release="files">ZIP</strong></div>
       <div class="row"><span>SHA-256</span><strong data-release="sha" style="font-size:10.5px;">see SHA256SUMS.txt</strong></div>
     </div>
@@ -362,10 +363,10 @@
   <!-- KEY NUMBERS, filled from the result files -->
   <div class="kpis">
     <div class="kpi"><div class="val warn">0</div><div class="lbl">cards built so far</div></div>
-    <div class="kpi"><div class="val ok" data-fact="checks">32 of 32</div><div class="lbl">design checks pass</div></div>
-    <div class="kpi"><div class="val ok" data-fact="planted">51 of 51</div><div class="lbl">planted mistakes caught by the checks</div></div>
+    <div class="kpi"><div class="val ok" data-fact="checks">40 of 40</div><div class="lbl">design checks pass</div></div>
+    <div class="kpi"><div class="val ok" data-fact="planted">93 of 93</div><div class="lbl">planted mistakes caught by the checks</div></div>
     <div class="kpi"><div class="val cyan" data-fact="radio">35 %</div><div class="lbl">of the radio power leaves the card (<span data-fact="radio_maker">72 %</span> on the antenna maker's board), simulated</div></div>
-    <div class="kpi"><div class="val cyan">+<span data-fact="heat">12 °C</span></div><div class="lbl">at the warmest spot while charging, simulated</div></div>
+    <div class="kpi"><div class="val cyan">+<span data-fact="heat">12 °C</span></div><div class="lbl">at the warmest spot of the metal case while charging, simulated</div></div>
     <div class="kpi"><div class="val cyan" data-fact="bend">122 N</div><div class="lbl">bending force it springs back from, simulated</div></div>
   </div>
 
@@ -419,14 +420,14 @@
       <table>
         <thead><tr><th></th><th>Rev C</th><th>Rev D</th></tr></thead>
         <tbody>
-          <tr><td><strong>Charging</strong></td><td class="was">Plastic covered the charging contacts, and the card did not fit its dock</td><td class="now">The contacts are open. A recess, two magnets and spring pins with 0.70 mm of travel hold the card in place</td></tr>
-          <tr><td><strong>Lid</strong></td><td class="was">Several parts were taller than the space under it</td><td class="now">Everything fits at the tallest its maker allows. One switch size comes from a shop listing and needs measuring</td></tr>
+          <tr><td><strong>Charging</strong></td><td class="was">Plastic covered the charging contacts, and the card did not fit its dock</td><td class="now">The contacts are open. A recess and two magnets hold the card, and spring pins press on its contacts with 0.70 mm of travel</td></tr>
+          <tr><td><strong>Lid</strong></td><td class="was">Several parts were taller than the space under it</td><td class="now">In the 3D model, every part fits at the tallest its maker allows. One switch size comes from a shop listing and needs measuring</td></tr>
           <tr><td><strong>Status light</strong></td><td class="was">Wired backwards, under an opaque cover</td><td class="now">Wired to the maker's pin numbers, with a light pipe through the lid</td></tr>
           <tr><td><strong>Record button</strong></td><td class="was">Put battery voltage on a 1.8 V processor pin</td><td class="now">Goes only to the power chip</td></tr>
           <tr><td><strong>Flash memory</strong></td><td class="was">On a controller that cannot run it</td><td class="now">On ordinary SPI, up to 32 MHz</td></tr>
           <tr><td><strong>Bluetooth</strong></td><td class="was">Metal case around the antenna. Less than 1 % of the radio power would get out</td><td class="now">A plastic corner. <span data-fact="radio">35 %</span> gets out, in simulation</td></tr>
           <tr><td><strong>Battery</strong></td><td class="was">Listed as 400 mAh and 33 hours</td><td class="now">About 210 mAh, which is what a 2 mm cell this size holds. 15 to 37 hours, not measured</td></tr>
-          <tr><td><strong>Checks</strong></td><td class="was">Could not fail. The schematic was generated from the board it was compared with</td><td class="now">Compared with the makers' datasheets, and tested with planted mistakes: <span data-fact="planted">51 of 51</span> caught</td></tr>
+          <tr><td><strong>Checks</strong></td><td class="was">Could not fail. The schematic was generated from the board it was compared with</td><td class="now">Compared with the makers' datasheets, and tested with planted mistakes: <span data-fact="planted">93 of 93</span> caught</td></tr>
           <tr><td><strong>Firmware</strong></td><td class="was">None</td><td class="now">Still none for the product. There is a plan with every pin, and a test program for the first boards that has never run on one</td></tr>
         </tbody>
       </table>
@@ -443,7 +444,7 @@
       <div class="tabs" style="margin-bottom:0;">
         <button class="tab-btn active" data-tab="boards">Circuit boards</button>
         <button class="tab-btn" data-tab="case">Case and dock</button>
-        <button class="tab-btn" data-tab="physics">Heat, strength, radio</button>
+        <button class="tab-btn" data-tab="physics">Heat, strength, radio, calls</button>
         <button class="tab-btn" data-tab="supplies">Supplies</button>
       </div>
     </div>
@@ -455,7 +456,7 @@
     <div class="sec-head">
       <div>
         <h2>Parts</h2>
-        <p>Everything on the circuit boards has an order code. The battery is a custom cell; a smaller stock cell fits for the first cards.</p>
+        <p>Everything on the circuit boards has an order code, <a href="https://github.com/tsubasakong/open-plaud/blob/main/ecad/parts_status.csv" target="_blank" rel="noopener">last looked up</a> on <span data-fact="looked_up">28 December 2026</span>. The battery is a custom cell; a smaller stock cell should do for the first cards.</p>
       </div>
       <div class="seg-group">
         <button class="seg-btn active" data-parts="card">Card board</button>
@@ -487,6 +488,7 @@
       <div class="info-panel">
         <h3>The steps</h3>
         <ol class="step-list">
+          <li><strong>Try the vibration sensor on a phone</strong> with the <a href="https://github.com/tsubasakong/open-plaud/blob/main/trial/README.md" target="_blank" rel="noopener">test kit</a>. If the caller cannot be understood, the board has to change again.</li>
           <li><strong>Order the boards.</strong> The card's board has 6 layers. Ask the maker to confirm the layer stack before you pay.</li>
           <li><strong>Print the case</strong> in resin or nylon, and buy the battery, magnets, foam and screws.</li>
           <li><strong>Test each board on the bench</strong> before it goes into a case.</li>
@@ -509,6 +511,7 @@
 │   ├── voxcard_main/       the card's board (KiCad 10)
 │   ├── voxdock/            the dock's board
 │   │   └── exports/gerbers/   factory files, in both
+│   ├── parts_status.csv    can each part still be bought?
 │   ├── revd/               the scripts that draw both
 │   └── generate_rev_d.py
 ├── mcad/
@@ -518,6 +521,8 @@
 ├── sim/                    heat, strength, radio, supplies
 ├── firmware/               the plan, and a test program
 │                           for the first boards
+├── trial/                  the test kit to use first: can
+│                           the sensor pick up a call?
 └── scripts/check_rev_d.py  the checks, with planted mistakes</pre>
       </div>
     </div>
@@ -534,6 +539,7 @@
     <div>
       <strong>Licence:</strong> the original work is under the <a href="https://github.com/tsubasakong/open-plaud/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a>.
       Symbols, footprints and 3D models from the KiCad library stay under CC BY-SA 4.0 with the KiCad library exception.
+      The test kit's ready-made program contains code from Zephyr, which keeps its own licences.
       Details are in the <a href="https://github.com/tsubasakong/open-plaud/blob/main/NOTICE" target="_blank" rel="noopener">notice</a>.
     </div>
   </footer>
@@ -867,7 +873,7 @@
       { img: "assets/voxcard_main_pcb_3d.png", title: "Card, top side", desc: "37 × 48 × 0.80 mm with 6 layers. All parts are on this side. The antenna sits at the top edge, away from everything else." },
       { img: "assets/voxcard_main_pcb_bottom_3d.png", title: "Card, underside", desc: "Four gold contacts for the dock's pins, and six test pads for checking the voltages on the bench." },
       { img: "assets/voxdock_pcb_3d.png", title: "Dock", desc: "41 × 17.5 × 1.6 mm with 2 layers. A current limiter protects the pins if keys or coins bridge them." },
-      { img: "assets/voxcard_main_sch.svg", title: "Schematic of the card", desc: "Drawn from one list of connections. Every pin has its real type, so KiCad's electrical check can fail." }
+      { img: "assets/voxcard_main_sch.svg", title: "Schematic of the card", desc: "Drawn from one list of connections. Every pin has its real type, so KiCad's electrical check can find mistakes." }
     ],
     case: [
       { img: "assets/voxcard_inside_view.png", title: "Card without its lid", desc: "Battery on the left, circuit board on the right, and a plastic corner around the antenna." },
@@ -877,9 +883,10 @@
       { img: "assets/voxdock_section_views.png", title: "Cut through the dock's pins", desc: "The pins are pressed 0.70 mm of their 1.40 mm, so they still touch if a part comes out a little too high or too low." }
     ],
     physics: [
-      { img: "assets/voxcard_thermal_contour.png", title: "Heat while charging", badge: `+${F.heat}`, desc: `Card in its dock, 210 mA into an empty battery, still air. The battery itself gets ${F.battery_heat} warmer than the room, so charging has to slow down in a room above about 34 °C.` },
-      { img: "assets/voxcard_bending_contour.png", title: "Bending", badge: `springs back from ${F.bend}`, desc: "100 N in the middle of a 75 mm span, about the weight of 10 kg. A firm thumb press on the lid is the weak point: it can still reach the battery." },
-      { img: "assets/antenna_efficiency.png", title: "Radio power that leaves the card", badge: F.radio, desc: `The antenna maker measured ${F.radio_maker} on its own test board. The case costs nothing, the small circuit board does.` }
+      { img: "assets/voxcard_thermal_contour.png", title: "Heat while charging", badge: `+${F.heat}`, desc: `Metal case in the dock, 210 mA into an empty battery, still air. The battery itself gets ${F.battery_heat} warmer than the room, so charging has to slow down in a room above about 34 °C. A printed case does not spread the heat. There one spot would get ${F.printed_heat} warmer, so the first cards must charge more slowly.` },
+      { img: "assets/voxcard_bending_contour.png", title: "Bending", badge: `springs back from ${F.bend}`, desc: "Metal case, 100 N in the middle of a 75 mm span, about the weight of 10 kg. A firm thumb press on the lid is the weak point: it can still reach the battery." },
+      { img: "assets/antenna_efficiency.png", title: "Radio power that leaves the card", badge: F.radio, desc: `The antenna maker measured ${F.radio_maker} on its own test board. The case takes almost nothing away, the small circuit board does.` },
+      { img: "assets/phone_call_pickup.png", title: "Phone calls", badge: "not tried yet", desc: `What a phone's earpiece is thought to deliver, and what the vibration sensor needs. By this estimate, and in a quiet place, a caller can be understood in ${F.calls_usual} of the cases at the usual call volume, and in ${F.calls_quiet} when the phone is set quiet.` }
     ],
     supplies: [
       { img: "assets/spice_supplies.png", title: "1.8 V and 3.0 V supplies", desc: "Ripple and coil current at full load. The power chip's own control loop is not part of the simulation." },
@@ -923,7 +930,7 @@
   // =========================================================================
   // Parts tables, with search
   // =========================================================================
-  const BOARD = [["RefDes", "On the board"], ["Quantity", "Qty"], ["MPN", "Order code"], ["Manufacturer", "Maker"], ["Description", "What it is"]];
+  const BOARD = [["RefDes", "On the board"], ["Quantity", "Qty"], ["MPN", "Order code"], ["Manufacturer", "Maker"], ["Description", "What it is"], ["Also accepted", "Also accepted"]];
   const COLUMNS = { card: BOARD, dock: BOARD, case: [["For", "For"], ["Part", "Part"], ["Quantity", "Qty"], ["Size", "Size or file"], ["Notes", "Notes"]] };
   let shown = "card";
   function renderParts() {

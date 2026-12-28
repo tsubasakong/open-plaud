@@ -158,17 +158,6 @@
 		(layer "F.Fab")
 		(uuid "e66e50c9-3dcd-47c3-bc5a-a6ed689d20a5")
 	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
-		(layer "F.Fab")
-		(uuid "5b96c1ad-46ba-4366-8241-fbc1cd0e9bbd")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(pad "" smd circle
 		(at -3.2 -3.2)
 		(size 0.4 0.4)

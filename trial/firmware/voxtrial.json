@@ -1,0 +1,13 @@
+{
+  "made_from": {
+    "files": [
+      "trial/firmware/CMakeLists.txt",
+      "trial/firmware/app.overlay",
+      "trial/firmware/prj.conf",
+      "trial/firmware/src/main.c"
+    ],
+    "sha256": "e803f4aa012ea8a9c56b835fea2cb37d7db0c533ea015eda249f904d6a780ef9"
+  },
+  "zephyr": "4.5.1",
+  "sha256": "b8f879940bd716a7a3a08f617a0875194714c505e1573650ba2ccaa287fc713a"
+}

@@ -5,7 +5,7 @@
 
 ## What it is
 
-- **VoxCard** is a voice recorder the size of a bank card, 85.6 × 54 × 3.4 mm, that sticks to the back of a phone by the phone's magnet ring. It records meetings through two microphones. For phone calls it has a vibration sensor that feels the phone's back.
+- **VoxCard** is a voice recorder the size of a bank card, 85.6 × 54 × 3.4 mm, that sticks to the back of a phone by the phone's magnet ring. It records meetings through two microphones. In a phone call, one microphone takes your own voice, and a vibration sensor on the phone's back is meant to take the caller's.
 - **VoxDock** charges the card and connects it to a computer over USB-C. The card drops into a recess, magnets pull it down, and four spring pins touch its gold contacts.
 
 ## The parts and how they connect
@@ -23,12 +23,13 @@ flowchart LR
     BAT[Battery, about 210 mAh] <--> PMIC
     BTN[Record button] --> PMIC
     PMIC -- 1.8 V --> CPU
-    PMIC -- 3.0 V --> LDO[Microphone regulator]
+    PMIC -- 3.0 V --> LDO[Regulator for sound]
     PMIC -- 3.0 V --> HAP[Motor driver]
     PMIC --> LED[Red and green light]
     LDO -- 1.8 V --> MIC[2 microphones]
+    LDO -- 1.8 V --> VIB[Vibration sensor]
     MIC -- sound --> CPU
-    IMU[Vibration sensor] -- phone calls --> CPU
+    VIB -- voice of the caller --> CPU
     SLIDE[Mode slider] --> CPU
     CPU <-- recordings --> FLASH[2 flash chips, 1 GB]
     CPU --> ANT[Bluetooth antenna]
@@ -47,9 +48,9 @@ Which processor pin does what is in [firmware/ARCHITECTURE.md](../firmware/ARCHI
 | Name | Voltage | Made by | Feeds |
 |---|---|---|---|
 | `VSYS` | battery or USB voltage | power chip | both converters, status light |
-| `VDD_1V8` | 1.8 V | first converter, set by `R1` | processor, flash, vibration sensor, shared bus |
-| `VDD_3V0` | 3.0 V | second converter, set by `R2` | microphone regulator, motor driver |
-| `AVDD_1V8` | 1.8 V | `U5`, switched by the processor | microphones |
+| `VDD_1V8` | 1.8 V | first converter, set by `R1` | processor, flash, shared bus |
+| `VDD_3V0` | 3.0 V | second converter, set by `R2` | regulator for sound, motor driver |
+| `AVDD_1V8` | 1.8 V | `U5`, switched by the processor | microphones, vibration sensor, clock switch |
 
 Both converters start on their own when a battery or USB is connected. Charging does not: firmware has to turn it on.
 
@@ -61,7 +62,10 @@ would push current into the motor driver. To switch everything off, use the powe
 | Choice | Reason |
 |---|---|
 | Flash on ordinary SPI | The processor's fast flash port only runs another kind of flash (NOR). Ordinary SPI at 32 MHz is still far faster than USB can take the recordings |
-| Vibration sensor LSM6DSV16X | Reads vibration 7,680 times a second, enough for speech up to about 3 kHz. The part made for this job, LIS25BA, is being discontinued. Whether it picks up a call through a phone's back **has not been tried** |
+| Vibration sensor SDV01-003 | Made for picking up a voice through a solid body, and connected like a microphone. By [calculation](VERIFICATION_REPORT.md#9-phone-calls) it needs a twentieth of the movement that the motion sensor used before it needs. Whether it picks up a call through a phone's back **has not been tried** |
+| Microphones SPK0641HT4H-1 | They run at the clock of meetings, 1.28 MHz, and also at 768 kHz, the only one for which the vibration sensor's datasheet gives figures. So one clock can serve both in a phone call, if the processor can record at 768 kHz |
+| A switch in the sound clock (`U9`) | One data wire carries two channels. In a phone call the left one takes your own voice and the right one the caller, so a transcript can tell who said what |
+| Sensor between two pillars | Lid and board hardly give way there. In the simulation of the metal case, the lid does not touch the sensor even under a firm thumb press |
 | Record button on the power chip | The button wakes the card from ship mode, and its line carries battery voltage that the processor must not see |
 | One plastic corner | An aluminium wall beside the antenna leaves less than 1 % of the radio power |
 | Six screws, no glue | The battery can be replaced. EU rules generally require that from 18 February 2027 |
@@ -86,6 +90,8 @@ the dock contacts and test pads.
 | Inner 4 | 0.0175 mm | 1.8 V |
 | Insulation | 0.10 mm | |
 | Bottom copper | 0.035 mm | signals, dock contacts, ground |
+
+These layers add up to 0.76 mm. Solder mask and plating bring the board to about 0.80 mm.
 
 - Smallest track and gap 0.09 mm, vias 0.30 mm with a 0.15 mm hole, filled and plated over where they sit in a pad.
 - The antenna line is 0.15 mm wide for 50 Ω, with solid ground right below it.
@@ -113,7 +119,7 @@ front. The case reads hole positions and part heights from the board file, so th
 | Foam / parts | 2.50 to 2.80 mm | 1.50 to 2.90 mm |
 | Lid | 2.80 to 3.40 mm | 2.90 to 3.40 mm |
 
-The lid is hollowed by 0.25 mm over the two switches and by 0.15 mm over the antenna. Metal parts are 6061-T6
+The lid is hollowed by 0.25 mm over the two switches and the vibration sensor, and by 0.15 mm over the antenna. Metal parts are 6061-T6
 aluminium, the corner is polycarbonate with 20 % glass, glued on with a 2 mm overlap.
 
 ![The card without its lid](../mcad/exports/voxcard_inside_view.png)

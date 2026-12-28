@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "voxcard_main.kicad_sch")
-		(date "2026-12-26T09:06:28")
+		(date "2026-12-28T11:32:04")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -12,7 +12,7 @@
 				(title "VoxCard main board")
 				(company "VoxCard open hardware")
 				(rev "D")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "voxcard_main.kicad_sch")
 				(comment
 					(number "1")
@@ -594,15 +594,15 @@
 		)
 		(comp
 			(ref "C7")
-			(value "2.2uF 10V")
+			(value "2.2uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D")
-			(description "2.2 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E225KE11D")
+			(description "2.2 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A225KE95D")
+					(name "MPN") "GRM155R61E225KE11D")
 				(field
 					(name "MaxHeight") "0.7")
 				(field
@@ -610,9 +610,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E225KE11D")
 				(field
-					(name "Description") "2.2 uF 10 V X5R 0402")
+					(name "Description") "2.2 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -625,7 +625,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A225KE95D")
+				(value "GRM155R61E225KE11D")
 			)
 			(property
 				(name "MaxHeight")
@@ -672,15 +672,15 @@
 		)
 		(comp
 			(ref "C8")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
@@ -688,9 +688,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -703,7 +703,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -828,15 +828,15 @@
 		)
 		(comp
 			(ref "C10")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
@@ -844,9 +844,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -859,7 +859,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -906,15 +906,15 @@
 		)
 		(comp
 			(ref "C11")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
@@ -922,9 +922,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -937,7 +937,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -984,15 +984,15 @@
 		)
 		(comp
 			(ref "C12")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
@@ -1000,9 +1000,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -1015,7 +1015,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -1062,15 +1062,15 @@
 		)
 		(comp
 			(ref "C13")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
@@ -1078,9 +1078,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -1093,7 +1093,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -1218,15 +1218,15 @@
 		)
 		(comp
 			(ref "C15")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
@@ -1234,9 +1234,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -1249,7 +1249,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -1452,15 +1452,15 @@
 		)
 		(comp
 			(ref "C18")
-			(value "4.7uF 10V")
+			(value "4.7uF 16V")
 			(footprint "VoxCard:C_0603_1608Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A475KE15D")
-			(description "4.7 uF 10 V X5R 0603")
+			(datasheet "https://www.lcsc.com/product-detail/C19666.html")
+			(description "4.7 uF 16 V X5R 0603")
 			(fields
 				(field
-					(name "Manufacturer") "Murata")
+					(name "Manufacturer") "Samsung")
 				(field
-					(name "MPN") "GRM188R61A475KE15D")
+					(name "MPN") "CL10A475KO8NNNC")
 				(field
 					(name "MaxHeight") "0.95")
 				(field
@@ -1468,9 +1468,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0603_1608Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A475KE15D")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C19666.html")
 				(field
-					(name "Description") "4.7 uF 10 V X5R 0603")
+					(name "Description") "4.7 uF 16 V X5R 0603")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -1479,11 +1479,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Murata")
+				(value "Samsung")
 			)
 			(property
 				(name "MPN")
-				(value "GRM188R61A475KE15D")
+				(value "CL10A475KO8NNNC")
 			)
 			(property
 				(name "MaxHeight")
@@ -2694,23 +2694,23 @@
 		)
 		(comp
 			(ref "C34")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -2723,7 +2723,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -2766,23 +2766,23 @@
 		)
 		(comp
 			(ref "C35")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -2795,7 +2795,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -2994,7 +2994,7 @@
 				(field
 					(name "MaxHeight") "0.55")
 				(field
-					(name "Note") "pin 8")
+					(name "Note") "at U6")
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
@@ -3021,7 +3021,7 @@
 			)
 			(property
 				(name "Note")
-				(value "pin 8")
+				(value "at U6")
 			)
 			(property
 				(name "Sheetname")
@@ -3072,7 +3072,7 @@
 				(field
 					(name "MaxHeight") "0.55")
 				(field
-					(name "Note") "pin 5")
+					(name "Note") "at U9")
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
@@ -3099,7 +3099,7 @@
 			)
 			(property
 				(name "Note")
-				(value "pin 5")
+				(value "at U9")
 			)
 			(property
 				(name "Sheetname")
@@ -3138,23 +3138,23 @@
 		)
 		(comp
 			(ref "C40")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -3167,7 +3167,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -3210,23 +3210,23 @@
 		)
 		(comp
 			(ref "C41")
-			(value "1uF 10V")
+			(value "1uF 25V")
 			(footprint "VoxCard:C_0402_1005Metric")
-			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
-			(description "1 uF 10 V X5R 0402")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
+			(description "1 uF 25 V X5R 0402")
 			(fields
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "GRM155R61A105KE15D")
+					(name "MPN") "GRM155R61E105KA12D")
 				(field
 					(name "MaxHeight") "0.55")
 				(field
 					(name "Footprint") "VoxCard:C_0402_1005Metric")
 				(field
-					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A105KE15D")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61E105KA12D")
 				(field
-					(name "Description") "1 uF 10 V X5R 0402")
+					(name "Description") "1 uF 25 V X5R 0402")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -3239,7 +3239,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A105KE15D")
+				(value "GRM155R61E105KA12D")
 			)
 			(property
 				(name "MaxHeight")
@@ -4387,7 +4387,7 @@
 			(ref "L4")
 			(value "10uH")
 			(footprint "VoxCard:L_0603_1608Metric")
-			(datasheet "https://www.digikey.co.nz/en/products/detail/taiyo-yuden/CBMF1608T100M/6140349")
+			(datasheet "https://www.digikey.com/en/products/detail/taiyo-yuden/CBMF1608T100K/1007994")
 			(description "Processor DC/DC inductor, 10 uH 10 %, 0.47 ohm max")
 			(fields
 				(field
@@ -4399,7 +4399,7 @@
 				(field
 					(name "Footprint") "VoxCard:L_0603_1608Metric")
 				(field
-					(name "Datasheet") "https://www.digikey.co.nz/en/products/detail/taiyo-yuden/CBMF1608T100M/6140349")
+					(name "Datasheet") "https://www.digikey.com/en/products/detail/taiyo-yuden/CBMF1608T100K/1007994")
 				(field
 					(name "Description") "Processor DC/DC inductor, 10 uH 10 %, 0.47 ohm max")
 			)
@@ -4459,7 +4459,7 @@
 			(ref "L5")
 			(value "10uH")
 			(footprint "VoxCard:L_0603_1608Metric")
-			(datasheet "https://www.digikey.co.nz/en/products/detail/taiyo-yuden/CBMF1608T100M/6140349")
+			(datasheet "https://www.digikey.com/en/products/detail/taiyo-yuden/CBMF1608T100K/1007994")
 			(description "Processor DC/DC inductor, 10 uH 10 %, 0.47 ohm max")
 			(fields
 				(field
@@ -4471,7 +4471,7 @@
 				(field
 					(name "Footprint") "VoxCard:L_0603_1608Metric")
 				(field
-					(name "Datasheet") "https://www.digikey.co.nz/en/products/detail/taiyo-yuden/CBMF1608T100M/6140349")
+					(name "Datasheet") "https://www.digikey.com/en/products/detail/taiyo-yuden/CBMF1608T100K/1007994")
 				(field
 					(name "Description") "Processor DC/DC inductor, 10 uH 10 %, 0.47 ohm max")
 			)
@@ -4601,38 +4601,38 @@
 		)
 		(comp
 			(ref "MK1")
-			(value "MP34DT06J")
-			(footprint "VoxCard:ST_HCLGA-4_3.0x4.0mm_MP34DT06J")
-			(datasheet "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf")
-			(description "PDM microphone, sound port on top")
+			(value "SPK0641HT4H-1")
+			(footprint "VoxCard:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
+			(datasheet "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+			(description "Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles")
 			(fields
 				(field
-					(name "Manufacturer") "STMicroelectronics")
+					(name "Manufacturer") "Syntiant")
 				(field
-					(name "MPN") "MP34DT06JTR")
+					(name "MPN") "SPK0641HT4H-1")
 				(field
 					(name "MaxHeight") "1.1")
 				(field
 					(name "Note") "left channel")
 				(field
-					(name "Footprint") "VoxCard:ST_HCLGA-4_3.0x4.0mm_MP34DT06J")
+					(name "Footprint") "VoxCard:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
 				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf")
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
 				(field
-					(name "Description") "PDM microphone, sound port on top")
+					(name "Description") "Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles")
 			)
 			(libsource
 				(lib "VoxCard")
-				(part "MP34DT06JTR")
+				(part "SPK0641HT4H-1")
 				(description "PDM MEMS microphone, sound port on top")
 			)
 			(property
 				(name "Manufacturer")
-				(value "STMicroelectronics")
+				(value "Syntiant")
 			)
 			(property
 				(name "MPN")
-				(value "MP34DT06JTR")
+				(value "SPK0641HT4H-1")
 			)
 			(property
 				(name "MaxHeight")
@@ -4660,19 +4660,28 @@
 					(name "A")
 					(pins
 						(pin
-							(num "3")
-						)
-						(pin
 							(num "2")
 						)
 						(pin
-							(num "4")
+							(num "3")
 						)
 						(pin
 							(num "1")
 						)
 						(pin
+							(num "4")
+						)
+						(pin
 							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
 						)
 					)
 				)
@@ -4680,38 +4689,38 @@
 		)
 		(comp
 			(ref "MK2")
-			(value "MP34DT06J")
-			(footprint "VoxCard:ST_HCLGA-4_3.0x4.0mm_MP34DT06J")
-			(datasheet "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf")
-			(description "PDM microphone, sound port on top")
+			(value "SPK0641HT4H-1")
+			(footprint "VoxCard:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
+			(datasheet "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+			(description "Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles")
 			(fields
 				(field
-					(name "Manufacturer") "STMicroelectronics")
+					(name "Manufacturer") "Syntiant")
 				(field
-					(name "MPN") "MP34DT06JTR")
+					(name "MPN") "SPK0641HT4H-1")
 				(field
 					(name "MaxHeight") "1.1")
 				(field
-					(name "Note") "right channel")
+					(name "Note") "right channel in a meeting")
 				(field
-					(name "Footprint") "VoxCard:ST_HCLGA-4_3.0x4.0mm_MP34DT06J")
+					(name "Footprint") "VoxCard:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
 				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf")
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
 				(field
-					(name "Description") "PDM microphone, sound port on top")
+					(name "Description") "Microphone with digital sound output (PDM), sound hole on top, 4x3 mm. Formerly sold by Knowles")
 			)
 			(libsource
 				(lib "VoxCard")
-				(part "MP34DT06JTR")
+				(part "SPK0641HT4H-1")
 				(description "PDM MEMS microphone, sound port on top")
 			)
 			(property
 				(name "Manufacturer")
-				(value "STMicroelectronics")
+				(value "Syntiant")
 			)
 			(property
 				(name "MPN")
-				(value "MP34DT06JTR")
+				(value "SPK0641HT4H-1")
 			)
 			(property
 				(name "MaxHeight")
@@ -4719,7 +4728,7 @@
 			)
 			(property
 				(name "Note")
-				(value "right channel")
+				(value "right channel in a meeting")
 			)
 			(property
 				(name "Sheetname")
@@ -4739,19 +4748,28 @@
 					(name "A")
 					(pins
 						(pin
-							(num "3")
-						)
-						(pin
 							(num "2")
 						)
 						(pin
-							(num "4")
+							(num "3")
 						)
 						(pin
 							(num "1")
 						)
 						(pin
+							(num "4")
+						)
+						(pin
 							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
 						)
 					)
 				)
@@ -6019,6 +6037,240 @@
 				(tstamps "/")
 			)
 			(tstamps "376d1b3a-3f65-5b53-a1a7-cdb3c34e14fc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "100k")
+			(footprint "VoxCard:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "100 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-07100KL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Note") "meeting until firmware asks")
+				(field
+					(name "Footprint") "VoxCard:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "100 k 1 %")
+			)
+			(libsource
+				(lib "VoxCard")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-07100KL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Note")
+				(value "meeting until firmware asks")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxcard_main")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxcard_main.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "127dfc4d-7351-5333-b28f-bd1685bdadf2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "100k")
+			(footprint "VoxCard:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "100 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-07100KL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Note") "holds a cut-off clock low")
+				(field
+					(name "Footprint") "VoxCard:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "100 k 1 %")
+			)
+			(libsource
+				(lib "VoxCard")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-07100KL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Note")
+				(value "holds a cut-off clock low")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxcard_main")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxcard_main.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3d5b412b-7156-540a-bc96-718fcf7ac50a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "100k")
+			(footprint "VoxCard:R_0402_1005Metric")
+			(datasheet "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+			(description "100 k 1 %")
+			(fields
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "MPN") "RC0402FR-07100KL")
+				(field
+					(name "MaxHeight") "0.4")
+				(field
+					(name "Note") "holds a cut-off clock low")
+				(field
+					(name "Footprint") "VoxCard:R_0402_1005Metric")
+				(field
+					(name "Datasheet") "https://www.yageo.com/en/Product/Index/rchip/thick_film")
+				(field
+					(name "Description") "100 k 1 %")
+			)
+			(libsource
+				(lib "VoxCard")
+				(part "R_Small_US")
+				(description "Resistor, small US symbol")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "RC0402FR-07100KL")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.4")
+			)
+			(property
+				(name "Note")
+				(value "holds a cut-off clock low")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxcard_main")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxcard_main.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "r resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e2822c89-ea09-50c5-b85c-10e209c57764")
 			(units
 				(unit
 					(name "A")
@@ -7428,40 +7680,46 @@
 		)
 		(comp
 			(ref "U6")
-			(value "LSM6DSV16X")
-			(footprint "VoxCard:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y")
-			(datasheet "https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf")
-			(description "6-axis motion sensor, accelerometer to 7.68 kHz, LGA-14")
+			(value "SDV01-003")
+			(footprint "VoxCard:Goertek_LGA-6_3.5x2.65mm_SDV01-003")
+			(datasheet "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+			(description "Voice vibration sensor with digital sound output (PDM), 3.5x2.65 mm. Datasheet 1.2, with six pads")
 			(fields
 				(field
-					(name "Manufacturer") "STMicroelectronics")
+					(name "Manufacturer") "Goertek Microelectronics")
 				(field
-					(name "MPN") "LSM6DSV16XTR")
+					(name "MPN") "SDV01-003")
 				(field
-					(name "MaxHeight") "0.86")
+					(name "MaxHeight") "1.4")
 				(field
-					(name "Footprint") "VoxCard:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y")
+					(name "Note") "right channel in a phone call")
 				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf")
+					(name "Footprint") "VoxCard:Goertek_LGA-6_3.5x2.65mm_SDV01-003")
 				(field
-					(name "Description") "6-axis motion sensor, accelerometer to 7.68 kHz, LGA-14")
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+				(field
+					(name "Description") "Voice vibration sensor with digital sound output (PDM), 3.5x2.65 mm. Datasheet 1.2, with six pads")
 			)
 			(libsource
 				(lib "VoxCard")
-				(part "LSM6DSV16XTR")
-				(description "6-axis motion sensor, accelerometer output up to 7.68 kHz, LGA-14")
+				(part "SDV01-003")
+				(description "Voice vibration sensor with PDM output, LGA-6 3.5x2.65 mm")
 			)
 			(property
 				(name "Manufacturer")
-				(value "STMicroelectronics")
+				(value "Goertek Microelectronics")
 			)
 			(property
 				(name "MPN")
-				(value "LSM6DSV16XTR")
+				(value "SDV01-003")
 			)
 			(property
 				(name "MaxHeight")
-				(value "0.86")
+				(value "1.4")
+			)
+			(property
+				(name "Note")
+				(value "right channel in a phone call")
 			)
 			(property
 				(name "Sheetname")
@@ -7481,13 +7739,13 @@
 					(name "A")
 					(pins
 						(pin
-							(num "12")
+							(num "2")
 						)
 						(pin
-							(num "13")
+							(num "3")
 						)
 						(pin
-							(num "14")
+							(num "5")
 						)
 						(pin
 							(num "1")
@@ -7496,31 +7754,7 @@
 							(num "4")
 						)
 						(pin
-							(num "9")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
 							(num "6")
-						)
-						(pin
-							(num "7")
 						)
 					)
 				)
@@ -7701,6 +7935,88 @@
 						)
 						(pin
 							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "SN74LVC1G3157")
+			(footprint "VoxCard:SOT-563")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf")
+			(description "Two-way analog switch for the sound clock, SOT-563")
+			(fields
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "MPN") "SN74LVC1G3157DRLR")
+				(field
+					(name "MaxHeight") "0.6")
+				(field
+					(name "Note") "low: meeting, high: call")
+				(field
+					(name "Footprint") "VoxCard:SOT-563")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf")
+				(field
+					(name "Description") "Two-way analog switch for the sound clock, SOT-563")
+			)
+			(libsource
+				(lib "VoxCard")
+				(part "SN74LVC1G3157DRLR")
+				(description "Two-way analog switch, SOT-563")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "MPN")
+				(value "SN74LVC1G3157DRLR")
+			)
+			(property
+				(name "MaxHeight")
+				(value "0.6")
+			)
+			(property
+				(name "Note")
+				(value "low: meeting, high: call")
+			)
+			(property
+				(name "Sheetname")
+				(value "voxcard_main")
+			)
+			(property
+				(name "Sheetfile")
+				(value "voxcard_main.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d85b03f5-4e5b-5e24-b34a-b44c16f439be")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -8401,96 +8717,6 @@
 		)
 		(libpart
 			(lib "VoxCard")
-			(part "LSM6DSV16XTR")
-			(description "6-axis motion sensor, accelerometer output up to 7.68 kHz, LGA-14")
-			(docs "https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "LSM6DSV16XTR")
-				(field
-					(name "Footprint") "VoxCard:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y")
-				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf")
-				(field
-					(name "Description") "6-axis motion sensor, accelerometer output up to 7.68 kHz, LGA-14")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "SDO/SA0")
-					(type "tri_state")
-				)
-				(pin
-					(num "2")
-					(name "SDx/AH1/QVAR1")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "SCx/AH2/QVAR2")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "INT1")
-					(type "output")
-				)
-				(pin
-					(num "5")
-					(name "VDD_IO")
-					(type "power_in")
-				)
-				(pin
-					(num "6")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "7")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "VDD")
-					(type "power_in")
-				)
-				(pin
-					(num "9")
-					(name "INT2")
-					(type "output")
-				)
-				(pin
-					(num "10")
-					(name "OCS_AUX")
-					(type "input")
-				)
-				(pin
-					(num "11")
-					(name "SDO_AUX")
-					(type "output")
-				)
-				(pin
-					(num "12")
-					(name "~{CS}")
-					(type "input")
-				)
-				(pin
-					(num "13")
-					(name "SCL/SPC")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "SDA/SDI")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "VoxCard")
 			(part "L_Small")
 			(description "Inductor, small symbol")
 			(footprints
@@ -8523,51 +8749,6 @@
 					(num "2")
 					(name "")
 					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "VoxCard")
-			(part "MP34DT06JTR")
-			(description "PDM MEMS microphone, sound port on top")
-			(docs "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf")
-			(fields
-				(field
-					(name "Reference") "MK")
-				(field
-					(name "Value") "MP34DT06JTR")
-				(field
-					(name "Footprint") "VoxCard:ST_HCLGA-4_3.0x4.0mm_MP34DT06J")
-				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf")
-				(field
-					(name "Description") "PDM MEMS microphone, sound port on top")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "LR")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "CLK")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "DOUT")
-					(type "tri_state")
-				)
-				(pin
-					(num "5")
-					(name "GND")
-					(type "power_in")
 				)
 			)
 		)
@@ -8658,6 +8839,166 @@
 					(num "2")
 					(name "")
 					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxCard")
+			(part "SDV01-003")
+			(description "Voice vibration sensor with PDM output, LGA-6 3.5x2.65 mm")
+			(docs "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SDV01-003")
+				(field
+					(name "Footprint") "VoxCard:Goertek_LGA-6_3.5x2.65mm_SDV01-003")
+				(field
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/SDV01_003.pdf")
+				(field
+					(name "Description") "Voice vibration sensor with PDM output, LGA-6 3.5x2.65 mm")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "DATA")
+					(type "tri_state")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "L/R")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxCard")
+			(part "SN74LVC1G3157DRLR")
+			(description "Two-way analog switch, SOT-563")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74LVC1G3157DRLR")
+				(field
+					(name "Footprint") "VoxCard:SOT-563")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf")
+				(field
+					(name "Description") "Two-way analog switch, SOT-563")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B2")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "B1")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "S")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxCard")
+			(part "SPK0641HT4H-1")
+			(description "PDM MEMS microphone, sound port on top")
+			(docs "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+			(fields
+				(field
+					(name "Reference") "MK")
+				(field
+					(name "Value") "SPK0641HT4H-1")
+				(field
+					(name "Footprint") "VoxCard:Syntiant_LGA-8_3.0x4.0mm_SPK0641HT4H-1")
+				(field
+					(name "Datasheet") "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8310/SPK0641HT4H-1.pdf")
+				(field
+					(name "Description") "PDM MEMS microphone, sound port on top")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "DATA")
+					(type "tri_state")
+				)
+				(pin
+					(num "2")
+					(name "CLOCK")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "SELECT")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
 				)
 			)
 		)
@@ -9661,22 +10002,32 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "MK1")
-				(pin "1")
-				(pinfunction "VDD_1")
+				(pin "4")
+				(pinfunction "VDD_4")
 				(pintype "power_in")
 			)
 			(node
 				(ref "MK2")
-				(pin "1")
-				(pinfunction "VDD_1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "MK2")
-				(pin "2")
-				(pinfunction "LR_2")
+				(pin "3")
+				(pinfunction "SELECT_3")
 				(pintype "input")
+			)
+			(node
+				(ref "MK2")
+				(pin "4")
+				(pinfunction "VDD_4")
+				(pintype "power_in")
 			)
 			(node
 				(ref "TP4")
@@ -9689,6 +10040,24 @@
 				(pin "1")
 				(pinfunction "OUT_1")
 				(pintype "power_out")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "L/R_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "VCC_5")
+				(pintype "power_in")
 			)
 		)
 		(net
@@ -9748,6 +10117,28 @@
 		)
 		(net
 			(code "6")
+			(name "CALL_SEL")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "AL13")
+				(pinfunction "P0.19_AL13")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "6")
+				(pinfunction "S_6")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "7")
 			(name "DCC")
 			(class "Default")
 			(node
@@ -9763,7 +10154,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "8")
 			(name "DCCD")
 			(class "Default")
 			(node
@@ -9779,7 +10170,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "9")
 			(name "DECA")
 			(class "Default")
 			(node
@@ -9795,7 +10186,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "10")
 			(name "DECD")
 			(class "Default")
 			(node
@@ -9816,7 +10207,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "11")
 			(name "DECN")
 			(class "Default")
 			(node
@@ -9832,7 +10223,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "12")
 			(name "DECR")
 			(class "Default")
 			(node
@@ -9864,7 +10255,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "13")
 			(name "DECUSB")
 			(class "Default")
 			(node
@@ -9880,7 +10271,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "14")
 			(name "GND")
 			(class "Default")
 			(node
@@ -10118,8 +10509,8 @@
 			)
 			(node
 				(ref "MK1")
-				(pin "2")
-				(pinfunction "LR_2")
+				(pin "3")
+				(pinfunction "SELECT_3")
 				(pintype "input")
 			)
 			(node
@@ -10129,9 +10520,45 @@
 				(pintype "power_in")
 			)
 			(node
+				(ref "MK1")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK1")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK1")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
 				(ref "MK2")
 				(pin "5")
 				(pinfunction "GND_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK2")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK2")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "MK2")
+				(pin "8")
+				(pinfunction "GND_8")
 				(pintype "power_in")
 			)
 			(node
@@ -10153,6 +10580,21 @@
 			)
 			(node
 				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -10270,26 +10712,14 @@
 			)
 			(node
 				(ref "U6")
-				(pin "2")
-				(pinfunction "SDx/AH1/QVAR1_2")
-				(pintype "input")
-			)
-			(node
-				(ref "U6")
-				(pin "3")
-				(pinfunction "SCx/AH2/QVAR2_3")
-				(pintype "input")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
 			)
 			(node
 				(ref "U6")
 				(pin "6")
 				(pinfunction "GND_6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "7")
-				(pinfunction "GND_7")
 				(pintype "power_in")
 			)
 			(node
@@ -10311,6 +10741,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
 				(ref "Y1")
 				(pin "2")
 				(pinfunction "G_2")
@@ -10324,7 +10760,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "15")
 			(name "HAPT_EN")
 			(class "Default")
 			(node
@@ -10346,7 +10782,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "16")
 			(name "HAPT_REG")
 			(class "Default")
 			(node
@@ -10362,7 +10798,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "17")
 			(name "I2C_SCL")
 			(class "Default")
 			(node
@@ -10390,7 +10826,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "I2C_SDA")
 			(class "Default")
 			(node
@@ -10418,92 +10854,7 @@
 			)
 		)
 		(net
-			(code "18")
-			(name "IMU_CS")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "AL21")
-				(pinfunction "P1.06_AL21")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U6")
-				(pin "12")
-				(pinfunction "~{CS}_12")
-				(pintype "input")
-			)
-		)
-		(net
 			(code "19")
-			(name "IMU_INT")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "AL23")
-				(pinfunction "P1.08_AL23")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U6")
-				(pin "4")
-				(pinfunction "INT1_4")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "20")
-			(name "IMU_MISO")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "AL19")
-				(pinfunction "P1.04_AL19")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U6")
-				(pin "1")
-				(pinfunction "SDO/SA0_1")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "21")
-			(name "IMU_MOSI")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "AL15")
-				(pinfunction "P0.21_AL15")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U6")
-				(pin "14")
-				(pinfunction "SDA/SDI_14")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "22")
-			(name "IMU_SCK")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "AL13")
-				(pinfunction "P0.19_AL13")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U6")
-				(pin "13")
-				(pinfunction "SCL/SPC_13")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "23")
 			(name "LED_GRN_K")
 			(class "Default")
 			(node
@@ -10520,7 +10871,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "20")
 			(name "LED_RED_K")
 			(class "Default")
 			(node
@@ -10537,7 +10888,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "21")
 			(name "MIC_PWR_EN")
 			(class "Default")
 			(node
@@ -10559,7 +10910,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "22")
 			(name "MOTOR_N")
 			(class "Default")
 			(node
@@ -10576,7 +10927,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "23")
 			(name "MOTOR_P")
 			(class "Default")
 			(node
@@ -10593,7 +10944,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "24")
 			(name "NAND_CS0")
 			(class "Default")
 			(node
@@ -10615,7 +10966,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "25")
 			(name "NAND_CS1")
 			(class "Default")
 			(node
@@ -10637,7 +10988,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "26")
 			(name "NAND_HOLD_WP")
 			(class "Default")
 			(node
@@ -10671,7 +11022,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "27")
 			(name "NAND_MISO")
 			(class "Default")
 			(node
@@ -10694,7 +11045,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "28")
 			(name "NAND_MOSI")
 			(class "Default")
 			(node
@@ -10717,7 +11068,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "29")
 			(name "NAND_SCK")
 			(class "Default")
 			(node
@@ -10739,7 +11090,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "30")
 			(name "NAND_SCK_SRC")
 			(class "Default")
 			(node
@@ -10755,7 +11106,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "31")
 			(name "NRESET")
 			(class "Default")
 			(node
@@ -10777,7 +11128,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "32")
 			(name "NRF_VBUS")
 			(class "Default")
 			(node
@@ -10798,7 +11149,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "33")
 			(name "NTC_BAT")
 			(class "Default")
 			(node
@@ -10815,19 +11166,13 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "34")
 			(name "PDM_CLK")
 			(class "Default")
 			(node
 				(ref "MK1")
-				(pin "3")
-				(pinfunction "CLK_3")
-				(pintype "input")
-			)
-			(node
-				(ref "MK2")
-				(pin "3")
-				(pinfunction "CLK_3")
+				(pin "2")
+				(pinfunction "CLOCK_2")
 				(pintype "input")
 			)
 			(node
@@ -10836,21 +11181,71 @@
 				(pinfunction "AIN3/P0.07_AD2")
 				(pintype "bidirectional")
 			)
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "A_4")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "39")
+			(code "35")
+			(name "PDM_CLK_CALL")
+			(class "Default")
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "CLK_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "B2_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "PDM_CLK_R")
+			(class "Default")
+			(node
+				(ref "MK2")
+				(pin "2")
+				(pinfunction "CLOCK_2")
+				(pintype "input")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "B1_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
 			(name "PDM_DATA")
 			(class "Default")
 			(node
 				(ref "MK1")
-				(pin "4")
-				(pinfunction "DOUT_4")
+				(pin "1")
+				(pinfunction "DATA_1")
 				(pintype "tri_state")
 			)
 			(node
 				(ref "MK2")
-				(pin "4")
-				(pinfunction "DOUT_4")
+				(pin "1")
+				(pinfunction "DATA_1")
 				(pintype "tri_state")
 			)
 			(node
@@ -10859,9 +11254,15 @@
 				(pinfunction "AIN2/P0.06_AB2")
 				(pintype "bidirectional")
 			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "DATA_3")
+				(pintype "tri_state")
+			)
 		)
 		(net
-			(code "40")
+			(code "38")
 			(name "PMIC_INT")
 			(class "Default")
 			(node
@@ -10878,7 +11279,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "39")
 			(name "PVSS1")
 			(class "Default")
 			(node
@@ -10905,7 +11306,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "40")
 			(name "PVSS2")
 			(class "Default")
 			(node
@@ -10932,7 +11333,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "41")
 			(name "RF_50R")
 			(class "RF line,Default")
 			(node
@@ -10957,7 +11358,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "42")
 			(name "RF_ANT")
 			(class "Default")
 			(node
@@ -10978,7 +11379,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "43")
 			(name "SLIDE_COM")
 			(class "Default")
 			(node
@@ -11000,7 +11401,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "44")
 			(name "SLIDE_HI")
 			(class "Default")
 			(node
@@ -11016,7 +11417,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "45")
 			(name "SWDCLK")
 			(class "Default")
 			(node
@@ -11033,7 +11434,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "46")
 			(name "SWDIO")
 			(class "Default")
 			(node
@@ -11050,7 +11451,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "47")
 			(name "SW_MODE")
 			(class "Default")
 			(node
@@ -11066,7 +11467,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "48")
 			(name "USB_DM")
 			(class "Default")
 			(node
@@ -11095,7 +11496,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "49")
 			(name "USB_DP")
 			(class "Default")
 			(node
@@ -11124,7 +11525,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "50")
 			(name "VBAT")
 			(class "Default")
 			(node
@@ -11152,7 +11553,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "51")
 			(name "VBUSOUT")
 			(class "Default")
 			(node
@@ -11173,7 +11574,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "52")
 			(name "VBUS_5V")
 			(class "Default")
 			(node
@@ -11201,7 +11602,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "53")
 			(name "VDD_1V8")
 			(class "Default")
 			(node
@@ -11271,16 +11672,6 @@
 			)
 			(node
 				(ref "C33")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C38")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C39")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -11467,27 +11858,9 @@
 				(pinfunction "VCC_8")
 				(pintype "power_in")
 			)
-			(node
-				(ref "U6")
-				(pin "10")
-				(pinfunction "OCS_AUX_10")
-				(pintype "input")
-			)
-			(node
-				(ref "U6")
-				(pin "5")
-				(pinfunction "VDD_IO_5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U6")
-				(pin "8")
-				(pinfunction "VDD_8")
-				(pintype "power_in")
-			)
 		)
 		(net
-			(code "56")
+			(code "54")
 			(name "VDD_3V0")
 			(class "Default")
 			(node
@@ -11542,7 +11915,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "55")
 			(name "VSET1")
 			(class "Default")
 			(node
@@ -11558,7 +11931,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "56")
 			(name "VSET2")
 			(class "Default")
 			(node
@@ -11574,7 +11947,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "57")
 			(name "VSYS")
 			(class "Default")
 			(node
@@ -11624,7 +11997,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "58")
 			(name "XC1")
 			(class "Default")
 			(node
@@ -11641,7 +12014,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "59")
 			(name "XC2")
 			(class "Default")
 			(node
@@ -11658,7 +12031,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "60")
 			(name "XL1")
 			(class "Default")
 			(node
@@ -11675,7 +12048,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "61")
 			(name "XL2")
 			(class "Default")
 			(node
@@ -11692,7 +12065,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "62")
 			(name "unconnected-(J3-SWO-Pad6)")
 			(class "Default")
 			(node
@@ -11703,7 +12076,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "63")
 			(name "unconnected-(U1-AIN4{slash}P0.25-PadAK28)")
 			(class "Default")
 			(node
@@ -11714,7 +12087,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "64")
 			(name "unconnected-(U1-AIN5{slash}P0.26-PadAL29)")
 			(class "Default")
 			(node
@@ -11725,7 +12098,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "65")
 			(name "unconnected-(U1-AIN6{slash}P0.27-PadAK30)")
 			(class "Default")
 			(node
@@ -11736,7 +12109,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "66")
 			(name "unconnected-(U1-CSN{slash}P0.18-PadAK14)")
 			(class "Default")
 			(node
@@ -11747,7 +12120,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "67")
 			(name "unconnected-(U1-DCCH-PadJ1)")
 			(class "Default")
 			(node
@@ -11758,7 +12131,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "68")
 			(name "unconnected-(U1-DCX{slash}TRACECLK{slash}P0.12-PadAK6)")
 			(class "Default")
 			(node
@@ -11769,7 +12142,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "69")
 			(name "unconnected-(U1-IO1{slash}P0.14-PadAK8)")
 			(class "Default")
 			(node
@@ -11780,7 +12153,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "70")
 			(name "unconnected-(U1-IO2{slash}P0.15-PadAK10)")
 			(class "Default")
 			(node
@@ -11791,7 +12164,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "71")
 			(name "unconnected-(U1-NC-PadA25)")
 			(class "Default")
 			(node
@@ -11802,7 +12175,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "72")
 			(name "unconnected-(U1-NC-PadAG31)")
 			(class "Default")
 			(node
@@ -11813,7 +12186,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "73")
 			(name "unconnected-(U1-NC-PadB12)")
 			(class "Default")
 			(node
@@ -11824,7 +12197,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "74")
 			(name "unconnected-(U1-NC-PadB26)")
 			(class "Default")
 			(node
@@ -11835,7 +12208,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "75")
 			(name "unconnected-(U1-NC-PadD2)")
 			(class "Default")
 			(node
@@ -11846,7 +12219,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "76")
 			(name "unconnected-(U1-NC-PadF2)")
 			(class "Default")
 			(node
@@ -11857,7 +12230,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "77")
 			(name "unconnected-(U1-NC-PadG1)")
 			(class "Default")
 			(node
@@ -11868,7 +12241,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "78")
 			(name "unconnected-(U1-NC-PadH2)")
 			(class "Default")
 			(node
@@ -11879,7 +12252,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "79")
 			(name "unconnected-(U1-NC-PadK2)")
 			(class "Default")
 			(node
@@ -11890,7 +12263,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "80")
 			(name "unconnected-(U1-NC-PadT2)")
 			(class "Default")
 			(node
@@ -11901,7 +12274,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "81")
 			(name "unconnected-(U1-NFC1{slash}P0.02-PadW1)")
 			(class "Default")
 			(node
@@ -11912,7 +12285,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "82")
 			(name "unconnected-(U1-NFC2{slash}P0.03-PadAA1)")
 			(class "Default")
 			(node
@@ -11923,7 +12296,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "83")
 			(name "unconnected-(U1-P0.20-PadAK16)")
 			(class "Default")
 			(node
@@ -11934,7 +12307,18 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "84")
+			(name "unconnected-(U1-P0.21-PadAL15)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AL15")
+				(pinfunction "P0.21_AL15")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "85")
 			(name "unconnected-(U1-P0.22-PadAK18)")
 			(class "Default")
 			(node
@@ -11945,7 +12329,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "86")
 			(name "unconnected-(U1-P0.23-PadAK20)")
 			(class "Default")
 			(node
@@ -11956,7 +12340,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "87")
 			(name "unconnected-(U1-P0.24-PadAL27)")
 			(class "Default")
 			(node
@@ -11967,7 +12351,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "88")
 			(name "unconnected-(U1-P0.29-PadU31)")
 			(class "Default")
 			(node
@@ -11978,7 +12362,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "89")
 			(name "unconnected-(U1-P0.30-PadB24)")
 			(class "Default")
 			(node
@@ -11989,7 +12373,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "90")
 			(name "unconnected-(U1-P0.31-PadB22)")
 			(class "Default")
 			(node
@@ -12000,7 +12384,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "91")
 			(name "unconnected-(U1-P1.00-PadM2)")
 			(class "Default")
 			(node
@@ -12011,13 +12395,24 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "92")
 			(name "unconnected-(U1-P1.01-PadP2)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "P2")
 				(pinfunction "P1.01_P2")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "93")
+			(name "unconnected-(U1-P1.04-PadAL19)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AL19")
+				(pinfunction "P1.04_AL19")
 				(pintype "bidirectional+no_connect")
 			)
 		)
@@ -12034,6 +12429,17 @@
 		)
 		(net
 			(code "95")
+			(name "unconnected-(U1-P1.06-PadAL21)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AL21")
+				(pinfunction "P1.06_AL21")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "96")
 			(name "unconnected-(U1-P1.07-PadAK24)")
 			(class "Default")
 			(node
@@ -12044,7 +12450,18 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "97")
+			(name "unconnected-(U1-P1.08-PadAL23)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "AL23")
+				(pinfunction "P1.08_AL23")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "98")
 			(name "unconnected-(U1-P1.09-PadAK26)")
 			(class "Default")
 			(node
@@ -12055,7 +12472,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "99")
 			(name "unconnected-(U1-P1.10-PadR31)")
 			(class "Default")
 			(node
@@ -12066,7 +12483,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "100")
 			(name "unconnected-(U1-P1.11-PadB20)")
 			(class "Default")
 			(node
@@ -12077,7 +12494,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "101")
 			(name "unconnected-(U1-P1.12-PadB18)")
 			(class "Default")
 			(node
@@ -12088,7 +12505,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "102")
 			(name "unconnected-(U1-P1.13-PadA17)")
 			(class "Default")
 			(node
@@ -12099,7 +12516,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "103")
 			(name "unconnected-(U1-P1.14-PadB16)")
 			(class "Default")
 			(node
@@ -12110,7 +12527,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "104")
 			(name "unconnected-(U1-P1.15-PadB14)")
 			(class "Default")
 			(node
@@ -12121,7 +12538,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "105")
 			(name "unconnected-(U1-SCK{slash}P0.17-PadAK12)")
 			(class "Default")
 			(node
@@ -12132,7 +12549,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "106")
 			(name "unconnected-(U2-CC1-Pad23)")
 			(class "Default")
 			(node
@@ -12143,7 +12560,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "107")
 			(name "unconnected-(U2-CC2-Pad24)")
 			(class "Default")
 			(node
@@ -12154,7 +12571,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "108")
 			(name "unconnected-(U2-GPIO0-Pad7)")
 			(class "Default")
 			(node
@@ -12165,7 +12582,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "109")
 			(name "unconnected-(U2-GPIO1-Pad8)")
 			(class "Default")
 			(node
@@ -12176,7 +12593,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "110")
 			(name "unconnected-(U2-GPIO2-Pad9)")
 			(class "Default")
 			(node
@@ -12187,7 +12604,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "111")
 			(name "unconnected-(U2-GPIO4-Pad11)")
 			(class "Default")
 			(node
@@ -12198,7 +12615,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "112")
 			(name "unconnected-(U2-LED2-Pad27)")
 			(class "Default")
 			(node
@@ -12206,28 +12623,6 @@
 				(pin "27")
 				(pinfunction "LED2_27")
 				(pintype "open_collector+no_connect")
-			)
-		)
-		(net
-			(code "111")
-			(name "unconnected-(U6-INT2-Pad9)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "9")
-				(pinfunction "INT2_9")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "112")
-			(name "unconnected-(U6-SDO_AUX-Pad11)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "11")
-				(pinfunction "SDO_AUX_11")
-				(pintype "output+no_connect")
 			)
 		)
 	)

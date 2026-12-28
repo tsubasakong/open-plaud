@@ -30,28 +30,6 @@
 		};
 	};
 
-	/* Vibration sensor U6 */
-	spi2_default: spi2_default {
-		group1 {
-			psels = <NRF_PSEL(SPIM_SCK, 0, 19)>,
-				<NRF_PSEL(SPIM_MOSI, 0, 21)>;
-		};
-
-		group2 {
-			psels = <NRF_PSEL(SPIM_MISO, 1, 4)>;
-			bias-pull-up;
-		};
-	};
-
-	spi2_sleep: spi2_sleep {
-		group1 {
-			psels = <NRF_PSEL(SPIM_SCK, 0, 19)>,
-				<NRF_PSEL(SPIM_MOSI, 0, 21)>,
-				<NRF_PSEL(SPIM_MISO, 1, 4)>;
-			low-power-enable;
-		};
-	};
-
 	/* Power chip U2 and motor driver U7. The pull-up resistors are on the board (R3, R4). */
 	i2c1_default: i2c1_default {
 		group1 {
@@ -68,11 +46,19 @@
 		};
 	};
 
-	/* Microphones MK1 and MK2 share both wires */
+	/*
+	 * Microphones MK1 and MK2 and the vibration sensor U6. The clock needs the strong drive: all three want edges of
+	 * at most 13 ns. About 30 pF hang on this wire. For 25 to 50 pF Nordic gives 14 to 26 ns with the normal drive
+	 * and 5 to 9 ns with the strong one.
+	 */
 	pdm0_default: pdm0_default {
 		group1 {
-			psels = <NRF_PSEL(PDM_CLK, 0, 7)>,
-				<NRF_PSEL(PDM_DIN, 0, 6)>;
+			psels = <NRF_PSEL(PDM_CLK, 0, 7)>;
+			nordic,drive-mode = <NRF_DRIVE_H0H1>;
+		};
+
+		group2 {
+			psels = <NRF_PSEL(PDM_DIN, 0, 6)>;
 		};
 	};
 

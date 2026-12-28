@@ -7,7 +7,7 @@
       "sim/spice/i2c_rise.cir",
       "sim/spice/run.py"
     ],
-    "sha256": "abf6ef685d84a5515131df896d34c1ee551f3f881e7499a64a569e61a67ce058"
+    "sha256": "e87370a1449835a1d255ec1e77676b75df9dd2c6d3fe9337235b253278d0d4da"
   },
   "results": {
     "1.8 V ripple, mV": 1.4,
@@ -17,7 +17,7 @@
     "bus rise time, ns": 179,
     "ripple reaching the microphones, uV peak to peak": 8.9,
     "in the recording, dBFS": -171,
-    "the microphone's own noise, dBFS": -90
+    "the microphone's own noise, dBFS": -90.5
   },
   "tests": {
     "1.8 V supply: ripple under 10 mV": true,

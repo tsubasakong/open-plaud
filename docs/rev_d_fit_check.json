@@ -11,7 +11,7 @@
       "mcad/voxdock_assembly.py",
       "mcad/fit_check.py"
     ],
-    "sha256": "3d8c2ca7b410840cf6aaa912e92f265719bca8073174184e00166690d59295e6"
+    "sha256": "585f5db0b48cd5a5b7b26df595197bab3cc810d4cc9fdd7f2d8ec43652cbe417"
   },
   "problems": [],
   "measured": {
@@ -19,12 +19,18 @@
     "lid to tallest part": 0.1,
     "switch SW1 to lid": 0.1,
     "switch SW2 to lid": 0.15,
+    "sealed vibration sensor to lid": 0.18,
     "antenna to plastic corner": 0.15,
     "antenna to nearest metal case part": 7.304,
     "board to the plastic corner below and beside it": 0.1,
     "battery room to swell": 0.3,
+    "vibration motor to lid": 0.1,
     "button gap before it presses": 0.1,
     "lid to tallest part, board 0.10 mm thicker": 0.0,
+    "microphone seal squeezed by the thinnest microphone": 0.3,
+    "hole in the microphone seal": 1.2,
+    "sound hole in the lid": 1.3,
+    "sound hole in the lid, below the largest allowed": 0.2,
     "pin 1 sideways error": 0.0,
     "pin 2 sideways error": 0.0,
     "pin 3 sideways error": 0.0,
@@ -36,11 +42,16 @@
     "magnet pull, N": 8.34,
     "pin push, N": 2.36,
     "gap between magnets": 0.9,
-    "card weight, g (case, battery, bare board)": 26.1
+    "card weight, g (case, battery, bare board)": 26.2
   },
   "planted_faults": [
     {
       "fault": "record switch 0.10 mm taller",
+      "caught": true,
+      "message": "lid to tallest part: 0.000 mm, needs at least 0.04"
+    },
+    {
+      "fault": "lid without the hollow over the vibration sensor",
       "caught": true,
       "message": "lid to tallest part: 0.000 mm, needs at least 0.04"
     },
@@ -57,12 +68,22 @@
     {
       "fault": "sealing ring centred on the microphone instead of its port, as in Rev C",
       "caught": true,
-      "message": "card: sound path 1 and Mic_Gasket_1 overlap by 0.057 mm3"
+      "message": "card: sound path 1 and Mic_Gasket_1 overlap by 0.056 mm3"
     },
     {
       "fault": "board 0.3 mm too far right",
       "caught": true,
       "message": "card: Bottom_Tray_Al6061 and Main_PCB_6L_FR4 overlap by 0.769 mm3"
+    },
+    {
+      "fault": "the first Rev D's motor, 2.55 mm thick with its sponge and tape",
+      "caught": true,
+      "message": "vibration motor to lid: 0.000 mm, needs at least 0.05"
+    },
+    {
+      "fault": "the first Rev D's microphone seals, foam of 0.5 mm in a gap of up to 0.5 mm",
+      "caught": true,
+      "message": "microphone seal squeezed by the thinnest microphone: 0.000 mm, needs at least 0.12"
     },
     {
       "fault": "dock pins one position over",

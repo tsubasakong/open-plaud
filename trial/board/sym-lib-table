@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "VoxTrial") (type "KiCad") (uri "${KIPRJMOD}/VoxTrial.kicad_sym") (options "") (descr "Phone-call trial library"))
+)

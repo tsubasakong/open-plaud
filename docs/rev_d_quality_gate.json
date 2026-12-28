@@ -10,11 +10,14 @@
       "ecad/voxcard_main/exports/voxcard_main.net",
       "ecad/voxdock/exports/voxdock.net",
       "ecad/voxcard_main/voxcard_main_bom.csv",
+      "ecad/voxdock/voxdock_bom.csv",
+      "ecad/parts_status.csv",
       "ecad/voxcard_main/voxcard_main_pnp.csv",
+      "ecad/voxdock/voxdock_pnp.csv",
       "docs/rev_d_fit_check.json",
       "scripts/check_rev_d.py"
     ],
-    "sha256": "efb6398b5f27be042f4797d49b0df84cbed2b44ef0aedc13b52215c011b5b95e"
+    "sha256": "35aebe97e9836138c77e8f0ccec256316b967f888368e9a0ea1e2d2f7b65500b"
   },
   "checks": [
     {
@@ -54,7 +57,7 @@
     },
     {
       "check": "Microphones",
-      "source": "ST MP34DT06J: 1 Vdd, 2 LR, 3 CLK, 4 DOUT, 5 GND; TI TPS7A20 X2SON: 1 OUT, 2 GND, 3 EN, 4 IN",
+      "source": "Syntiant SPK0641HT4H-1, datasheet Rev D-1: 1 DATA, 2 CLOCK, 3 SELECT, 4 VDD, 5 to 8 GROUND; with SELECT on ground it talks while the clock is low. TI TPS7A20 X2SON: 1 OUT, 2 GND, 3 EN, 4 IN",
       "problems": []
     },
     {
@@ -63,8 +66,13 @@
       "problems": []
     },
     {
-      "check": "Motion sensor",
-      "source": "ST LSM6DSV16X: 1 SDO, 2/3 to GND or VDDIO, 4 INT1, 5 VDDIO, 6/7 GND, 8 VDD, 10 to VDDIO or open, 11 open, 12 CS, 13 SPC, 14 SDI",
+      "check": "Vibration sensor",
+      "source": "Goertek SDV01-003, datasheet 1.2 of October 2023: 1 VDD, 2 CLK, 3 DATA, 4 GND, 5 L/R, 6 GND. The preliminary 1.0 has five pads in other places, and numbers clock and data the other way round",
+      "problems": []
+    },
+    {
+      "check": "Clock switch",
+      "source": "TI SN74LVC1G3157 DRL: 1 B2, 2 GND, 3 B1, 4 A, 5 VCC, 6 S; S low joins A to B1, S high joins A to B2. A part on the right channel leaves the data line alone while its clock is low",
       "problems": []
     },
     {
@@ -89,7 +97,7 @@
     },
     {
       "check": "Dock power",
-      "source": "USB-C sink: 5.1 k on each CC pin. Diodes AP2552W6: 1 IN, 2 GND, 3 EN active low, 4 FAULT, 5 ILIM, 6 OUT",
+      "source": "USB-C sink: 5.1 k on each CC pin. TI TPS2552 DBV, SLVS841: 1 IN, 2 GND, 3 EN active low, 4 FAULT, 5 ILIM, 6 OUT; limit at least 25230 / R^1.016 and at most 22980 / R^0.94 mA, R in kilohm from 15 to 232. The card takes up to 0.4 A",
       "problems": []
     },
     {
@@ -98,18 +106,53 @@
       "problems": []
     },
     {
+      "check": "Parts lists match the schematics",
+      "source": "every part once, with the order code and the number of pieces from the schematic. The dock's connector J2 is four single spring pins",
+      "problems": []
+    },
+    {
       "check": "Parts can be ordered",
-      "source": "found discontinued or not sold during the Rev C review",
+      "source": "ecad/parts_status.csv: what the distributor or the maker says about each order code and each second source, with the page and the day. The first four were found discontinued or not sold during the Rev C review",
       "problems": []
     },
     {
       "check": "Assembly file matches the board",
-      "source": "",
+      "source": "each part that a machine places, and no other, at its place on the board",
+      "problems": []
+    },
+    {
+      "check": "Pads are connected as in the schematic",
+      "source": "netlist and board file, read without KiCad",
+      "problems": []
+    },
+    {
+      "check": "Every placed part can be soldered",
+      "source": "each pad of a part that a machine places needs an opening in the solder mask and, unless a pin goes through it, solder paste. Both may also be drawn as shapes of their own on the pad",
       "problems": []
     },
     {
       "check": "Capacitors close to their pins",
       "source": "distances centre to centre. Buck, converter and radio pins: as tight as Nordic's layouts. Plain 1.8 V pins: own via to the 1.8 V plane, capacitor within 3.5 mm",
+      "problems": []
+    },
+    {
+      "check": "Vibration sensor's pads",
+      "source": "Goertek SDV01-003 datasheet 1.2, section 8, seen from above: pin 1 bottom right, then counted against the clock. Same six pads in the library of the distributor LCSC (C7310085)",
+      "problems": []
+    },
+    {
+      "check": "Microphones' pads",
+      "source": "Syntiant SPK0641HT4H-1 datasheet Rev D-1, page 7, example land pattern, seen from above with the sound hole at the top: 1 bottom left, 2 top left, 3 top right, 4 bottom right, and a ground bar on each side, 5 bottom, 6 left, 7 top, 8 right",
+      "problems": []
+    },
+    {
+      "check": "Printed marks point to pin 1",
+      "source": "makers' drawings. The corner pads of Nordic's processor have no number, B2 is the next one inwards. Johanson's antenna has its mark at the end with the feed, pins 1 and 4. Kingbright's two-colour light has it between 2 and 3",
+      "problems": []
+    },
+    {
+      "check": "Wire names are printed at their pads",
+      "source": "battery and motor wires are soldered by hand: 1 B+, 2 T (the battery's temperature sensor), 3 B-, 4 M+, 5 M-",
       "problems": []
     },
     {
@@ -245,6 +288,11 @@
       "caught": true
     },
     {
+      "fault": "supply and data swapped, as when the first Rev D's microphone is wired by the new one's numbers",
+      "check": "Microphones",
+      "caught": true
+    },
+    {
       "fault": "regulator input and output swapped",
       "check": "Microphones",
       "caught": true
@@ -255,8 +303,93 @@
       "caught": true
     },
     {
-      "fault": "interrupt not connected",
-      "check": "Motion sensor",
+      "fault": "clock and data swapped, as numbered in the preliminary datasheet",
+      "check": "Vibration sensor",
+      "caught": true
+    },
+    {
+      "fault": "sensor on the left microphone's channel",
+      "check": "Vibration sensor",
+      "caught": true
+    },
+    {
+      "fault": "sensor on the 1.8 V supply that never switches off",
+      "check": "Vibration sensor",
+      "caught": true
+    },
+    {
+      "fault": "analog sister part ordered by mistake",
+      "check": "Vibration sensor",
+      "caught": true
+    },
+    {
+      "fault": "right microphone clocked past the switch",
+      "check": "Clock switch",
+      "caught": true
+    },
+    {
+      "fault": "meeting and call crossed",
+      "check": "Clock switch",
+      "caught": true
+    },
+    {
+      "fault": "cut-off clock left floating",
+      "check": "Clock switch",
+      "caught": true
+    },
+    {
+      "fault": "select line floating",
+      "check": "Clock switch",
+      "caught": true
+    },
+    {
+      "fault": "land pattern mirrored",
+      "check": "Vibration sensor's pads",
+      "caught": true
+    },
+    {
+      "fault": "five-pad pattern from the preliminary datasheet",
+      "check": "Vibration sensor's pads",
+      "caught": true
+    },
+    {
+      "fault": "numbered like the first Rev D's microphone",
+      "check": "Microphones' pads",
+      "caught": true
+    },
+    {
+      "fault": "a microphone's mark at the top left, as in the first Rev D",
+      "check": "Printed marks point to pin 1",
+      "caught": true
+    },
+    {
+      "fault": "each pad turned by a quarter",
+      "check": "Microphones' pads",
+      "caught": true
+    },
+    {
+      "fault": "a mark in the right direction, but five times too far out",
+      "check": "Printed marks point to pin 1",
+      "caught": true
+    },
+    {
+      "fault": "a mark on the bare metal of pad 1, where the factory leaves it out",
+      "check": "Printed marks point to pin 1",
+      "caught": true
+    },
+    {
+      "fault": "antenna without a mark at its feed, as in the first Rev D",
+      "check": "Printed marks point to pin 1",
+      "caught": true
+    },
+    {
+      "fault": "assembly drawing with pin 1 of a flash chip at the wrong corner",
+      "check": "Printed marks point to pin 1",
+      "caught": true
+    },
+    {
+      "fault": "battery minus halfway to the next pad, as in the first Rev D",
+      "check": "Wire names are printed at their pads",
       "caught": true
     },
     {
@@ -290,6 +423,31 @@
       "caught": true
     },
     {
+      "fault": "the limiter's fault pin tied straight to 5 V",
+      "check": "Dock power",
+      "caught": true
+    },
+    {
+      "fault": "capacitor at the port missing",
+      "check": "Dock power",
+      "caught": true
+    },
+    {
+      "fault": "capacitor behind the limiter missing",
+      "check": "Dock power",
+      "caught": true
+    },
+    {
+      "fault": "two-way surge clamp",
+      "check": "Dock power",
+      "caught": true
+    },
+    {
+      "fault": "limit resistor of 18 k, about 1.4 A",
+      "check": "Dock power",
+      "caught": true
+    },
+    {
       "fault": "switch height typed too low",
       "check": "Heights declared for the case",
       "caught": true
@@ -300,8 +458,53 @@
       "caught": true
     },
     {
-      "fault": "battery missing from the list, as in Rev C",
+      "fault": "microphone that is no longer made, as in the first Rev D",
       "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "dock switch its maker advises against for new designs, as in the first Rev D",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "a part that nobody has looked up",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "a second source that is no longer sold",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "a second source written in a way that this check cannot read",
+      "check": "Parts can be ordered",
+      "caught": true
+    },
+    {
+      "fault": "battery missing from the list, as in Rev C",
+      "check": "Parts lists match the schematics",
+      "caught": true
+    },
+    {
+      "fault": "a vibration sensor ordered in place of the microphones",
+      "check": "Parts lists match the schematics",
+      "caught": true
+    },
+    {
+      "fault": "another chip in the same package ordered for the dock",
+      "check": "Parts lists match the schematics",
+      "caught": true
+    },
+    {
+      "fault": "the dock's surge clamp missing from the list",
+      "check": "Parts lists match the schematics",
+      "caught": true
+    },
+    {
+      "fault": "one microphone ordered instead of two",
+      "check": "Parts lists match the schematics",
       "caught": true
     },
     {
@@ -310,7 +513,42 @@
       "caught": true
     },
     {
+      "fault": "a microphone missing from the file",
+      "check": "Assembly file matches the board",
+      "caught": true
+    },
+    {
+      "fault": "a machine told to place the dock's spring pins, as in the first Rev D",
+      "check": "Assembly file matches the board",
+      "caught": true
+    },
+    {
+      "fault": "a microphone's supply and ground exchanged on the board only",
+      "check": "Pads are connected as in the schematic",
+      "caught": true
+    },
+    {
+      "fault": "a microphone's pads without solder paste",
+      "check": "Every placed part can be soldered",
+      "caught": true
+    },
+    {
+      "fault": "a microphone's pads under solder mask",
+      "check": "Every placed part can be soldered",
+      "caught": true
+    },
+    {
+      "fault": "the power chip's ground pad without its paste shapes",
+      "check": "Every placed part can be soldered",
+      "caught": true
+    },
+    {
       "fault": "buck input capacitor 8 mm away, as in Rev C",
+      "check": "Capacitors close to their pins",
+      "caught": true
+    },
+    {
+      "fault": "vibration sensor's capacitor 6 mm away",
       "check": "Capacitors close to their pins",
       "caught": true
     },
@@ -397,6 +635,7 @@
   ],
   "not_covered": [
     "No board has been built. Radio range, battery life, sound quality and charging are unmeasured.",
+    "Whether the vibration sensor picks up a phone call well enough is calculated, not measured.",
     "The slide switch's height comes from a distributor listing, not a drawing.",
     "There is no product firmware. The test program in firmware/bringup has never run on a board."
   ]

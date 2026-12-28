@@ -83,10 +83,12 @@ def clearances(c, d, r: Result) -> None:
     r.need("lid to tallest part", worst[0], 0.04)
     r.need("switch SW1 to lid", min(l.distance_to(s["SW1_EVQP7J01P"]) for l in lids), 0.04)
     r.need("switch SW2 to lid", min(l.distance_to(s["SW2_MSK12C02"]) for l in lids), 0.04)
+    r.need("sealed vibration sensor to lid", min(l.distance_to(s["Sensor_Vent_Seal"]) for l in lids), 0.10)      # a lid that rattles on the sensor would be recorded
     r.need("antenna to plastic corner", s["Lid_Corner_Plastic"].distance_to(s["ANT1_2450AT18D0100"]), 0.10)
     r.need("antenna to nearest metal case part", min(s[k].distance_to(s["ANT1_2450AT18D0100"]) for k in ("Bottom_Tray_Al6061", "Top_Lid_Al6061")), 5.0)
     r.need("board to the plastic corner below and beside it", s["Main_PCB_6L_FR4"].distance_to(s["Tray_Corner_Plastic"]), 0.09)
     r.need("battery room to swell", c.TRAY_TOP - c.LID_PAD - (c.FLOOR + c.BAT_T), 0.20)
+    r.need("vibration motor to lid", min(l.distance_to(s["Vibration_Motor"]) for l in lids), 0.05)
     r.need("button gap before it presses", s["Record_Button"].distance_to(s["SW1_EVQP7J01P"]), 0.05)
 
 
@@ -99,7 +101,7 @@ def thick_board(c, d, r: Result) -> None:
     s = {x.label: x for x in c.all_solids}
     lids = [s["Top_Lid_Al6061"], s["Lid_Corner_Plastic"]]
     lifted = []
-    for x in c.ic_solids:
+    for x in [*c.ic_solids, s["Sensor_Vent_Seal"]]:
         y = x.moved(Location((0, 0, THICKER)))
         y.label = x.label
         lifted.append(y)
@@ -113,6 +115,15 @@ def paths_open(c, d, r: Result) -> None:
         r.problems += [f"card: {x2}" for x2 in collisions([rod(x, y, c.PCB_Z1 + 1.11, c.PCB_Z1 + 6.0, 0.5, f"sound path {i}")], c.all_solids)]
     for i, (x, y) in enumerate(c.CONTACTS, 1):
         r.problems += [f"card: {x2}" for x2 in collisions([rod(x, y, -1.0, c.PCB_Z0 - 0.005, d.PIN_TIP_D + 0.5, f"contact path {i}")], c.all_solids)]
+
+
+def sound_seals(c, d, r: Result) -> None:
+    """Even the thinnest microphone has to squeeze its seal by a quarter. The microphone's maker wants 1.0 to 1.5 mm of hole
+    in the case and at least 1.0 mm in the seal. Printed holes come out up to 0.2 mm too small."""
+    r.need("microphone seal squeezed by the thinnest microphone", c.GASKET_T - (c.HEADROOM - c.MIC_LEAST), 0.25 * c.GASKET_T)
+    r.need("hole in the microphone seal", c.GASKET_ID, 1.0)
+    r.need("sound hole in the lid", c.MIC_HOLE_D, 1.2)
+    r.need("sound hole in the lid, below the largest allowed", 1.5 - c.MIC_HOLE_D, 0.0)
 
 
 def docked_fit(c, d, r: Result) -> None:
@@ -160,7 +171,7 @@ def weight(c, d, r: Result) -> None:
     r.measured["card weight, g (case, battery, bare board)"] = round(sum(x.volume * next((v for k, v in rho.items() if x.label.startswith(k)), 0.0) for x in c.all_solids) / 1000, 1)
 
 
-TESTS: List[Callable] = [nothing_collides, clearances, thick_board, paths_open, docked_fit, pins_reach, magnets_hold, weight]
+TESTS: List[Callable] = [nothing_collides, clearances, thick_board, paths_open, sound_seals, docked_fit, pins_reach, magnets_hold, weight]
 
 
 # =================================================================================================
@@ -176,12 +187,16 @@ def _replace(m, label: str, new) -> List:
 
 
 def faults(c, d) -> List[Tuple[str, Callable, SimpleNamespace, SimpleNamespace]]:
-    from build123d import Location
+    from build123d import Box, Location
     s = {x.label: x for x in c.all_solids}
     sw1 = s["SW1_EVQP7J01P"].moved(Location((0, 0, 0.10)))
     sw1.label = "SW1_EVQP7J01P"
     low = _copy(c, all_solids=_replace(c, "Top_Lid_Al6061", s["Top_Lid_Al6061"].moved(Location((0, 0, -0.05)))))
     tall = _copy(c, all_solids=_replace(c, "SW1_EVQP7J01P", sw1), ic_solids=[sw1 if x.label == sw1.label else x for x in c.ic_solids])
+    x0, y0, x1, y1 = c.VIB.box
+    sponge = _copy(c, all_solids=_replace(c, "Vibration_Motor", rod(c.MOTOR_X, c.MOTOR_Y, c.FLOOR, c.FLOOR + 2.55, c.MOTOR_D, "")))
+    plug = Location(((x0 + x1) / 2, (y0 + y1) / 2, c.TRAY_TOP + c.HOLLOW / 2)) * Box(x1 - x0 + 0.6, y1 - y0 + 0.6, c.HOLLOW)
+    flat = _copy(c, all_solids=_replace(c, "Top_Lid_Al6061", s["Top_Lid_Al6061"] + plug))
     x4, y4 = c.CONTACTS[3]
     blind = _copy(c, all_solids=_replace(c, "Contact_Bezel", s["Contact_Bezel"] + rod(x4, y4, 0.21, c.PCB_Z0, 3.0, "")))
     gasket = s["Mic_Gasket_1"].moved(Location((c.P["MK1"].x - c.MIC_PORTS[0][0], c.P["MK1"].y - c.MIC_PORTS[0][1], 0)))
@@ -190,8 +205,10 @@ def faults(c, d) -> List[Tuple[str, Callable, SimpleNamespace, SimpleNamespace]]
     shifted = _copy(d, PINS=[(x + 2.54, y) for x, y in d.PINS])
     short = _copy(d, PIN_H=d.PIN_H - 1.0)
     far = _copy(d, SKIN=2.0)
-    return [("record switch 0.10 mm taller", clearances, tall, d), ("lid 0.05 mm low on a thick board, the clearance before this test existed", thick_board, low, d), ("contact hole that does not go through, as in Rev C", paths_open, blind, d),
+    return [("record switch 0.10 mm taller", clearances, tall, d), ("lid without the hollow over the vibration sensor", clearances, flat, d), ("lid 0.05 mm low on a thick board, the clearance before this test existed", thick_board, low, d), ("contact hole that does not go through, as in Rev C", paths_open, blind, d),
             ("sealing ring centred on the microphone instead of its port, as in Rev C", paths_open, centred, d), ("board 0.3 mm too far right", nothing_collides, wide, d),
+            ("the first Rev D's motor, 2.55 mm thick with its sponge and tape", clearances, sponge, d),
+            ("the first Rev D's microphone seals, foam of 0.5 mm in a gap of up to 0.5 mm", sound_seals, _copy(c, GASKET_T=0.5), d),
             ("dock pins one position over", pins_reach, c, shifted), ("dock pins 1.0 mm short, as in Rev C", pins_reach, c, short), ("dock magnets 1.7 mm deeper", magnets_hold, c, far)]
 
 
