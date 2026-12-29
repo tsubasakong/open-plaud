@@ -54,13 +54,18 @@ solder paste and mask, capacitor distances, switching loops, fast lines, antenna
 the printed marks and wire labels, and the fit of card and dock.
 
 One check asks whether every part and every second source can still be bought. It compares them with
-[parts_status.csv](../ecad/parts_status.csv), where the status of each was looked up by hand on 28 December 2026. It
-cannot notice what has changed since.
+[parts_status.csv](../ecad/parts_status.csv), where a shop's word and the maker's own were looked up by hand on 28 December
+2026. It cannot notice what has changed since. A shop can lag behind: the first flash chips and one capacitor were still
+active there when their makers already advised against them. So the check refuses a part if either of the two does.
 
-**The checks are tested too.** The script plants 82 faults one at a time, about twenty of them real mistakes from Rev C
+For 26 of the 60 order codes there is only the shop's word that they are still made. 24 of them are listed by their maker
+without a status, among them the processor, the power chip and the microphones. Two have no page: the vibration sensor and
+the mode slider.
+
+**The checks are tested too.** The script plants 90 faults one at a time, about twenty of them real mistakes from Rev C
 or the first Rev D, and every one is caught. A check without a planted fault stops the script. Another AI agent,
 asked to get past the script's own checks, still found sixteen faults that an earlier version did not notice, such as a
-wrong chip on the parts list. They are among the 82 now.
+wrong chip on the parts list. They are among the 90 now.
 
 ## 3. Does it fit
 
@@ -97,8 +102,8 @@ battery, and 0.21 W at 90 mA. The processor adds 0.03 W. Results are degrees abo
 | Metal case, in the dock, still air | +12.2 °C | +11.0 °C |
 | Metal case, in the dock, normal room air | +8.6 °C | +7.4 °C |
 | Metal case, held in the open, still air | +7.3 °C | +6.0 °C |
-| Printed case, in the dock, still air | +34.5 °C | +4.4 °C |
-| Printed case, in the dock, still air, 90 mA | +16.9 °C | +2.2 °C |
+| Printed case, in the dock, still air | +34.7 °C | +4.4 °C |
+| Printed case, in the dock, still air, 90 mA | +17.0 °C | +2.2 °C |
 
 **Metal case.** Lithium cells are usually not to be charged above 45 °C. In still air that is reached at a room
 temperature of about 34 °C, so the firmware has to use the battery's temperature sensor.
@@ -191,7 +196,7 @@ Real firmware will use more. Between 5 and 13 mA, 90 % of a 210 mAh battery last
 
 A phone call takes a little less, because the vibration sensor needs less than the microphone it replaces.
 
-In sleep the listed currents add up to about 9 µA: processor 0.9, flash 4, motor driver 4. The power chip's own current
+In sleep the listed currents add up to about 7 µA: processor 0.9, flash 2, motor driver 4. The power chip's own current
 and the battery's self-discharge come on top. That is months of standby, not days.
 
 ## 9. Phone calls
@@ -262,6 +267,7 @@ for comparison but decides nothing.
 
 - **No hardware.** Sound quality, phone-call recording through the vibration sensor, radio range, charging, sleep current and wear of the contacts can only be measured.
 - **No product firmware.** Without it the card does not even charge. The [test program](../firmware/bringup/README.md) leaves charging off on purpose.
+- **Flash chip.** Zephyr's own driver has stored 15 minutes of sound and read it back, but only on a simulated chip written from the datasheet. That simulation is not part of this repository. Nobody has tried a real chip, or the software for wear and files on top of the driver.
 - **Board maker.** The layer stack is a request. No maker has confirmed or quoted it.
 - **Motor and its driver.** The driver chip checks by itself whether a motor is connected. This motor has 80 to 150 Ω, and TI does not say whether the chip notices one like that. So the test program also lets the vibration sensor listen for it.
 - **Mode slider.** Its height and travel come from a shop listing.

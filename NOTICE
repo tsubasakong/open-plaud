@@ -51,9 +51,10 @@ review found that it would not have worked. See docs/REV_D_CHANGES.md.
 - Rev D follows published reference circuits of Nordic Semiconductor (nRF5340
   configuration 2, nPM1300 configuration 1) and the antenna layout in the
   Johanson Technology 2450AT18D0100 datasheet.
-- Part numbers of Nordic Semiconductor, Winbond, STMicroelectronics, Texas
-  Instruments, Goertek Microelectronics, Syntiant, Johanson Technology, Murata,
-  Samsung, Taiyo Yuden, Yageo, Epson, ECS, Nexperia, Kingbright, Panasonic,
-  Shou Han, Diodes Inc., Littelfuse, Korean Hroparts, Mill-Max, Tag-Connect,
-  Vybronics, INEED, Harwin, 3M, Adafruit, Baseus, Devcon and Radial Magnets are
-  cited only to name parts anyone can buy. All trademarks belong to their owners.
+- Part numbers of Nordic Semiconductor, GigaDevice, Winbond, STMicroelectronics,
+  Texas Instruments, Goertek Microelectronics, Syntiant, Johanson Technology,
+  Murata, Samsung, Taiyo Yuden, Yageo, Epson, ECS, Nexperia, Kingbright,
+  Panasonic, Shou Han, Diodes Inc., Littelfuse, Korean Hroparts, Mill-Max,
+  Tag-Connect, Vybronics, INEED, Harwin, 3M, Adafruit, Baseus, Devcon and Radial
+  Magnets are cited only to name parts anyone can buy. All trademarks belong to
+  their owners.

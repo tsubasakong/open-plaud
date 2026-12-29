@@ -206,14 +206,11 @@ static enum verdict test_power_chip(void)
 	return yes(button & BUTTON_RELEASED, "record button is released") && good;
 }
 
-/* ---- 2. Flash chips --------------------------------------------------------------------------------------------- */
+/* ---- 2. Flash chip ---------------------------------------------------------------------------------------------- */
 
 #define SPI_BYTES (SPI_WORD_SET(8) | SPI_TRANSFER_MSB)
 
-static const struct spi_dt_spec nand[] = {
-	SPI_DT_SPEC_GET(DT_NODELABEL(nand0), SPI_BYTES),
-	SPI_DT_SPEC_GET(DT_NODELABEL(nand1), SPI_BYTES),
-};
+static const struct spi_dt_spec nand = SPI_DT_SPEC_GET(DT_NODELABEL(nand0), SPI_BYTES);
 
 /* Sends one command byte. The answer's first byte arrives together with the command and means nothing. */
 static int spi_ask(const struct spi_dt_spec *chip, uint8_t command, uint8_t *answer, size_t size)
@@ -226,47 +223,22 @@ static int spi_ask(const struct spi_dt_spec *chip, uint8_t command, uint8_t *ans
 	return spi_transceive_dt(chip, &outs, &ins);
 }
 
-/* With a solder bridge between the two select lines both chips would answer at once, with the right ID. */
-static bool selects_are_separate(void)
-{
-	const struct gpio_dt_spec *first = &nand[0].config.cs.gpio;
-	const struct gpio_dt_spec *second = &nand[1].config.cs.gpio;
-	int follows;
-
-	gpio_pin_configure_dt(second, GPIO_INPUT); /* R11 pulls it up */
-	gpio_pin_set_dt(first, 1);
-	k_busy_wait(100);
-	follows = gpio_pin_get_dt(second);
-	gpio_pin_set_dt(first, 0);
-	gpio_pin_configure_dt(second, GPIO_OUTPUT_INACTIVE);
-
-	return follows == 0;
-}
-
 static enum verdict test_flash(void)
 {
 	static const uint8_t expected[] = DT_PROP(DT_NODELABEL(nand0), jedec_id);
-	static const char *const names[] = {"U3", "U4"};
-	bool good = true;
+	/* The ID follows after one more empty byte */
+	uint8_t answer[2 + sizeof(expected)] = {0};
+	const uint8_t *id = &answer[2];
+	int err;
 
-	if (!yes(spi_is_ready_dt(&nand[0]) && spi_is_ready_dt(&nand[1]), "SPI port is ready")) {
+	if (!yes(spi_is_ready_dt(&nand), "SPI port is ready")) {
 		return false;
 	}
 
-	good &= yes(selects_are_separate(), "U3 and U4 have separate select lines");
+	err = spi_ask(&nand, 0x9F, answer, sizeof(answer));
 
-	for (int i = 0; i < ARRAY_SIZE(nand); i++) {
-		/* The ID follows after one more empty byte */
-		uint8_t answer[2 + sizeof(expected)] = {0};
-		const uint8_t *id = &answer[2];
-		int err = spi_ask(&nand[i], 0x9F, answer, sizeof(answer));
-
-		good &= check(err == 0 && memcmp(id, expected, sizeof(expected)) == 0,
-			      "%s says %02X %02X %02X (EF BA 23, error %d)", names[i], id[0], id[1], id[2],
-			      err);
-	}
-
-	return good;
+	return check(err == 0 && memcmp(id, expected, sizeof(expected)) == 0, "U3 says %02X %02X (C8 89, error %d)", id[0],
+		     id[1], err);
 }
 
 /* ---- 3 and 4. Sound --------------------------------------------------------------------------------------------- */
@@ -720,7 +692,7 @@ static const struct {
 } tests[] = {
 	{"0 crystals", test_crystals},
 	{"1 power chip", test_power_chip},
-	{"2 flash chips", test_flash},
+	{"2 flash chip", test_flash},
 	{"3 microphones", test_microphones},
 	{"4 vibration sensor", test_vibration_sensor},
 	{"5 motor and lights", test_motor_and_lights},

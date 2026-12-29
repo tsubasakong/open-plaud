@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "voxcard_main.kicad_sch")
-		(date "2026-12-28T11:32:04")
+		(date "2026-12-28T22:36:56")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -1452,15 +1452,15 @@
 		)
 		(comp
 			(ref "C18")
-			(value "4.7uF 16V")
+			(value "4.7uF 25V")
 			(footprint "VoxCard:C_0603_1608Metric")
-			(datasheet "https://www.lcsc.com/product-detail/C19666.html")
-			(description "4.7 uF 16 V X5R 0603")
+			(datasheet "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D")
+			(description "4.7 uF 25 V X5R 0603")
 			(fields
 				(field
-					(name "Manufacturer") "Samsung")
+					(name "Manufacturer") "Murata")
 				(field
-					(name "MPN") "CL10A475KO8NNNC")
+					(name "MPN") "GRM188R61E475KE11D")
 				(field
 					(name "MaxHeight") "0.95")
 				(field
@@ -1468,9 +1468,9 @@
 				(field
 					(name "Footprint") "VoxCard:C_0603_1608Metric")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C19666.html")
+					(name "Datasheet") "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D")
 				(field
-					(name "Description") "4.7 uF 16 V X5R 0603")
+					(name "Description") "4.7 uF 25 V X5R 0603")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -1479,11 +1479,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Samsung")
+				(value "Murata")
 			)
 			(property
 				(name "MPN")
-				(value "CL10A475KO8NNNC")
+				(value "GRM188R61E475KE11D")
 			)
 			(property
 				(name "MaxHeight")
@@ -3369,7 +3369,7 @@
 			(value "PESD5V0U1UL")
 			(footprint "VoxCard:D_SOD-882")
 			(datasheet "https://assets.nexperia.com/documents/data-sheet/PESD5V0U1UL.pdf")
-			(description "Static-discharge diode, 5 V, 2.9 pF, SOD-882")
+			(description "One-way static-discharge diode, 5 V, SOD-882, 1.0x0.6 mm")
 			(fields
 				(field
 					(name "Manufacturer") "Nexperia")
@@ -3382,7 +3382,7 @@
 				(field
 					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/PESD5V0U1UL.pdf")
 				(field
-					(name "Description") "Static-discharge diode, 5 V, 2.9 pF, SOD-882")
+					(name "Description") "One-way static-discharge diode, 5 V, SOD-882, 1.0x0.6 mm")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -3441,7 +3441,7 @@
 			(value "PESD5V0U1UL")
 			(footprint "VoxCard:D_SOD-882")
 			(datasheet "https://assets.nexperia.com/documents/data-sheet/PESD5V0U1UL.pdf")
-			(description "Static-discharge diode, 5 V, 2.9 pF, SOD-882")
+			(description "One-way static-discharge diode, 5 V, SOD-882, 1.0x0.6 mm")
 			(fields
 				(field
 					(name "Manufacturer") "Nexperia")
@@ -3454,7 +3454,7 @@
 				(field
 					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/PESD5V0U1UL.pdf")
 				(field
-					(name "Description") "Static-discharge diode, 5 V, 2.9 pF, SOD-882")
+					(name "Description") "One-way static-discharge diode, 5 V, SOD-882, 1.0x0.6 mm")
 			)
 			(libsource
 				(lib "VoxCard")
@@ -7429,36 +7429,36 @@
 		)
 		(comp
 			(ref "U3")
-			(value "W25N04KWZEIR")
+			(value "GD5F8GM8REYIG")
 			(footprint "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
-			(datasheet "https://www.winbond.com")
-			(description "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+			(datasheet "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re")
+			(description "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
 			(fields
 				(field
-					(name "Manufacturer") "Winbond")
+					(name "Manufacturer") "GigaDevice")
 				(field
-					(name "MPN") "W25N04KWZEIR")
+					(name "MPN") "GD5F8GM8REYIGR")
 				(field
 					(name "MaxHeight") "0.8")
 				(field
 					(name "Footprint") "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
 				(field
-					(name "Datasheet") "https://www.winbond.com")
+					(name "Datasheet") "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re")
 				(field
-					(name "Description") "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+					(name "Description") "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
 			)
 			(libsource
 				(lib "VoxCard")
-				(part "W25N04KWZEIR")
-				(description "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+				(part "GD5F8GM8REYIG")
+				(description "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Winbond")
+				(value "GigaDevice")
 			)
 			(property
 				(name "MPN")
-				(value "W25N04KWZEIR")
+				(value "GD5F8GM8REYIGR")
 			)
 			(property
 				(name "MaxHeight")
@@ -7514,40 +7514,42 @@
 		)
 		(comp
 			(ref "U4")
-			(value "W25N04KWZEIR")
+			(value "DNP")
 			(footprint "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
-			(datasheet "https://www.winbond.com")
-			(description "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+			(description "Place for a second flash chip, left empty")
 			(fields
 				(field
-					(name "Manufacturer") "Winbond")
+					(name "Manufacturer")
+				)
 				(field
-					(name "MPN") "W25N04KWZEIR")
+					(name "MPN")
+				)
 				(field
-					(name "MaxHeight") "0.8")
+					(name "MaxHeight") "0")
 				(field
 					(name "Footprint") "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
 				(field
-					(name "Datasheet") "https://www.winbond.com")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+					(name "Description") "Place for a second flash chip, left empty")
 			)
 			(libsource
 				(lib "VoxCard")
-				(part "W25N04KWZEIR")
-				(description "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+				(part "GD5F8GM8REYIG")
+				(description "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Winbond")
+				(value "")
 			)
 			(property
 				(name "MPN")
-				(value "W25N04KWZEIR")
+				(value "")
 			)
 			(property
 				(name "MaxHeight")
-				(value "0.8")
+				(value "0")
 			)
 			(property
 				(name "Sheetname")
@@ -7556,6 +7558,12 @@
 			(property
 				(name "Sheetfile")
 				(value "voxcard_main.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
 			)
 			(sheetpath
 				(names "/")
@@ -8635,6 +8643,71 @@
 		)
 		(libpart
 			(lib "VoxCard")
+			(part "GD5F8GM8REYIG")
+			(description "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+			(docs "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "GD5F8GM8REYIG")
+				(field
+					(name "Footprint") "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
+				(field
+					(name "Datasheet") "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re")
+				(field
+					(name "Description") "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "~{CS}")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "DO/IO1")
+					(type "tri_state")
+				)
+				(pin
+					(num "3")
+					(name "~{WP}/IO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "DI/IO0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "~{HOLD}/IO3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "9")
+					(name "EP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "VoxCard")
 			(part "LED_Dual_AKKA")
 			(description "Dual LED, cathodes on pins 2 and 3")
 			(footprints
@@ -9201,71 +9274,6 @@
 				(pin
 					(num "6")
 					(name "I/O1")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "VoxCard")
-			(part "W25N04KWZEIR")
-			(description "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
-			(docs "https://www.winbond.com/hq/product/code-storage-flash-memory/qspi-nand-flash/?partNo=W25N04KW")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "W25N04KWZEIR")
-				(field
-					(name "Footprint") "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
-				(field
-					(name "Datasheet") "https://www.winbond.com/hq/product/code-storage-flash-memory/qspi-nand-flash/?partNo=W25N04KW")
-				(field
-					(name "Description") "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "~{CS}")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "DO/IO1")
-					(type "tri_state")
-				)
-				(pin
-					(num "3")
-					(name "~{WP}/IO2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "5")
-					(name "DI/IO0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "CLK")
-					(type "input")
-				)
-				(pin
-					(num "7")
-					(name "~{HOLD}/IO3")
-					(type "bidirectional")
-				)
-				(pin
-					(num "8")
-					(name "VCC")
-					(type "power_in")
-				)
-				(pin
-					(num "9")
-					(name "EP")
 					(type "passive")
 				)
 			)

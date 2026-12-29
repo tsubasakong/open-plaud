@@ -1938,6 +1938,231 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "VoxCard:GD5F8GM8REYIG"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -11.43 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GD5F8GM8REYIG"
+				(at -11.43 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GD5F8GM8REYIG_0_1"
+				(rectangle
+					(start -11.43 7.62)
+					(end 11.43 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "GD5F8GM8REYIG_1_1"
+				(pin input line
+					(at -13.97 5.08 0)
+					(length 2.54)
+					(name "~{CS}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -13.97 2.54 0)
+					(length 2.54)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -13.97 0 0)
+					(length 2.54)
+					(name "DI/IO0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -13.97 -2.54 0)
+					(length 2.54)
+					(name "DO/IO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -13.97 -5.08 0)
+					(length 2.54)
+					(name "~{WP}/IO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -13.97 -7.62 0)
+					(length 2.54)
+					(name "~{HOLD}/IO3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 13.97 5.08 180)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 13.97 -5.08 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 13.97 -7.62 180)
+					(length 2.54)
+					(name "EP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "VoxCard:GND"
 			(power global)
 			(pin_numbers
@@ -4925,231 +5150,6 @@
 				)
 			)
 			(embedded_fonts no)
-		)
-		(symbol "VoxCard:W25N04KWZEIR"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at -11.43 8.89 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "W25N04KWZEIR"
-				(at -11.43 -11.43 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "VoxCard:WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.winbond.com/hq/product/code-storage-flash-memory/qspi-nand-flash/?partNo=W25N04KW"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "W25N04KWZEIR_0_1"
-				(rectangle
-					(start -11.43 7.62)
-					(end 11.43 -10.16)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "W25N04KWZEIR_1_1"
-				(pin input line
-					(at -13.97 5.08 0)
-					(length 2.54)
-					(name "~{CS}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -13.97 2.54 0)
-					(length 2.54)
-					(name "CLK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -13.97 0 0)
-					(length 2.54)
-					(name "DI/IO0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at -13.97 -2.54 0)
-					(length 2.54)
-					(name "DO/IO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -13.97 -5.08 0)
-					(length 2.54)
-					(name "~{WP}/IO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -13.97 -7.62 0)
-					(length 2.54)
-					(name "~{HOLD}/IO3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 13.97 5.08 180)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 13.97 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 13.97 -7.62 180)
-					(length 2.54)
-					(name "EP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
 		)
 		(symbol "VoxCard:nPM1300-QEAA"
 			(exclude_from_sim no)
@@ -12246,7 +12246,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF 16V"
+		(property "Value" "4.7uF 25V"
 			(at 128.6 163.66 0)
 			(effects
 				(font
@@ -12264,7 +12264,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C19666.html"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
 			(at 127 162.56 0)
 			(hide yes)
 			(effects
@@ -12273,7 +12273,7 @@
 				)
 			)
 		)
-		(property "Description" "4.7 uF 16 V X5R 0603"
+		(property "Description" "4.7 uF 25 V X5R 0603"
 			(at 127 162.56 0)
 			(hide yes)
 			(effects
@@ -12282,7 +12282,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 127 162.56 0)
 			(hide yes)
 			(effects
@@ -12291,7 +12291,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10A475KO8NNNC"
+		(property "MPN" "GRM188R61E475KE11D"
 			(at 127 162.56 0)
 			(hide yes)
 			(effects
@@ -18854,7 +18854,7 @@
 				)
 			)
 		)
-		(property "Description" "Static-discharge diode, 5 V, 2.9 pF, SOD-882"
+		(property "Description" "One-way static-discharge diode, 5 V, SOD-882, 1.0x0.6 mm"
 			(at 680.72 218.44 0)
 			(hide yes)
 			(effects
@@ -19356,7 +19356,7 @@
 				)
 			)
 		)
-		(property "Description" "Static-discharge diode, 5 V, 2.9 pF, SOD-882"
+		(property "Description" "One-way static-discharge diode, 5 V, SOD-882, 1.0x0.6 mm"
 			(at 711.2 243.84 0)
 			(hide yes)
 			(effects
@@ -19592,7 +19592,7 @@
 		(uuid "18999985-1671-5cf5-939a-725db0a4a127")
 	)
 	(symbol
-		(lib_id "VoxCard:W25N04KWZEIR")
+		(lib_id "VoxCard:GD5F8GM8REYIG")
 		(at 147.32 370.84 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -19608,7 +19608,7 @@
 				)
 			)
 		)
-		(property "Value" "W25N04KWZEIR"
+		(property "Value" "GD5F8GM8REYIG"
 			(at 147.32 359.16 0)
 			(effects
 				(font
@@ -19625,7 +19625,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.winbond.com"
+		(property "Datasheet" "https://www.gigadevice.com/product/flash/spi-nand-flash/gd5f8gm8re"
 			(at 147.32 370.84 0)
 			(hide yes)
 			(effects
@@ -19634,7 +19634,7 @@
 				)
 			)
 		)
-		(property "Description" "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm"
+		(property "Description" "8 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm"
 			(at 147.32 370.84 0)
 			(hide yes)
 			(effects
@@ -19643,7 +19643,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Winbond"
+		(property "Manufacturer" "GigaDevice"
 			(at 147.32 370.84 0)
 			(hide yes)
 			(effects
@@ -19652,7 +19652,7 @@
 				)
 			)
 		)
-		(property "MPN" "W25N04KWZEIR"
+		(property "MPN" "GD5F8GM8REYIGR"
 			(at 147.32 370.84 0)
 			(hide yes)
 			(effects
@@ -20212,13 +20212,13 @@
 		(uuid "45a4f0d2-c047-5cba-a4ac-a034f74a61d7")
 	)
 	(symbol
-		(lib_id "VoxCard:W25N04KWZEIR")
+		(lib_id "VoxCard:GD5F8GM8REYIG")
 		(at 147.32 421.64 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8a40a16c-939f-5dc6-8797-7faedc844331")
 		(property "Reference" "U4"
 			(at 147.32 407.56 0)
@@ -20228,7 +20228,7 @@
 				)
 			)
 		)
-		(property "Value" "W25N04KWZEIR"
+		(property "Value" "DNP"
 			(at 147.32 409.96 0)
 			(effects
 				(font
@@ -20245,7 +20245,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.winbond.com"
+		(property "Datasheet" ""
 			(at 147.32 421.64 0)
 			(hide yes)
 			(effects
@@ -20254,7 +20254,7 @@
 				)
 			)
 		)
-		(property "Description" "4 Gbit SPI NAND flash, 1.8 V, WSON-8 8x6 mm"
+		(property "Description" "Place for a second flash chip, left empty"
 			(at 147.32 421.64 0)
 			(hide yes)
 			(effects
@@ -20263,7 +20263,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Winbond"
+		(property "Manufacturer" ""
 			(at 147.32 421.64 0)
 			(hide yes)
 			(effects
@@ -20272,7 +20272,7 @@
 				)
 			)
 		)
-		(property "MPN" "W25N04KWZEIR"
+		(property "MPN" ""
 			(at 147.32 421.64 0)
 			(hide yes)
 			(effects
@@ -20281,7 +20281,7 @@
 				)
 			)
 		)
-		(property "MaxHeight" "0.8"
+		(property "MaxHeight" "0"
 			(at 147.32 421.64 0)
 			(hide yes)
 			(effects

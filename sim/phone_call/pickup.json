@@ -5,7 +5,7 @@
       "ecad/voxcard_main/voxcard_main_bom.csv",
       "sim/phone_call/pickup.py"
     ],
-    "sha256": "8bb9a4b2aaec12c340776091e004118b39a9939c55f73e8abcd63420a19864ad"
+    "sha256": "b088c3b963c7b66018d027609c486ec7da99fe3ea0c4142331716301449335f6"
   },
   "results": {
     "index needed": 0.33,

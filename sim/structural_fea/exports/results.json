@@ -10,7 +10,7 @@
       "sim/card_grid.py",
       "sim/structural_fea/bending.py"
     ],
-    "sha256": "f43600d54dede4deb474f6252e8e7de43286af6370f2f861c671d28bf6d8073f"
+    "sha256": "7b17f7bff52b6d3f65629e245646dfa41e1beb83cc61ed072b137aa3701875a9"
   },
   "yield, N/mm2": {
     "aluminium": 276.0,

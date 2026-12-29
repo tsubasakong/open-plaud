@@ -234,7 +234,7 @@ with BuildPart() as _b:
         _slab(_x - 2.80, _y0 - 1.0, _x + 2.80, _y, PCB_Z0 - 0.1, PCB_Z1 + 0.1, CUT)
 main_pcb = _only(_b.part, "Main_PCB_6L_FR4", Color(0.11, 0.36, 0.22))
 
-NAMES = {"U1": "U1_nRF5340", "U2": "U2_nPM1300", "U3": "U3_W25N04KW", "U4": "U4_W25N04KW", "U5": "U5_TPS7A20", "U6": "U6_SDV01_003", "U7": "U7_DRV2605L",
+NAMES = {"U1": "U1_nRF5340", "U2": "U2_nPM1300", "U3": "U3_GD5F8GM8", "U5": "U5_TPS7A20", "U6": "U6_SDV01_003", "U7": "U7_DRV2605L",
          "U8": "U8_USBLC6", "U9": "U9_SN74LVC1G3157", "MK1": "MK1_SPK0641HT4H", "MK2": "MK2_SPK0641HT4H", "ANT1": "ANT1_2450AT18D0100", "D1": "D1_Status_LED", "SW1": "SW1_EVQP7J01P", "SW2": "SW2_MSK12C02"}
 LOOK = {"MK": Color(0.76, 0.66, 0.38), "AN": Color(0.86, 0.84, 0.78), "SW": Color(0.72, 0.73, 0.75), "D": Color(0.90, 0.92, 0.88), "L": Color(0.35, 0.35, 0.37),
         "C": Color(0.74, 0.62, 0.48), "Y": Color(0.80, 0.80, 0.78)}

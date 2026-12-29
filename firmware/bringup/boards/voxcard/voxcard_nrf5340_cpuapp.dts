@@ -155,7 +155,8 @@
 	};
 };
 
-/* Two Winbond W25N04KW. The wiring is laid out for 32 MHz. 8 MHz is enough to read the ID. */
+/* One GigaDevice GD5F8GM8REYIG in U3. U4 stays empty, its select line rests high. The wiring is laid out for 32 MHz.
+ * 8 MHz is enough to read the ID. */
 &spi4 {
 	status = "okay";
 	cs-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>, <&gpio0 13 GPIO_ACTIVE_LOW>;
@@ -168,29 +169,14 @@
 		compatible = "jedec,spi-nand";
 		reg = <0>;
 		spi-max-frequency = <DT_FREQ_M(8)>;
-		jedec-id = [ef ba 23];
-		size-bytes = <DT_SIZE_M(512)>;
-		plane-bytes = <DT_SIZE_M(512)>;
-		erase-block-size = <DT_SIZE_K(128)>;
-		write-block-size = <2048>;
+		jedec-id = [c8 89];
+		size-bytes = <DT_SIZE_M(1024)>;
+		plane-bytes = <DT_SIZE_M(1024)>;
+		erase-block-size = <DT_SIZE_K(256)>;
+		write-block-size = <4096>;
 		block-erase-duration-max = <10000>;
-		page-program-duration-max = <700>;
-		page-read-duration-max = <65>;
-	};
-
-	/* U4 */
-	nand1: flash@1 {
-		compatible = "jedec,spi-nand";
-		reg = <1>;
-		spi-max-frequency = <DT_FREQ_M(8)>;
-		jedec-id = [ef ba 23];
-		size-bytes = <DT_SIZE_M(512)>;
-		plane-bytes = <DT_SIZE_M(512)>;
-		erase-block-size = <DT_SIZE_K(128)>;
-		write-block-size = <2048>;
-		block-erase-duration-max = <10000>;
-		page-program-duration-max = <700>;
-		page-read-duration-max = <65>;
+		page-program-duration-max = <600>;
+		page-read-duration-max = <180>;
 	};
 };
 

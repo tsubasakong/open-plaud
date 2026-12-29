@@ -290,7 +290,7 @@ def _(d):
                   (any(r == "U1" and p in NRF_GPIO for r, p in n.on(n.of("U2", "10"))), "the power chip's interrupt does not reach the processor"))
 
 
-@check("Flash on ordinary SPI", "Winbond W25N04KW: 1 /CS, 2 DO, 3 /WP, 4 GND, 5 DI, 6 CLK, 7 /HOLD, 8 VCC. The nRF5340's QSPI block only runs NOR flash")
+@check("Flash on ordinary SPI", "GigaDevice GD5F8GM8 datasheet Rev 1.0: 1 /CS, 2 SO, 3 /WP, 4 VSS, 5 SI, 6 SCLK, 7 /HOLD, 8 VCC. R in the order code means 1.8 V, U means 3.3 V. U4 stays empty, but is wired for a second chip. The nRF5340's QSPI block only runs NOR flash")
 def _(d):
     n, bad = d.card, []
     rail = n.of("U3", "8")
@@ -300,7 +300,7 @@ def _(d):
                       (bool(n.between(cs, rail, "R")), f"{u} chip-select has no pull-up, so it floats while the processor starts"),
                       (all(n.of(u, p) == rail or n.between(n.of(u, p), rail, "R") for p in "37"), f"{u} /WP and /HOLD must be held high"),
                       (any(r == "U1" for r, _ in n.on(cs)), f"{u} chip-select does not reach the processor"))
-    bad += expect((n.of("U3", "1") != n.of("U4", "1"), "both flash chips share one chip-select"), (all(n.of("U3", p) == n.of("U4", p) for p in "256"), "the flash chips are not on one bus"),
+    bad += expect((n.mpn.get("U3") == "GD5F8GM8REYIGR" and "U3" not in n.dnp, "U3 has to be fitted, with the 1.8 V chip GD5F8GM8REYIGR"), (n.of("U3", "1") != n.of("U4", "1"), "both flash chips share one chip-select"), (all(n.of("U3", p) == n.of("U4", p) for p in "256"), "the flash chips are not on one bus"),
                   (n.of("U1", "AJ1") == n.of("U3", "5") and n.of("U1", "AK2") == n.of("U3", "2"), "data lines are not on the SPIM4 pins (P0.09, P0.10)"),
                   (n.of("U1", "AH2") == n.of("U3", "6") or bool(n.between(n.of("U1", "AH2"), n.of("U3", "6"), "R")), "clock is not on the SPIM4 pin (P0.08)"))
     return bad
@@ -411,11 +411,16 @@ def _(d):
     return expect(*((1e3 <= n.total(n.of("U2", p), n.of("U2", "1"), "R") <= 10e3, f"{w} needs one pull-up to the 1.8 V rail") for p, w in (("13", "SDA"), ("14", "SCL"))))
 
 
-@check("Static-discharge parts", "every line a finger can reach needs a clamp: Nexperia PESD5V0U1UL, pin 2 anode to ground")
+ONE_WAY = ("PESD5V0U1UL,315", "TPD1E05U06DPYR")
+
+
+@check("Static-discharge parts", "every line a finger can reach needs a one-way clamp, 1.0x0.6 mm, with pin 1 on the line and pin 2 on ground. Nexperia PESD5V0U1UL: 1 cathode, 2 anode. TI TPD1E05U06, SLVSBO7O: 1 line, 2 ground; DPY is the size that fits, DYA is 1.6x0.8 mm")
 def _(d):
     n = d.card
-    clamp = {n.of(r, "1") for r in n.value if re.fullmatch(r"D\d+", r) and n.mpn.get(r, "").startswith("PESD") and n.of(r, "2") == "GND"}
-    return expect((n.of("U2", "15") in clamp, "record button has no clamp"), (n.of("SW2", "2") in clamp, "mode slider has no clamp"))
+    clamp = {n.of(r, "1") for r in n.value if re.fullmatch(r"D\d+", r) and n.mpn.get(r, "") in ONE_WAY and n.of(r, "2") == "GND"}
+    accepted = [(row["RefDes"], code) for row in d.bom if {"D2", "D3"} & set(row["RefDes"].split()) for code in codes(row)]
+    return expect((n.of("U2", "15") in clamp, "record button has no clamp"), (n.of("SW2", "2") in clamp, "mode slider has no clamp"),
+                  *((code in ONE_WAY, f"{refs}: {code} is not one of the one-way clamps known to fit") for refs, code in accepted))
 
 
 @check("Programming contacts", "Tag-Connect TC2030-NL with a Cortex cable: 1 VCC, 2 SWDIO, 3 nRESET, 4 SWCLK, 5 GND")
@@ -440,10 +445,10 @@ def _(d):
                   (fault not in ("", "GND", vin, out) and any(amount(k.value[x]) >= 1e3 for x in k.between(fault, vin, "R") + k.between(fault, out, "R")), "the limiter's fault pin needs a pull-up resistor"), (k.of("D2", "1") == "GND" and bool(k.between(k.of("D2", "2"), k.of("J2", "1"), "R")), "power LED"))
 
 
-@check("Heights declared for the case", "tallest body in each maker's drawing, mm")
+@check("Heights declared for the case", "tallest body in each maker's drawing, mm. Places that stay empty do not count")
 def _(d):
     tall = {"U1": 0.85, "U2": 0.90, "U3": 0.80, "U4": 0.80, "U5": 0.40, "U6": 1.40, "U7": 1.10, "U8": 0.62, "U9": 0.60, "MK1": 1.10, "MK2": 1.10, "ANT1": 1.40, "L1": 1.00, "L2": 1.00, "L4": 1.00, "L5": 1.00, "D1": 0.45, "SW1": 1.55, "Y1": 0.50, "Y2": 0.60}
-    return [f"{r} is declared {d.card.height.get(r, 0)} mm tall, the drawing allows {h}" for r, h in tall.items() if d.card.height.get(r, 0) < h - 1e-9]
+    return [f"{r} is declared {d.card.height.get(r, 0)} mm tall, the drawing allows {h}" for r, h in tall.items() if r not in d.card.dnp and d.card.height.get(r, 0) < h - 1e-9]
 
 
 SECOND = r"(?:^|, )([^(),]+) \([^()]+\)"
@@ -466,15 +471,26 @@ def _(d):
     return bad + expect(({"BT1", "M1"} <= d.to_buy.keys(), "battery or motor missing from the parts list"))
 
 
-@check("Parts can be ordered", f"{STATUS}: what the distributor or the maker says about each order code and each second source, with the page and the day. The first four were found discontinued or not sold during the Rev C review")
+QUOTED = ("Maker's words", "Maker's page", "Maker's page read on")
+# What a maker may say about a part in use, and what the record must hold with it. Anything else stops the gate, also if a shop still sells the part.
+MAKER_SAYS = {"In production": QUOTED, "Renamed": QUOTED, "Listed without a status": QUOTED[1:], "Page could not be read": QUOTED[1:], "No page found": QUOTED[2:], "Made to order": ()}
+
+
+@check("Parts can be ordered", f"{STATUS}: what a distributor and the maker say about each order code and each second source, with both pages and the day. The first four were found discontinued or not sold during the Rev C review")
 def _(d):
     gone = ("LIS25BA", "SSSA2120", "LQM18FN100M00D", "SKRPABE")
     bad = [f"{row['RefDes']}: {row['MPN']} is no longer sold" for row in d.bom + d.dock_bom if row["MPN"].startswith(gone)]
     for row in d.bom + d.dock_bom:
         for code in codes(row):
-            seen = d.status.get(code, {"Status": "nobody has looked up whether it is still made", "Note": ""})
+            seen, part = d.status.get(code), f"{row['RefDes']}: {code}"
+            if seen is None:
+                bad.append(f"{part}: nobody has looked up whether it is still made")
+                continue
+            says = seen["Maker says"]
+            lacks = [k for k in MAKER_SAYS.get(says, ()) if not seen[k]]
             if seen["Status"] not in ("Active", "Made to order"):
-                bad.append(f"{row['RefDes']}: {code}: {seen['Status']}. {seen['Note']}".rstrip(". "))
+                bad.append(f"{part}: {seen['Status']}. {seen['Note']}".rstrip(". "))
+            bad += expect((says != "", f"{part}: nobody has looked up what its maker says"), (says in ("", *MAKER_SAYS), f"{part}: its maker says: {says}"), (not lacks, f"{part}: the record lacks: {', '.join(lacks)}"))
     return bad
 
 
@@ -798,6 +814,11 @@ def order(sheet: str, ref: str, code: str, column: str = "MPN") -> Callable[[Des
     return f
 
 
+def record(code: str, column: str, text: str) -> Callable[[Design], None]:
+    """Changes one entry in the record of parts."""
+    return lambda d: d.status[code].update({column: text})
+
+
 def redraw(ref: str, change: Callable[[float, float], Point]) -> Callable[[Design], None]:
     """Moves everything that is printed on the board for a part."""
     def f(d: Design) -> None:
@@ -823,7 +844,8 @@ FAULTS: List[Tuple[str, str, Callable[[Design], None]]] = [
     ("Status LED polarity", "LED wired backwards, as in Rev C", both(swap("card", ("D1", "1"), ("D1", "2")), swap("card", ("D1", "3"), ("D1", "4")))),
     ("Record button stays off the processor", "button also tied to a processor pin, as in Rev C", rewire("card", "U1", "AE31", "BTN_REC")),
     ("Flash on ordinary SPI", "chip-select pull-up missing", rewire("card", "R9", "2", "FAULT")),
-    ("Flash on ordinary SPI", "/HOLD left floating", rewire("card", "U4", "7", "FAULT")),
+    ("Flash on ordinary SPI", "/HOLD left floating", rewire("card", "U3", "7", "FAULT")),
+    ("Flash on ordinary SPI", "3.3 V version of the flash chip, one letter apart in the order code", put("mpn", "U3", "GD5F8GM8UEYIGR")),
     ("Processor supplies", "radio supply pin left open, as in Rev C", rewire("card", "U1", "G31", "FAULT")),
     ("Processor supplies", "DECA and DECN capacitors swapped, as in Rev C", both(put("value", "C12", "100nF"), put("value", "C14", "1uF 10V"))),
     ("Processor supplies", "USB supply resistor missing, as in Rev C", rewire("card", "R5", "1", "FAULT")),
@@ -857,6 +879,8 @@ FAULTS: List[Tuple[str, str, Callable[[Design], None]]] = [
     ("Motor driver", "enable pull-down missing", rewire("card", "R14", "1", "FAULT")),
     ("Shared two-wire bus", "no pull-up on SDA", rewire("card", "R3", "2", "FAULT")),
     ("Static-discharge parts", "clamp missing on the button", rewire("card", "D2", "1", "FAULT")),
+    ("Static-discharge parts", "two-way clamp on the slider", put("mpn", "D3", "PESD5V0U1BL,315")),
+    ("Static-discharge parts", "a second choice for the clamps in a package that does not fit", order("bom", "D2", "TPD1E05U06DYAR (Texas Instruments)", "Also accepted")),
     ("Programming contacts", "SWDIO and SWCLK crossed", swap("card", ("J3", "2"), ("J3", "4"))),
     ("Dock power", "one CC resistor missing", rewire("dock", "R2", "1", "FAULT")),
     ("Dock power", "current limiter bypassed", rewire("dock", "J2", "1", "VBUS_IN")),
@@ -869,7 +893,12 @@ FAULTS: List[Tuple[str, str, Callable[[Design], None]]] = [
     ("Parts can be ordered", "discontinued sensor back on the list", lambda d: d.bom[0].update(MPN="LIS25BATR")),
     ("Parts can be ordered", "microphone that is no longer made, as in the first Rev D", order("bom", "MK1", "MP34DT06JTR")),
     ("Parts can be ordered", "dock switch its maker advises against for new designs, as in the first Rev D", order("dock_bom", "U2", "AP2552W6-7")),
+    ("Parts can be ordered", "flash chip its maker advises against for new designs, as in the first Rev D", order("bom", "U3", "W25N04KWZEIR")),
     ("Parts can be ordered", "a part that nobody has looked up", order("bom", "U7", "DRV2605LDGST")),
+    ("Parts can be ordered", "a chip that shops still call active although its maker advises against it, as in the first Rev D", record("GD5F8GM8REYIGR", "Maker says", "Not recommended for new designs")),
+    ("Parts can be ordered", "a second source whose maker is ending it", record("CL05A225KP5NSNC", "Maker says", "To be discontinued")),
+    ("Parts can be ordered", "a part whose maker nobody has looked up", record("DRV2605LDGSR", "Maker says", "")),
+    ("Parts can be ordered", "a maker's word without the page it is from", record("TPS7A2018PDQNR", "Maker's page", "")),
     ("Parts can be ordered", "a second source that is no longer sold", lambda d: d.bom[0].update({"Also accepted": "CL05A225KP5NSNC (Samsung), GRM155R61A225KE95D (Murata)"})),
     ("Parts can be ordered", "a second source written in a way that this check cannot read", order("bom", "C7", "GRM155R61A225KE95D", "Also accepted")),
     ("Parts lists match the schematics", "battery missing from the list, as in Rev C", lambda d: d.bom.__setitem__(slice(None), [r for r in d.bom if r["RefDes"] != "BT1"])),
@@ -1027,6 +1056,13 @@ def rerun_kicad() -> Tuple[List[dict], List[dict]]:
     return rows, seeded
 
 
+def only_a_shop_says_so() -> str:
+    d = Design()
+    used = {code for row in d.bom + d.dock_bom for code in codes(row)}
+    silent = sum(d.status.get(code, {}).get("Maker says") in ("Listed without a status", "Page could not be read", "No page found") for code in used)
+    return f"For {silent} of the {len(used)} order codes only a shop says that they are still made. Their makers print no status, or nothing of theirs could be read."
+
+
 GATE_FILES = ("ecad/voxcard_main/voxcard_main.kicad_pcb", "ecad/voxdock/voxdock.kicad_pcb", "ecad/voxcard_main/voxcard_main.kicad_sch", "ecad/voxdock/voxdock.kicad_sch", "ecad/voxcard_main/exports/voxcard_main.net",
               "ecad/voxdock/exports/voxdock.net", "ecad/voxcard_main/voxcard_main_bom.csv", "ecad/voxdock/voxdock_bom.csv", STATUS, "ecad/voxcard_main/voxcard_main_pnp.csv", "ecad/voxdock/voxdock_pnp.csv", "docs/rev_d_fit_check.json", "scripts/check_rev_d.py")
 
@@ -1062,7 +1098,7 @@ def main() -> int:
     for s in missed:
         print(f"  NOT CAUGHT: {s['fault']} ({s['check']})")
     with (ROOT / STATUS).open(encoding="utf-8") as record:
-        days = (date.today() - date.fromisoformat(min(r["Read on"] for r in csv.DictReader(record)))).days
+        days = (date.today() - date.fromisoformat(min(r[k] for r in csv.DictReader(record) for k in ("Read on", "Maker's page read on") if r[k]))).days
     if days > 30:
         print(f"REMINDER: {STATUS} is {days} days old. Parts get discontinued, so look every order code up again before ordering.")
     passed = not missed and all(not r["problems"] for r in rows)
@@ -1071,7 +1107,7 @@ def main() -> int:
             raise SystemExit("--write needs --kicad, so the saved result covers everything")
         out = {"revision": "D", "passed": passed, "made_from": provenance.made_from(GATE_FILES), "checks": rows, "planted_faults": seeded,
                "not_covered": ["No board has been built. Radio range, battery life, sound quality and charging are unmeasured.", "Whether the vibration sensor picks up a phone call well enough is calculated, not measured.", "The slide switch's height comes from a distributor listing, not a drawing.",
-                               "There is no product firmware. The test program in firmware/bringup has never run on a board."]}
+                               "There is no product firmware. The test program in firmware/bringup has never run on a board.", only_a_shop_says_so()]}
         (ROOT / "docs/rev_d_quality_gate.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
         print("wrote docs/rev_d_quality_gate.json, passed:", passed)
     return 0 if passed else 1
