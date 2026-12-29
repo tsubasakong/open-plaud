@@ -33,16 +33,16 @@ import card_grid as g  # noqa: E402
 
 c = g.c
 P_CHARGER, P_SLOW, P_CPU = 0.45, 0.21, 0.03                  # W. Charging with 210 mA, with 90 mA; the processor
-# Heat conductivity in W/mK: along the card, through the card. Board: 0.115 mm of copper in 0.8 mm; battery: typical pouch cell.
-K = {g.AIR: (0.026, 0.026), g.ALU: (167, 167), g.PLASTIC: (0.2, 0.2), g.BOARD: (40, 1.0), g.BATTERY: (25, 1.0), g.FOAM: (0.06, 0.06), g.PAD: (3, 3), g.CHIP: (5, 5),
+# Heat conductivity in W/mK: along the card, through the card. Board: 0.117 mm of copper in 0.83 mm, counted as two thirds because gaps
+# and holes break it up; battery: typical pouch cell.
+K = {g.AIR: (0.026, 0.026), g.ALU: (167, 167), g.PLASTIC: (0.2, 0.2), g.BOARD: (36, 1.0), g.BATTERY: (25, 1.0), g.FOAM: (0.06, 0.06), g.PAD: (3, 3), g.CHIP: (5, 5),
      g.RUBBER: (0.2, 0.2), g.MAGNET: (9, 9), g.MOTOR: (15, 15), g.CERAMIC: (3, 3)}
-Z = [0, 0.25, 0.5, 0.6, 0.7, 1.1, 1.5, 1.75, 2.4, 2.5, 2.8, 2.9, 3.15, 3.4]
 
 
 def solve(step: float, h: float, docked: bool, charger: float = P_CHARGER, printed: bool = False) -> Dict:
     spread = {**K, g.ALU: K[g.PLASTIC]} if printed else K
     mx, my = g.marks_xy()
-    x, y, z = g.lines(mx, step), g.lines(my, step), g.lines(Z, 0.5)
+    x, y, z = g.lines(mx, step), g.lines(my, step), g.lines(g.LEVELS, 0.5)
     m = g.paint(x, y, z)
     nx, ny, nz = m.shape
     node = lambda i, j, k: 1 + i + (nx + 1) * (j + (ny + 1) * k)

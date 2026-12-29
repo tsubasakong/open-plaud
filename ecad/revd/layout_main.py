@@ -12,7 +12,7 @@ from typing import List, Tuple
 
 from . import board as K
 from .board import B, F, IN1, IN2, IN3, IN4, Netlist, Pcb
-from .rules import RF_W
+from .rules import BOARD_T, RF_W
 
 W, H = 37.0, 48.0
 V18, V30, GND = "VDD_1V8", "VDD_3V0", "GND"
@@ -44,7 +44,7 @@ def outline() -> List[Tuple[float, float, float]]:
 
 
 def build(path: Path, pretty: Path, netlist: Netlist) -> Pcb:
-    p = Pcb(path, pretty, "VoxCard", netlist, outline(), True, 0.80)
+    p = Pcb(path, pretty, "VoxCard", netlist, outline(), True, BOARD_T)
     place(p)
     radio(p)
     processor(p)
@@ -174,7 +174,8 @@ def place(p: Pcb) -> None:
 
 
 def radio(p: Pcb) -> None:
-    """Antenna path: chip pin -> 0.7 pF shunt and 2.2 nH series at the chip -> 50 ohm line -> tuning pads -> antenna."""
+    """Antenna path: chip pin -> 0.7 pF shunt and 2.2 nH series at the chip -> 50 ohm line -> tuning pads -> antenna.
+    Nothing else on the top layer has its width RF_W: board makers pick out the line they have to adjust by its width."""
     p.keepout((F, IN1, IN2, IN3, IN4, B), [(29.65, -1), (33.65, -1), (33.65, 6), (29.65, 6)], False, True, True, "Antenna clearance: no copper, no vias")
     p.keepout((F, IN1, IN2, IN3, IN4, B), [(30.80, -1), (32.50, -1), (32.50, 6), (30.80, 6)], True, True, True, "Antenna clearance: no tracks")
     a = "RF_ANT"
@@ -222,7 +223,7 @@ def processor(p: Pcb) -> None:
     t(V18, [U(0.6, -3.2), U(0.6, -3.45), U(0.96, -3.81), U(0.96, -4.47)], 0.15)
     t("DCC", [U(1.0, -3.2), U(1.0, -3.45), U(1.44, -3.89), U(1.44, -6.40), U(1.46, -6.70)], 0.15)
     t("DECN", [U(1.4, -3.2), U(1.4, -3.45), U(1.815, -3.865), U(1.815, -4.32)], 0.13)
-    t("DECR", [U(2.2, -3.2), U(2.21, -3.40), U(2.21, -5.90), U(3.04, -6.70)], 0.18)
+    t("DECR", [U(2.2, -3.2), U(2.21, -3.40), U(2.21, -5.90), U(3.04, -6.70)], 0.17)
     t("DECR", [U(2.28, -4.47), U(2.72, -4.47)], 0.25)
     t("DECR", [U(3.2, -1.8), U(3.40, -1.80), U(3.95, -2.35), U(4.30, -2.53)], 0.13)
     p.via("DECR", *U(2.72, -4.47))
@@ -264,7 +265,7 @@ def power(p: Pcb) -> None:
     for y in (30.42, 30.88):
         p.via("VSYS", 6.225, y)
     # First buck: output, local ground, single tie to the plane.
-    t("PVSS1", [P(-2.45, -1.25), P(-2.88, -1.25), P(-3.35, -1.85), P(-3.35, -2.35)], 0.18)
+    t("PVSS1", [P(-2.45, -1.25), P(-2.88, -1.25), P(-3.35, -1.85), P(-3.35, -2.35)], 0.17)
     t("PVSS1", [P(-3.35, -2.35), P(-4.40, -2.525), P(-4.525, -4.00)], 0.40)
     p.zone("PVSS1", (F,), [P(-2.95, -1.55), P(-3.65, -2.20), P(-5.25, -2.20), P(-5.25, -4.55), P(-3.80, -4.55), P(-3.80, -3.20), P(-2.95, -3.20)], 21, 0.12, name="Buck 1 local ground")
     t(V18, [P(-2.45, -1.75), P(-2.72, -1.80), P(-2.72, -3.50), P(-2.975, -4.00)], 0.13)
@@ -273,7 +274,7 @@ def power(p: Pcb) -> None:
     for i in range(6):
         p.via(V18, *P(-2.70 - 0.85 * i, -5.20))
     # Second buck.
-    t("PVSS2", [P(-2.45, 0.75), P(-2.88, 0.75), P(-3.35, 1.35), P(-3.35, 1.95)], 0.18)
+    t("PVSS2", [P(-2.45, 0.75), P(-2.88, 0.75), P(-3.35, 1.35), P(-3.35, 1.95)], 0.17)
     t("PVSS2", [P(-3.35, 1.95), P(-4.40, 2.025), P(-5.225, 3.50)], 0.40)
     p.zone("PVSS2", (F,), [P(-2.95, 1.05), P(-3.65, 1.70), P(-5.30, 1.70), P(-5.90, 2.75), P(-5.90, 4.15), P(-4.40, 4.15), P(-3.80, 2.95), P(-2.95, 2.75)], 21, 0.12, name="Buck 2 local ground")
     t(V30, [P(-7.625, 1.25), P(-7.625, 2.60), P(-6.775, 3.50)], 0.60)

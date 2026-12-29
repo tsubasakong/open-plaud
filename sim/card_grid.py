@@ -20,6 +20,8 @@ AIR, ALU, PLASTIC, BOARD, BATTERY, FOAM, PAD, CHIP, RUBBER, MAGNET, SCREW, MOTOR
 NAMES = ["air", "aluminium", "plastic", "board", "battery", "foam", "thermal pad", "chip", "silicone", "magnet", "screw", "motor", "antenna"]
 ANT = c.P["ANT1"]
 CLEAR = (ANT.x - 2.0, ANT.x + 2.0, c.BOARD.outline[3] - 6.0, c.BOARD.outline[3])       # antenna's 4 x 6 mm without copper
+# Heights at which something begins or ends. The heat and bending grids have a line at each.
+LEVELS = [0, 0.25, c.FLOOR, 0.6, c.PCB_Z0, (c.PCB_Z0 + c.PCB_Z1) / 2, c.PCB_Z1, c.PCB_Z1 + c.WASHER_T, 2.4, 2.5, 2.8, c.TRAY_TOP, 3.15, c.CARD_THK]
 
 
 def lines(marks: Sequence[float], step: float) -> np.ndarray:

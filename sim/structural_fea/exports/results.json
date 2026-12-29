@@ -10,7 +10,7 @@
       "sim/card_grid.py",
       "sim/structural_fea/bending.py"
     ],
-    "sha256": "7b17f7bff52b6d3f65629e245646dfa41e1beb83cc61ed072b137aa3701875a9"
+    "sha256": "0d1dc070ee698727834cb43accc83028fc752c3d4ee50e2bff6b084525dfe924"
   },
   "yield, N/mm2": {
     "aluminium": 276.0,
@@ -19,20 +19,20 @@
   "results": {
     "bending, lid slides": {
       "bends, mm": 0.57,
-      "stress in aluminium, N/mm2": 135,
-      "stress in plastic, N/mm2": 62.6,
+      "stress in aluminium, N/mm2": 136,
+      "stress in plastic, N/mm2": 62.7,
       "stays elastic up to, N": 144
     },
     "bending, lid as if glued": {
       "bends, mm": 0.21,
-      "stress in aluminium, N/mm2": 48,
-      "stress in plastic, N/mm2": 33.0,
-      "stays elastic up to, N": 273
+      "stress in aluminium, N/mm2": 49,
+      "stress in plastic, N/mm2": 32.8,
+      "stays elastic up to, N": 274
     },
     "bending, lid slides, coarser mesh": {
       "bends, mm": 0.61,
       "stress in aluminium, N/mm2": 149,
-      "stress in plastic, N/mm2": 74.0,
+      "stress in plastic, N/mm2": 74.1,
       "stays elastic up to, N": 122
     },
     "thumb press, lid slides": {
@@ -49,23 +49,23 @@
     },
     "thumb press on the vibration sensor, lid slides": {
       "lid moves down, mm": 0.013,
-      "room above the vibration sensor, mm": 0.18,
-      "touches the vibration sensor at, N": 714,
+      "room above the vibration sensor, mm": 0.15,
+      "touches the vibration sensor at, N": 592,
       "stress in lid, N/mm2": 36
     },
     "thumb press on the vibration sensor, lid as if glued": {
       "lid moves down, mm": 0.011,
-      "room above the vibration sensor, mm": 0.18,
-      "touches the vibration sensor at, N": 801,
+      "room above the vibration sensor, mm": 0.15,
+      "touches the vibration sensor at, N": 666,
       "stress in lid, N/mm2": 33
     },
     "dock pins, with support pad": {
-      "board bows up at the contacts, mm": 0.026,
+      "board bows up at the contacts, mm": 0.024,
       "stress in board, N/mm2": 5
     },
     "dock pins, no support pad": {
-      "board bows up at the contacts, mm": 0.071,
-      "stress in board, N/mm2": 15
+      "board bows up at the contacts, mm": 0.064,
+      "stress in board, N/mm2": 13
     }
   }
 }

@@ -109,6 +109,18 @@ def thick_board(c, d, r: Result) -> None:
     r.need(f"lid to tallest part, board {THICKER:.2f} mm thicker", min(l.distance_to(x) for l in lids for x in lifted), 0.0)
 
 
+def washers_hold(c, d, r: Result) -> None:
+    """The washers clamp the board between the lid and the pillars' shoulders. They have to be squeezed on every board the maker may
+    deliver, but not to less than half their height. That takes two sheets to cut them from, see WASHER_SHEETS."""
+    s = {x.label: x for x in c.all_solids}
+    room = [s["Top_Lid_Al6061"].distance_to(s["Main_PCB_6L_FR4"] & rod(x, y, 0.0, c.CARD_THK, 3.5, "")) for x, y in c.PILLARS]
+    first, second = c.WASHER_SHEETS
+    cases = [(sheet, gap - change) for gap in (min(room), max(room)) for sheet, change in ((first, 0.0), (first, THICKER), (second, 0.0), (second, -THICKER))]
+    r.measured["room for the washers, board as ordered"] = round(min(room), 3)
+    r.need("washers squeezed, least on any allowed board", min(sheet - gap for sheet, gap in cases), 0.04)
+    r.need("washers keep more than 45 % of their height, spare", min(gap - 0.45 * sheet for sheet, gap in cases), 0.0)
+
+
 def paths_open(c, d, r: Result) -> None:
     """A rod through each sound hole and each contact hole must touch nothing on the way in."""
     for i, (x, y) in enumerate(c.MIC_PORTS, 1):
@@ -171,7 +183,7 @@ def weight(c, d, r: Result) -> None:
     r.measured["card weight, g (case, battery, bare board)"] = round(sum(x.volume * next((v for k, v in rho.items() if x.label.startswith(k)), 0.0) for x in c.all_solids) / 1000, 1)
 
 
-TESTS: List[Callable] = [nothing_collides, clearances, thick_board, paths_open, sound_seals, docked_fit, pins_reach, magnets_hold, weight]
+TESTS: List[Callable] = [nothing_collides, clearances, thick_board, washers_hold, paths_open, sound_seals, docked_fit, pins_reach, magnets_hold, weight]
 
 
 # =================================================================================================
@@ -209,6 +221,8 @@ def faults(c, d) -> List[Tuple[str, Callable, SimpleNamespace, SimpleNamespace]]
             ("sealing ring centred on the microphone instead of its port, as in Rev C", paths_open, centred, d), ("board 0.3 mm too far right", nothing_collides, wide, d),
             ("the first Rev D's motor, 2.55 mm thick with its sponge and tape", clearances, sponge, d),
             ("the first Rev D's microphone seals, foam of 0.5 mm in a gap of up to 0.5 mm", sound_seals, _copy(c, GASKET_T=0.5), d),
+            ("washers from 0.3 mm sheet only, as before the standard layer stack: loose on the thinnest board", washers_hold, _copy(c, WASHER_SHEETS=(0.30, 0.30)), d),
+            ("washers from 0.5 mm sheet, crushed on the thickest board", washers_hold, _copy(c, WASHER_SHEETS=(0.50, 0.50)), d),
             ("dock pins one position over", pins_reach, c, shifted), ("dock pins 1.0 mm short, as in Rev C", pins_reach, c, short), ("dock magnets 1.7 mm deeper", magnets_hold, c, far)]
 
 

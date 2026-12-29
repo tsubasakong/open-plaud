@@ -38,14 +38,13 @@ c = g.c
 # Stiffness in N/mm2 and sideways contraction: 6061-T6; polycarbonate with 20 % glass; 6-layer FR-4; 45 Shore A silicone.
 STIFF = {g.ALU: (68900.0, 0.33), g.PLASTIC: (6000.0, 0.36), g.BOARD: (22000.0, 0.18), g.RUBBER: (1.8, 0.45)}
 YIELD = {"aluminium": 276.0, "plastic": 90.0}                # N/mm2; plain PC/ABS would only stand about 50
-Z = [0, 0.25, 0.5, 0.6, 0.7, 1.1, 1.5, 1.75, 2.4, 2.5, 2.8, 2.9, 3.15, 3.4]
 CORNERS = ((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1))
 
 
 class Mesh:
     def __init__(self, step: float, mats: Tuple[int, ...], slide: bool, extra_x=(), extra_y=()):
         mx, my = g.marks_xy()
-        self.x, self.y, self.z = g.lines(mx + list(extra_x), step), g.lines(my + list(extra_y), step), g.lines(Z, 0.5)
+        self.x, self.y, self.z = g.lines(mx + list(extra_x), step), g.lines(my + list(extra_y), step), g.lines(g.LEVELS, 0.5)
         m = g.paint(self.x, self.y, self.z)
         self.m = np.where(np.isin(m, mats), m, 0)
         nx, ny, nz = m.shape

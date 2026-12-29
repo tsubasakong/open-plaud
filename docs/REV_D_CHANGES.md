@@ -8,7 +8,8 @@ computer only, and there is still no product firmware.
 
 On 28 December 2026 some parts were changed once more: first the [vibration sensor](#changed-again-the-vibration-sensor),
 then the [microphones and seven others](#changed-again-the-microphones-and-seven-other-parts), and last the
-[flash memory](#changed-again-the-flash-memory).
+[flash memory](#changed-again-the-flash-memory). On 29 December 2026 the card's board got a
+[standard layer stack](#changed-again-a-standard-layer-stack).
 
 ## The twelve must-fix points
 
@@ -19,7 +20,7 @@ then the [microphones and seven others](#changed-again-the-microphones-and-seven
 | 3 | Flash memory on a controller that cannot run it | Ordinary SPI on the processor's fast port (SPIM4, up to 32 MHz) |
 | 4 | Antenna footprint of a different part | The maker's four-pad pattern |
 | 5 | Metal case around the antenna | That whole corner is plastic: floor, lid and both walls. The antenna has the maker's 4 × 6 mm area without copper and is 7.3 mm from the nearest metal |
-| 6 | Parts taller than the space under the lid | 1.40 mm above the board instead of 1.20 mm, lower parts for `U5` and `U8`, a side-push record switch, and pockets in the lid over the switches and antenna |
+| 6 | Parts taller than the space under the lid | 1.37 mm above the board instead of 1.20 mm, lower parts for `U5` and `U8`, a side-push record switch, and pockets in the lid over the switches and antenna |
 | 7 | Plastic covered the charging contacts | The contact holes go right through |
 | 8 | Card did not fit the dock | A recess shaped to the whole card, a magnet on each side of the pins, and 0.70 mm of pin travel |
 | 9 | Screw holes too large to grip | 0.95 mm holes for M1.2 and 1.60 mm for M2 |
@@ -35,13 +36,13 @@ Point 10 in numbers, measured on the board files. The gate has a limit for each 
 | Gap between that track and the antenna line | 0.16 mm | 1.18 mm |
 | Power chip's input capacitor to its pin | 8.6 mm | 2.1 mm |
 | Antenna line without ground below it | 7.7 mm | none |
-| Antenna line (target 50 Ω) | 0.19 mm wide, 43.7 Ω | 0.15 mm wide, 49.1 Ω |
+| Antenna line (target 50 Ω) | 0.19 mm wide, 43.7 Ω | 0.18 mm wide, on thicker insulation, 49.9 Ω |
 
 ## The review's second list
 
 | Point | Rev D |
 |---|---|
-| Microphone seals too thin | Gaskets fill 0.30 to 0.50 mm. Buy 0.8 mm soft foam |
+| Microphone seals too thin | Gaskets fill 0.27 to 0.47 mm. Buy 0.8 mm soft foam |
 | Thumb press reaches the battery | Better, not solved: see "Still weak" below |
 | Weak hold on a phone | Steel ring moved out to 46–52 mm, so it covers about 70 % of a MagSafe magnet ring instead of 12 % |
 | Shared I2C bus could feed a switched-off chip | The vibration sensor left the bus. The motor driver is still on it and on the 3.0 V supply, so firmware must keep 3.0 V on whenever 1.8 V is on. In sleep that costs about 4 µA |
@@ -195,6 +196,32 @@ sensor: 24 are listed by their maker without a status, and two have no page. The
 refuses a part whose maker advises against it or is ending it, even if a shop still calls it active. That is how the flash
 chips and the capacitor had got through.
 
+## Changed again: a standard layer stack
+
+The card's board has six layers of copper with insulation between them. How thick the insulation is decides how wide the
+antenna line has to be. The first Rev D asked for a mix of my own, which the board maker JLCPCB does not offer. On 29 December
+2026 the board got one of [JLCPCB's ready-made stacks](https://jlcpcb.com/pcb-impedance-calculator).
+
+| | Before | Now |
+|---|---|---|
+| Layer stack | my own mix, to be confirmed by the maker | `JLC06081H-2116`, which JLCPCB marks as "Standard" and makes without a surcharge |
+| Insulation below the top layer | 0.10 mm | 0.1164 mm |
+| Finished board | about 0.80 mm thick | 0.83 mm. A delivered one may have 0.73 to 0.93 mm |
+| Antenna line (target 50 Ω) | 0.15 mm wide, 49.1 Ω | 0.18 mm wide, 49.9 Ω. The old width would have had about 55 Ω on the new layers |
+| Room above the board | 1.40 mm | 1.37 mm |
+| Lid over the record switch | hollowed by 0.25 mm | hollowed by 0.28 mm, so that the switch also fits on the thickest board |
+
+Two weak spots turned up on the way. Both are fixed:
+
+- **A thin board would have sat loose in the case.** The silicone washers that hold it down were cut from 0.3 mm sheet. That is too thin if the board comes out thinner than 0.78 mm, and JLCPCB may deliver 0.73 mm. Now a second sheet of 0.4 mm is on the [shopping list](../mcad/case_parts.csv), and the [assembly guide](ASSEMBLY_GUIDE.md) says when to use it.
+- **The factory files did not say which line is the antenna line.** The maker adjusts the width of that line until it has 50 Ω, but somebody has to say which one it is. Now a [picture](../ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.jpg) and a [spreadsheet](../ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.xlsx) among the factory files do. A few short supply tracks had the new width as well. They are 0.01 mm narrower now, so that nobody can take them for the antenna line.
+
+The gate now compares the layers with JLCPCB's list and the note with the board, and the fit check measures whether the washers
+hold. All other tracks, holes and pads are as before, and so is the parts list.
+
+**Still open:** nobody at JLCPCB has looked at the files, and no metalworker has confirmed that the lid can be milled to 0.22 mm
+over the record switch.
+
 ## Rev C numbers that should no longer be quoted
 
 | Published for Rev C | What holds |
@@ -215,7 +242,7 @@ chips and the capacitor had got through.
 - **No KiCad check is switched off.** The ones KiCad ships switched off are on.
 - **FreeRouting is no longer used.** The sensitive parts are placed and routed by hand-written rules and the rest by a small router in [autoroute.py](../ecad/revd/autoroute.py).
 - **The case is built from the board file.** Hole positions and part heights are read from KiCad, not typed in twice.
-- **The checks are tested.** [check_rev_d.py](../scripts/check_rev_d.py) plants 90 deliberate faults, about twenty of them real mistakes from Rev C or the first Rev D, and [fit_check.py](../mcad/fit_check.py) plants 11 more. If a check misses its fault, the gate fails.
+- **The checks are tested.** [check_rev_d.py](../scripts/check_rev_d.py) plants 96 deliberate faults, about twenty of them real mistakes from Rev C or the first Rev D, and [fit_check.py](../mcad/fit_check.py) plants 13 more. If a check misses its fault, the gate fails.
 
 ## Still weak
 

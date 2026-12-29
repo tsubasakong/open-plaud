@@ -7,7 +7,7 @@ Part positions, holes and heights come from the KiCad board through board_data.p
 What changed from Rev C, and why
   - The antenna corner is plastic on all sides (polycarbonate with 20 % glass). An aluminium wall next to the antenna
     left under 1 % radiated power.
-  - The board sits 0.2 mm lower, giving 1.40 mm above it, and the lid is hollowed over the two switches and the vibration sensor.
+  - The board sits 0.2 mm lower, giving 1.37 mm above it, and the lid is hollowed over the two switches and the vibration sensor.
   - Six M1.2 screws hold the lid, so the battery can be replaced without breaking a glue joint.
   - Pillars pass through the board, locate it and ground the case on bare copper rings.
   - The lid's sound holes sit over the microphones' real ports, 0.97 mm off the package centre.
@@ -38,8 +38,8 @@ IN_X, IN_Y = CARD_LEN / 2 - WALL, CARD_WID / 2 - WALL        # inner faces of th
 RIB_X0, RIB_X1 = 1.20, 2.70                                  # wall between battery and board
 WIRE_NOTCH_Y = 6.0                                           # half width of the opening for battery and motor wires
 PCB_Z0 = 0.70
-PCB_Z1 = PCB_Z0 + BOARD.thickness                            # 1.50, component side
-HEADROOM = TRAY_TOP - PCB_Z1                                 # 1.40
+PCB_Z1 = PCB_Z0 + BOARD.thickness                            # 1.53, component side
+HEADROOM = TRAY_TOP - PCB_Z1                                 # 1.37
 
 # ---- Plastic antenna corner ----------------------------------------------------------------------
 RF_X, RF_Y = 26.0, 13.0                                      # everything beyond both lines is plastic
@@ -54,7 +54,8 @@ SCREW_SEAT = 2.95                                            # underside of the 
 SCREW_HEAD_D, SCREW_HEAD_H, SCREW_LEN = 2.35, 0.35, 2.00     # M1.2 x 2 ultra-thin head
 PILLAR_D, PILLAR_TOP, SHOULDER_D = 2.20, 2.50, 3.50
 TAP_D, TAP_BOTTOM = 0.95, 0.65                               # M1.2 x 0.25 tapping drill
-WASHER_T = 0.25                                              # silicone washer between lid and board, fitted height
+WASHER_T = 0.25                                              # silicone washer between lid and board, fitted height on a board of the ordered thickness
+WASHER_SHEETS = (0.30, 0.40)                                 # what it is cut from: the first for boards at least as thick as ordered, the second for thinner ones
 
 # ---- Microphones (Syntiant SPK0641HT4H-1 datasheet Rev D-1, page 7: hole 1.03 mm from the edge at pins 2 and 3) ----
 MIC_PORT = 0.97
@@ -78,6 +79,7 @@ VIB = P["U6"]
 VENT_X = VIB.x + math.copysign(0.73, VIB.pads["2"][0] - VIB.x)     # the vent hole in its lid, on the side of pads 1 to 3
 SEAL_D, SEAL_T = 2.00, 0.07                                  # tape dot that closes the hole after soldering
 HOLLOW = 0.25                                                # how deep the lid is hollowed over the tallest parts
+HOLLOW_BTN = 0.28                                            # over the record switch, the tallest of all: it must fit on a 0.93 mm board too. Leaves 0.22 mm of metal
 
 # ---- Battery bay ---------------------------------------------------------------------------------
 BAT_W, BAT_H, BAT_T = 37.50, 38.00, 2.00                      # largest pack that fits, tape and label included
@@ -186,8 +188,8 @@ with BuildPart() as _lid:
     for _x, _y in MIC_PORTS:
         _rod(_x, _y, MIC_HOLE_D, TRAY_TOP - 0.1, CARD_THK + 0.1, CUT)
     _rod(P["D1"].x, P["D1"].y, 1.60, TRAY_TOP - 0.1, CARD_THK + 0.1, CUT)
-    for _s in (BTN, SLD):                                                          # hollows over the two switches
-        _slab(_s.box[0] - 0.3, _s.box[1] - 0.6, IN_X, _s.box[3] + 0.6, TRAY_TOP - 0.1, TRAY_TOP + HOLLOW, CUT)   # deep enough for the tallest switch on a 0.90 mm board
+    for _s, _deep in ((BTN, HOLLOW_BTN), (SLD, HOLLOW)):                            # hollows over the two switches
+        _slab(_s.box[0] - 0.3, _s.box[1] - 0.6, IN_X, _s.box[3] + 0.6, TRAY_TOP - 0.1, TRAY_TOP + _deep, CUT)   # deep enough for the tallest switch on a 0.93 mm board
     _slab(VIB.box[0] - 0.3, VIB.box[1] - 0.3, VIB.box[2] + 0.3, VIB.box[3] + 0.3, TRAY_TOP - 0.1, TRAY_TOP + HOLLOW, CUT)   # and over the vibration sensor
 
 _tongue_top = LAP_AL + TONGUE                                # 0.60, just below the board

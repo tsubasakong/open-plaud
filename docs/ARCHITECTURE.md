@@ -71,31 +71,34 @@ would push current into the motor driver. To switch everything off, use the powe
 | One plastic corner | An aluminium wall beside the antenna leaves less than 1 % of the radio power |
 | Six screws, no glue | The battery can be replaced. EU rules generally require that from 18 February 2027 |
 | Case grounded on four pillars | Static from a hand goes to ground instead of into the electronics |
+| A ready-made layer stack for the circuit board | The width of the antenna line depends on how thick the insulation is. A maker's own stack costs nothing extra, and every thickness in it is published |
 | Battery about 210 mAh | That is what a 2.0 mm thin cell of this size really holds |
 
 ## The card's circuit board
 
-37 × 48 mm, 0.80 mm thick, 6 layers. All parts are on one side, so it is assembled in one pass. The underside only has
+37 × 48 mm, 0.83 mm thick, 6 layers. All parts are on one side, so it is assembled in one pass. The underside only has
 the dock contacts and test pads.
 
 | Layer | Thickness | Use |
 |---|---|---|
 | Top copper | 0.035 mm | parts, antenna line, short connections |
-| Insulation | 0.10 mm | |
-| Inner 1 | 0.0175 mm | ground, unbroken |
-| Insulation | 0.14 mm | |
-| Inner 2 | 0.0175 mm | signals |
-| Insulation | 0.14 mm | |
-| Inner 3 | 0.0175 mm | ground |
-| Insulation | 0.14 mm | |
-| Inner 4 | 0.0175 mm | 1.8 V |
-| Insulation | 0.10 mm | |
+| Insulation | 0.1164 mm | |
+| Inner 1 | 0.0152 mm | ground, unbroken |
+| Insulation | 0.13 mm | |
+| Inner 2 | 0.0152 mm | signals |
+| Insulation | 0.2028 mm | |
+| Inner 3 | 0.0152 mm | ground |
+| Insulation | 0.13 mm | |
+| Inner 4 | 0.0152 mm | 1.8 V |
+| Insulation | 0.1164 mm | |
 | Bottom copper | 0.035 mm | signals, dock contacts, ground |
 
-These layers add up to 0.76 mm. Solder mask and plating bring the board to about 0.80 mm.
+This is `JLC06081H-2116`, a ready-made stack of the board maker JLCPCB, copied from
+[its calculator](https://jlcpcb.com/pcb-impedance-calculator) on 29 December 2026. JLCPCB gives 0.83 mm for the finished
+board. A delivered one may be up to 0.10 mm thinner or thicker.
 
 - Smallest track and gap 0.09 mm, vias 0.30 mm with a 0.15 mm hole, filled and plated over where they sit in a pad.
-- The antenna line is 0.15 mm wide for 50 Ω, with solid ground right below it.
+- The antenna line is 0.18 mm wide for 50 Ω, with solid ground right below it. On the top layer only the way to the antenna is that wide, and a [note](../ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.jpg) among the factory files shows the maker which line it is.
 - The antenna has 4 × 6 mm at the board edge without copper on any layer, as its maker asks.
 
 The dock's board is 41 × 17.5 × 1.6 mm with 2 layers and ordinary tolerances.
@@ -116,12 +119,14 @@ front. The case reads hole positions and part heights from the board file, so th
 |---|---|---|
 | Floor | 0 to 0.50 mm | 0 to 0.50 mm |
 | Insulating film, sensor shim | | 0.50 to 0.70 mm |
-| Battery / board | 0.50 to 2.50 mm | 0.70 to 1.50 mm |
-| Foam / parts | 2.50 to 2.80 mm | 1.50 to 2.90 mm |
+| Battery / board | 0.50 to 2.50 mm | 0.70 to 1.53 mm |
+| Foam / parts | 2.50 to 2.80 mm | 1.53 to 2.90 mm |
 | Lid | 2.80 to 3.40 mm | 2.90 to 3.40 mm |
 
-The lid is hollowed by 0.25 mm over the two switches and the vibration sensor, and by 0.15 mm over the antenna. Metal parts are 6061-T6
-aluminium, the corner is polycarbonate with 20 % glass, glued on with a 2 mm overlap.
+The lid is hollowed by 0.28 mm over the record switch, by 0.25 mm over the mode slider and the vibration sensor, and by
+0.15 mm over the antenna. That leaves 0.22 mm of metal over the record switch, and no metalworker has confirmed yet that it
+can be milled so thin. Metal parts are 6061-T6 aluminium, the corner is polycarbonate with 20 % glass, glued on with a 2 mm
+overlap.
 
 ![The card without its lid](../mcad/exports/voxcard_inside_view.png)
 

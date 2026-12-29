@@ -31,7 +31,7 @@ changes, `mcad/fit_check.py` has to run again first. How to run the simulations 
 
 | | Card | Dock |
 |---|---|---|
-| Size | 37 × 48 × 0.80 mm, 6 layers | 41 × 17.5 × 1.60 mm, 2 layers |
+| Size | 37 × 48 × 0.83 mm, 6 layers | 41 × 17.5 × 1.60 mm, 2 layers |
 | Track pieces / vias | 569 / 635 | 67 / 83 |
 | Electrical check | 0 findings | 0 findings |
 | Layout check | 0 findings, 0 unconnected | 0 findings, 0 unconnected |
@@ -47,11 +47,11 @@ KiCad cannot know that a light is wired backwards or that a crystal is the wrong
 [check_rev_d.py](../scripts/check_rev_d.py) holds those facts separately from the design, taken from the makers'
 datasheets. It reads the finished netlist and board, not the scripts that made them.
 
-**40 of 40 checks pass.** They cover the status light, record button, flash, processor supplies, crystals, radio path,
+**42 of 42 checks pass.** They cover the status light, record button, flash, processor supplies, crystals, radio path,
 power chip, microphones and vibration sensor with their pads, USB, clock switch, motor driver, shared bus, static
 protection, programming contacts, dock power, part heights, parts lists, assembly files, the connection of every pad,
-solder paste and mask, capacitor distances, switching loops, fast lines, antenna line, antenna clearance, dock contacts,
-the printed marks and wire labels, and the fit of card and dock.
+solder paste and mask, capacitor distances, switching loops, fast lines, antenna line, the layer stack and the note for the
+board maker, antenna clearance, dock contacts, the printed marks and wire labels, and the fit of card and dock.
 
 One check asks whether every part and every second source can still be bought. It compares them with
 [parts_status.csv](../ecad/parts_status.csv), where a shop's word and the maker's own were looked up by hand on 28 December
@@ -62,24 +62,25 @@ For 26 of the 60 order codes there is only the shop's word that they are still m
 without a status, among them the processor, the power chip and the microphones. Two have no page: the vibration sensor and
 the mode slider.
 
-**The checks are tested too.** The script plants 90 faults one at a time, about twenty of them real mistakes from Rev C
+**The checks are tested too.** The script plants 96 faults one at a time, about twenty of them real mistakes from Rev C
 or the first Rev D, and every one is caught. A check without a planted fault stops the script. Another AI agent,
 asked to get past the script's own checks, still found sixteen faults that an earlier version did not notice, such as a
-wrong chip on the parts list. They are among the 90 now.
+wrong chip on the parts list. They are among the 96 now.
 
 ## 3. Does it fit
 
 [fit_check.py](../mcad/fit_check.py) builds the card and dock as solid models from the board files and measures them.
-No parts collide, and all 11 planted faults are caught.
+No parts collide, and all 13 planted faults are caught.
 
 | Measured | Value |
 |---|---|
 | Lid to the tallest part, the record switch | 0.10 mm |
 | The same with a board 0.10 mm too thick | 0.0 mm, just touching |
-| Lid to the vibration sensor with its seal | 0.18 mm |
+| Lid to the vibration sensor with its seal | 0.15 mm |
 | Lid to the vibration motor at its thickest | 0.10 mm |
-| Foam seal squeezed by the thinnest microphone | 0.30 of its 0.80 mm |
-| Antenna to the plastic above it | 0.15 mm |
+| Foam seal squeezed by the thinnest microphone | 0.33 of its 0.80 mm |
+| Washers that hold the board squeezed, on any board from 0.73 to 0.93 mm | at least 0.05 mm, if they are cut from [the right sheet](ASSEMBLY_GUIDE.md#2-print-the-case-and-buy-the-rest) |
+| Antenna to the plastic above it | 0.12 mm |
 | Antenna to the nearest metal of the case | 7.30 mm |
 | Room for the battery to swell | 0.30 mm |
 | Dock pins compressed when docked | 0.70 mm, with 0.30 mm to spare either way in the worst case |
@@ -102,8 +103,8 @@ battery, and 0.21 W at 90 mA. The processor adds 0.03 W. Results are degrees abo
 | Metal case, in the dock, still air | +12.2 °C | +11.0 °C |
 | Metal case, in the dock, normal room air | +8.6 °C | +7.4 °C |
 | Metal case, held in the open, still air | +7.3 °C | +6.0 °C |
-| Printed case, in the dock, still air | +34.7 °C | +4.4 °C |
-| Printed case, in the dock, still air, 90 mA | +17.0 °C | +2.2 °C |
+| Printed case, in the dock, still air | +35.0 °C | +4.4 °C |
+| Printed case, in the dock, still air, 90 mA | +17.2 °C | +2.2 °C |
 
 **Metal case.** Lithium cells are usually not to be charged above 45 °C. In still air that is reached at a room
 temperature of about 34 °C, so the firmware has to use the battery's temperature sensor.
@@ -123,22 +124,24 @@ down, but between them it may slide on the walls. Reality lies between the two c
 | | Lid free to slide | Lid as if glued |
 |---|---|---|
 | 100 N in the middle of a 75 mm span: card bends | 0.57 mm | 0.21 mm |
-| Springs back fully up to | 122 to 144 N | 273 N |
+| Springs back fully up to | 122 to 144 N | 274 N |
 | Thumb on the lid: touches the battery at | 28 N | 44 N |
-| Thumb on the lid: touches the vibration sensor at | 714 N | 801 N |
+| Thumb on the lid: touches the vibration sensor at | 592 N | 666 N |
 
 A printed case is far weaker. Its plastic is about thirty times softer than aluminium, so a light press on the lid
 already reaches the battery.
 
 100 N is roughly the weight of 10 kg. The battery, board and foam are left out, so the real card is a little stiffer.
-The support pad behind the contacts cuts how far the dock's pins bow the board from 0.071 to 0.026 mm.
+The support pad behind the contacts cuts how far the dock's pins bow the board from 0.064 to 0.024 mm.
 
 ![Card under a bending load](../sim/structural_fea/exports/voxcard_static_bending_contour.png)
 
 ## 6. Radio
 
-**Antenna line:** 49.1 Ω as drawn, target 50 Ω. It stays between 46 and 52 Ω with 10 % thinner or thicker insulation,
-a different board material, or 0.02 mm of etching error ([line_impedance.py](../sim/rf/line_impedance.py)).
+**Antenna line:** 49.9 Ω as drawn, on the layers of JLCPCB's stack, target 50 ± 5 Ω. It stays between 47 and 53 Ω if one thing
+is off: insulation 10 % thinner or thicker, board material 10 % different, or the line 0.02 mm too narrow or too wide. If
+insulation and width are off together, it can end up just outside, at 44.7 or 55.3 Ω. So the maker has to adjust and measure it
+([line_impedance.py](../sim/rf/line_impedance.py)).
 
 **Share of the radio power that leaves the card**, at 2.44 GHz ([antenna.py](../sim/rf/antenna.py)):
 
@@ -268,7 +271,8 @@ for comparison but decides nothing.
 - **No hardware.** Sound quality, phone-call recording through the vibration sensor, radio range, charging, sleep current and wear of the contacts can only be measured.
 - **No product firmware.** Without it the card does not even charge. The [test program](../firmware/bringup/README.md) leaves charging off on purpose.
 - **Flash chip.** Zephyr's own driver has stored 15 minutes of sound and read it back, but only on a simulated chip written from the datasheet. That simulation is not part of this repository. Nobody has tried a real chip, or the software for wear and files on top of the driver.
-- **Board maker.** The layer stack is a request. No maker has confirmed or quoted it.
+- **Board maker.** The layer stack is one that JLCPCB offers, and its order form takes all the choices in the guide. But nobody there has looked at the files.
+- **Thin metal in the lid.** Over the record switch it is 0.22 mm. No metalworker has confirmed that it can be milled so thin.
 - **Motor and its driver.** The driver chip checks by itself whether a motor is connected. This motor has 80 to 150 Ω, and TI does not say whether the chip notices one like that. So the test program also lets the vibration sensor listen for it.
 - **Mode slider.** Its height and travel come from a shop listing.
 - **Phone magnets.** One of the card's dock magnets sits under the phone's magnet ring.

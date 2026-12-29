@@ -11,10 +11,17 @@ from typing import Dict
 LAYOUT_CHECKS_OFF_BY_DEFAULT = ("missing_courtyard", "track_not_centered_on_via", "tuning_profile_track_geometries", "footprint_filters_mismatch", "footprint_type_mismatch")
 SCHEMATIC_CHECKS_OFF_BY_DEFAULT = ("single_global_label", "four_way_junction", "simulation_model_issue", "footprint_filter")
 
-RF_W = 0.15                                                  # 50 ohm on 0.10 mm of prepreg with ground 0.25 mm either side (sim/rf/line_impedance.py)
+# The card's layers: JLCPCB's own six-layer stack for 0.8 mm boards, the one its calculator marks as "Standard".
+# From top to bottom: kind, thickness in mm, dielectric constant. Both read on 29 December 2026: the thicknesses in https://jlcpcb.com/pcb-impedance-calculator,
+# the constants (material Nan Ya NP-155F) in https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator
+STACK = "JLC06081H-2116"
+INSULATION = (("prepreg", 0.1164, 4.16), ("core", 0.13, 4.17), ("prepreg", 0.2028, 4.4), ("core", 0.13, 4.17), ("prepreg", 0.1164, 4.16))
+COPPER_OUTSIDE, COPPER_INSIDE = 0.035, 0.0152
+BOARD_T = 0.83                                               # finished thickness in mm. A delivered board may be 0.10 mm thinner or thicker
+RF_W, RF_GAP = 0.18, 0.25                                    # 50 ohm on this stack with ground RF_GAP either side (sim/rf/line_impedance.py)
 # Extra room around the 50 ohm line so the ground fill beside it does not pull the impedance down.
 NET_CLASSES: Dict[str, Dict[str, tuple]] = {
-    "main": {"RF line": ({"clearance": 0.25, "track_width": RF_W}, ["RF_50R"]), "Antenna feed": ({"clearance": 0.17, "track_width": RF_W}, ["ANT_FEED"])},
+    "main": {"RF line": ({"clearance": RF_GAP, "track_width": RF_W}, ["RF_50R"]), "Antenna feed": ({"clearance": 0.17, "track_width": RF_W}, ["ANT_FEED"])},
     "dock": {}}
 
 

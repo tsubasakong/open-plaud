@@ -14,10 +14,12 @@
       "ecad/parts_status.csv",
       "ecad/voxcard_main/voxcard_main_pnp.csv",
       "ecad/voxdock/voxdock_pnp.csv",
+      "ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.xlsx",
+      "ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.jpg",
       "docs/rev_d_fit_check.json",
       "scripts/check_rev_d.py"
     ],
-    "sha256": "50fc45ee911c7a93b8a035ee4f807fe9f5bd3e28ddc03e8a19747f2d70338044"
+    "sha256": "a4b53c9d8630d72975253b65cd55cd1637dd13980b3f346ac950eee07bccd7e0"
   },
   "checks": [
     {
@@ -168,6 +170,16 @@
     {
       "check": "Antenna line over solid ground",
       "source": "50 ohm +/- 10 % by the IPC-2141 formula on the board's own layer stack, one layer, unbroken ground right below",
+      "problems": []
+    },
+    {
+      "check": "Layer stack is one that the board maker offers",
+      "source": "JLCPCB JLC06081H-2116: https://jlcpcb.com/pcb-impedance-calculator and the table of materials in its user guide, read on 29 December 2026. 6 layers for 0.8 mm boards, comes out at 0.83 mm",
+      "problems": []
+    },
+    {
+      "check": "Board maker is told which line is the antenna line",
+      "source": "JLCPCB's order form, impedance control, read on 29 December 2026: signal and reference layer, kind, width and spacing, impedance and exact position, as JPG or Excel file among the Gerbers",
       "problems": []
     },
     {
@@ -613,13 +625,43 @@
       "caught": true
     },
     {
-      "fault": "antenna line 0.19 mm wide, about 43 ohm",
+      "fault": "antenna line 0.25 mm wide, about 40 ohm",
       "check": "Antenna line over solid ground",
       "caught": true
     },
     {
       "fault": "ground plane under the line removed",
       "check": "Antenna line over solid ground",
+      "caught": true
+    },
+    {
+      "fault": "the layer mix of the first Rev D, which JLCPCB does not offer",
+      "check": "Layer stack is one that the board maker offers",
+      "caught": true
+    },
+    {
+      "fault": "board drawn 0.80 mm thick, as in the first Rev D",
+      "check": "Layer stack is one that the board maker offers",
+      "caught": true
+    },
+    {
+      "fault": "factory files without the note, as in the first Rev D",
+      "check": "Board maker is told which line is the antenna line",
+      "caught": true
+    },
+    {
+      "fault": "a note that still says 0.15 mm",
+      "check": "Board maker is told which line is the antenna line",
+      "caught": true
+    },
+    {
+      "fault": "the line moved by 1 mm after the note was written",
+      "check": "Board maker is told which line is the antenna line",
+      "caught": true
+    },
+    {
+      "fault": "a supply track as wide as the antenna line",
+      "check": "Board maker is told which line is the antenna line",
       "caught": true
     },
     {

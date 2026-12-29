@@ -6,23 +6,26 @@
       "ecad/revd/rules.py",
       "sim/rf/line_impedance.py"
     ],
-    "sha256": "5481f9f81e69b2fe714cfdee86474141e86f7e1cab0d4f274136045ffab5384e"
+    "sha256": "dd95ae91588ca7d81a893c57a07edb9d175bb16a83e351b1d4a951b819edb7d9"
   },
   "line": {
-    "width": 0.15,
-    "height": 0.1,
+    "width": 0.18,
+    "height": 0.1164,
     "copper": 0.035,
-    "epsilon": 4.4,
+    "epsilon": 4.16,
     "gap": 0.25
   },
   "ohm": {
     "test: thin line in air, width twice its height; the Hammerstad-Jensen formula gives 89.0": 87.8,
-    "as drawn": 49.1,
-    "board material 4.0 instead of 4.4": 51.0,
-    "insulation 10 % thinner": 46.4,
-    "insulation 10 % thicker": 51.6,
-    "line etched 0.02 mm narrower": 52.4,
-    "line 0.02 mm wider": 46.3,
-    "Rev C's width, 0.19 mm": 43.7
+    "as drawn": 49.9,
+    "board material 10 % lower": 52.1,
+    "board material 10 % higher": 48.1,
+    "insulation 10 % thinner": 47.2,
+    "insulation 10 % thicker": 52.4,
+    "line etched 0.02 mm narrower": 52.7,
+    "line 0.02 mm wider": 47.4,
+    "insulation 10 % thinner and line 0.02 mm wider": 44.7,
+    "insulation 10 % thicker and line 0.02 mm narrower": 55.3,
+    "Rev C, 0.19 mm wide on its own 0.10 mm of insulation": 43.7
   }
 }

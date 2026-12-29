@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "voxcard_main.kicad_sch")
-		(date "2026-12-28T22:36:56")
+		(date "2026-12-29T17:34:57")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -12,7 +12,7 @@
 				(title "VoxCard main board")
 				(company "VoxCard open hardware")
 				(rev "D")
-				(date "2026-12-28")
+				(date "2026-12-29")
 				(source "voxcard_main.kicad_sch")
 				(comment
 					(number "1")

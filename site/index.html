@@ -363,8 +363,8 @@
   <!-- KEY NUMBERS, filled from the result files -->
   <div class="kpis">
     <div class="kpi"><div class="val warn">0</div><div class="lbl">cards built so far</div></div>
-    <div class="kpi"><div class="val ok" data-fact="checks">40 of 40</div><div class="lbl">design checks pass</div></div>
-    <div class="kpi"><div class="val ok" data-fact="planted">101 of 101</div><div class="lbl">planted mistakes caught by the checks</div></div>
+    <div class="kpi"><div class="val ok" data-fact="checks">42 of 42</div><div class="lbl">design checks pass</div></div>
+    <div class="kpi"><div class="val ok" data-fact="planted">109 of 109</div><div class="lbl">planted mistakes caught by the checks</div></div>
     <div class="kpi"><div class="val cyan" data-fact="radio">35 %</div><div class="lbl">of the radio power leaves the card (<span data-fact="radio_maker">72 %</span> on the antenna maker's board), simulated</div></div>
     <div class="kpi"><div class="val cyan">+<span data-fact="heat">12 °C</span></div><div class="lbl">at the warmest spot of the metal case while charging, simulated</div></div>
     <div class="kpi"><div class="val cyan" data-fact="bend">122 N</div><div class="lbl">bending force it springs back from, simulated</div></div>
@@ -427,7 +427,7 @@
           <tr><td><strong>Flash memory</strong></td><td class="was">On a controller that cannot run it</td><td class="now">On ordinary SPI, up to 32 MHz</td></tr>
           <tr><td><strong>Bluetooth</strong></td><td class="was">Metal case around the antenna. Less than 1 % of the radio power would get out</td><td class="now">A plastic corner. <span data-fact="radio">35 %</span> gets out, in simulation</td></tr>
           <tr><td><strong>Battery</strong></td><td class="was">Listed as 400 mAh and 33 hours</td><td class="now">About 210 mAh, which is what a 2 mm cell this size holds. 15 to 37 hours, not measured</td></tr>
-          <tr><td><strong>Checks</strong></td><td class="was">Could not fail. The schematic was generated from the board it was compared with</td><td class="now">Compared with the makers' datasheets, and tested with planted mistakes: <span data-fact="planted">101 of 101</span> caught</td></tr>
+          <tr><td><strong>Checks</strong></td><td class="was">Could not fail. The schematic was generated from the board it was compared with</td><td class="now">Compared with the makers' datasheets, and tested with planted mistakes: <span data-fact="planted">109 of 109</span> caught</td></tr>
           <tr><td><strong>Firmware</strong></td><td class="was">None</td><td class="now">Still none for the product. There is a plan with every pin, and a test program for the first boards that has never run on one</td></tr>
         </tbody>
       </table>
@@ -489,7 +489,7 @@
         <h3>The steps</h3>
         <ol class="step-list">
           <li><strong>Try the vibration sensor on a phone</strong> with the <a href="https://github.com/tsubasakong/open-plaud/blob/main/trial/README.md" target="_blank" rel="noopener">test kit</a>. If the caller cannot be understood, the board has to change again.</li>
-          <li><strong>Order the boards.</strong> The card's board has 6 layers. Ask the maker to confirm the layer stack before you pay.</li>
+          <li><strong>Order the boards.</strong> The card's board has 6 layers, in a standard stack of the maker JLCPCB. The guide says what to choose on the order form.</li>
           <li><strong>Print the case</strong> in resin or nylon, and buy the battery, magnets, foam and screws.</li>
           <li><strong>Test each board on the bench</strong> before it goes into a case.</li>
           <li><strong>Put the card together.</strong> Battery last, then the lid with six screws and no glue.</li>
@@ -870,7 +870,7 @@
   // =========================================================================
   const GALLERIES = {
     boards: [
-      { img: "assets/voxcard_main_pcb_3d.png", title: "Card, top side", desc: "37 × 48 × 0.80 mm with 6 layers. All parts are on this side. The antenna sits at the top edge, away from everything else." },
+      { img: "assets/voxcard_main_pcb_3d.png", title: "Card, top side", desc: "37 × 48 × 0.83 mm with 6 layers. All parts are on this side. The antenna sits at the top edge, away from everything else." },
       { img: "assets/voxcard_main_pcb_bottom_3d.png", title: "Card, underside", desc: "Four gold contacts for the dock's pins, and six test pads for checking the voltages on the bench." },
       { img: "assets/voxdock_pcb_3d.png", title: "Dock", desc: "41 × 17.5 × 1.6 mm with 2 layers. A current limiter protects the pins if keys or coins bridge them." },
       { img: "assets/voxcard_main_sch.svg", title: "Schematic of the card", desc: "Drawn from one list of connections. Every pin has its real type, so KiCad's electrical check can find mistakes." }

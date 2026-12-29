@@ -60,7 +60,7 @@ def card(case: bool, metal_corner: bool):
     y = [-c.CARD_WID / 2]
     for to, step in ((-c.IN_Y, 1.8), (by0, 1.2), (c.RF_Y - c.LAP, 2.6), (c.RF_Y, 1.0), (y0, 1.0), (ant.y, 0.96), (by1, 0.6), (c.IN_Y, 0.6), (c.CARD_WID / 2, 0.9)):
         y += edge_x(y[-1], to, step)
-    z = [0, 0.25, 0.5, 0.7, 0.97, 1.23, 1.5, 1.7, 2.1, 2.5, 2.9, 3.15, 3.4]
+    z = [0, 0.25, c.FLOOR, *np.linspace(c.PCB_Z0, c.PCB_Z1, 4), c.PCB_Z1 + 0.2, 2.1, 2.5, c.TRAY_TOP, 3.15, c.CARD_THK]
     s = Sim(axis(x), axis(y), axis(z, 80))
     m = g.paint(*s.mm, metal_corner=metal_corner)
     if not case:

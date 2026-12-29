@@ -19,7 +19,7 @@ simulations and checks here were all made by one.
 | Part | State |
 |---|---|
 | Schematics and circuit boards | Done. All checks pass, none are switched off |
-| Factory files, parts lists | Done. The board maker still has to confirm the card's layer stack |
+| Factory files, parts lists | Done. The card uses a standard layer stack of the maker JLCPCB, but no board maker has looked at the files yet |
 | Case and dock | Done, ready for a first 3D print |
 | Heat, strength, antenna, supplies | Simulated |
 | Built and measured | **No** |
@@ -52,7 +52,7 @@ had the type "passive", which KiCad never objects to, and the schematic was gene
 Rev D fixes [all of that](docs/REV_D_CHANGES.md) and changes how the design is checked:
 
 - Facts from the makers' datasheets are kept apart from the design and compared with the finished files.
-- Every check is tested with a planted fault: 101 in all, and all are caught.
+- Every check is tested with a planted fault: 109 in all, and all are caught.
 - Every order code is on [a list](ecad/parts_status.csv) with what a shop and the maker say about it, and the day somebody looked. A part that is discontinued, or that its maker advises against, stops the design from passing. That rule is new: the first Rev D still had microphones that were no longer made.
 - The case is built from the board file, so holes and heights cannot drift apart.
 - Every saved result carries a checksum of the files it came from. The release script refuses old results, and packs nothing unless [the gate](docs/rev_d_quality_gate.json) says `"passed": true`.

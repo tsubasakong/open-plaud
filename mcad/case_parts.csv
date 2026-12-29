@@ -6,13 +6,13 @@ Card,Vibration motor,1,"8 mm coin, at most 2.3 mm thick with its tape, in 2.40 m
 Card,Dock magnets,2,"5 x 2 mm disc, N52, magnetised through the thickness",The one nearer the middle of the card: north towards the back. The one nearer the record button: south towards the back
 Card,Phone ring,1,"C-shaped, 46 mm inside, 52 mm outside, 0.2 mm thick, 28 degree opening","430 stainless steel, laser cut or etched, with 0.05 mm adhesive"
 Card,Battery foam,1,"35.5 x 36 mm, fills 0.30 mm","Very soft open foam that crushes to a third, so the battery can swell"
-Card,Microphone gaskets,2,"2.4 mm outside, 1.2 mm hole, fills 0.30 to 0.50 mm","Soft closed-cell or microcellular foam, 0.8 mm thick, with adhesive on one side. Thinner foam does not seal over a thin microphone. The hole must sit on the sound port, not on the middle of the microphone"
-Card,Thermal pad,1,"4.8 x 4.8 mm, fills 0.50 mm","Soft gap filler, 3 W/mK or better, bought about 0.2 mm thicker than the gap"
-Card,Contact support pad,1,"10 x 3 mm, fills 1.40 mm","Silicone, 45 Shore A. Stops the dock's pins from bowing the board"
+Card,Microphone gaskets,2,"2.4 mm outside, 1.2 mm hole, fills 0.27 to 0.47 mm","Soft closed-cell or microcellular foam, 0.8 mm thick, with adhesive on one side. Thinner foam does not seal over a thin microphone. The hole must sit on the sound port, not on the middle of the microphone"
+Card,Thermal pad,1,"4.8 x 4.8 mm, fills 0.47 mm","Soft gap filler, 3 W/mK or better, bought about 0.2 mm thicker than the gap"
+Card,Contact support pad,1,"10 x 3 mm, fills 1.37 mm","Silicone, 45 Shore A. Stops the dock's pins from bowing the board"
 Card,Insulating film,1,"33 x 44 mm, 0.05 mm, cut out around pillars, magnets, contacts and the sensor shim","Polyimide with adhesive, on the tray floor under the board. The board's test pads are bare gold"
 Card,Sensor shim,1,"3.5 x 2.7 mm, fills 0.20 mm together with the glue","Glass-epoxy (FR-4), 0.15 mm, glued on both sides with epoxy, straight onto the tray and right under the vibration sensor. Must be stiff, because it carries the phone's vibration, and must not conduct, because it touches the board's tracks"
 Card,Sensor vent seal,1,"2 mm dot, at most 0.07 mm thick with its adhesive","Polyester (Mylar) tape, as the sensor's maker recommends, over the vent hole in the lid of U6. Only after soldering: heat with the hole closed can damage the sensor"
-Card,Board washers,4,"3.5 mm outside, 2.6 mm inside, fills 0.25 mm","Silicone, 0.3 mm sheet"
+Card,Board washers,4,"3.5 mm outside, 2.6 mm inside, fills 0.25 mm, up to 0.35 mm if the board is thinner than ordered","Silicone. Measure the finished board first. 0.83 mm or more: cut them from 0.3 mm sheet. Less: from 0.4 mm sheet, or the board sits loose. Have both at hand"
 Card,Light pipe,1,1.55 mm rod with a 2.4 mm foot,Clear acrylic or polycarbonate. A drop of clear UV resin in the hole does for prototypes
 Card,"Glue, tape and wire",1,small amounts,"Two-part epoxy for bezel, magnets and sensor shim. Double-sided tape, 0.05 mm, for the battery. Thin insulated wire (AWG 32), 0.1 m each in red and blue, and shrink sleeves for the motor. A 10 k resistor for the first test"
 Card,Screws,6,"M1.2 x 2, head 2.35 x 0.35 mm",Ultra-thin flat head

@@ -17,12 +17,14 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import html
 import json
 import math
 import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -177,6 +179,10 @@ class Layout:
         stack = {str(l[1]): l for l in sexp.kids(sexp.kid(sexp.kid(tree, "setup"), "stackup"), "layer")}
         self.copper_t, self.first_gap = float(sexp.kid(stack["F.Cu"], "thickness")[1]), float(sexp.kid(stack["dielectric 1"], "thickness")[1])
         self.epsilon = float(sexp.kid(stack["dielectric 1"], "epsilon_r")[1])
+        # From top to bottom, copper and insulation in turn: thickness, and what the insulation does to a signal.
+        self.stack = [(float(sexp.kid(l, "thickness")[1]), float(sexp.kid(l, "epsilon_r")[1]) if sexp.kid(l, "epsilon_r") else 0.0)
+                      for l in stack.values() if str(sexp.kid(l, "type")[1]) in ("copper", "core", "prepreg")]
+        self.thickness = float(sexp.kid(sexp.kid(tree, "general"), "thickness")[1])
         self.fills: List[Tuple[str, str, List[Point]]] = []
         for z in sexp.kids(tree, "zone"):
             n = sexp.kid(z, "net")
@@ -229,7 +235,18 @@ def to_buy(sheet: Path) -> Dict[str, str]:
     return out
 
 
+def spreadsheet(path: Path) -> Dict[str, str]:
+    """The rows of a small .xlsx file that have two cells: what stands on the left, and beside it."""
+    if not path.exists():
+        return {}
+    with zipfile.ZipFile(path) as z:
+        text = z.read("xl/worksheets/sheet1.xml").decode("utf-8")
+    rows = [[html.unescape(re.sub(r"<[^>]+>", "", cell)) for cell in re.findall(r"<c .*?</c>", row, re.S)] for row in re.findall(r"<row .*?</row>", text, re.S)]
+    return {r[0]: r[1] for r in rows if len(r) == 2}
+
+
 STATUS = "ecad/parts_status.csv"
+NOTE = ("ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.xlsx", "ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.jpg")
 
 
 class Design:
@@ -243,6 +260,7 @@ class Design:
         self.status = {r["MPN"]: r for r in csv.DictReader((ROOT / STATUS).open(encoding="utf-8"))}
         self.pnp = list(csv.DictReader((m / "voxcard_main_pnp.csv").open(encoding="utf-8")))
         self.dock_pnp = list(csv.DictReader((d / "voxdock_pnp.csv").open(encoding="utf-8")))
+        self.note, self.note_picture = spreadsheet(ROOT / NOTE[0]), (ROOT / NOTE[1]).exists()
 
 
 # =================================================================================================
@@ -713,6 +731,38 @@ def _(d):
     return sorted(set(bad))[:4]
 
 
+# JLCPCB's stack JLC06081H-2116 from top to bottom: thickness in mm, dielectric constant. Typed in from its calculator and user guide, not from rules.py.
+STANDARD_STACK = [(0.035, 0.0), (0.1164, 4.16), (0.0152, 0.0), (0.13, 4.17), (0.0152, 0.0), (0.2028, 4.4), (0.0152, 0.0), (0.13, 4.17), (0.0152, 0.0), (0.1164, 4.16), (0.035, 0.0)]
+
+
+@check("Layer stack is one that the board maker offers", "JLCPCB JLC06081H-2116: https://jlcpcb.com/pcb-impedance-calculator and the table of materials in its user guide, read on 29 December 2026. 6 layers for 0.8 mm boards, comes out at 0.83 mm")
+def _(d):
+    b = d.pcb
+    return expect((len(b.stack) == len(STANDARD_STACK), f"{len(b.stack)} layers of copper and insulation instead of {len(STANDARD_STACK)}"),
+                  (b.thickness == 0.83, f"the board is drawn {b.thickness} mm thick, but the standard stack comes out at 0.83 mm")) \
+        + [f"layer {i} from the top: {have} instead of {want} (mm, dielectric constant)" for i, (have, want) in enumerate(zip(b.stack, STANDARD_STACK), 1) if have != want]
+
+
+@check("Board maker is told which line is the antenna line", "JLCPCB's order form, impedance control, read on 29 December 2026: signal and reference layer, kind, width and spacing, impedance and exact position, as JPG or Excel file among the Gerbers")
+def _(d):
+    n, b, note = d.card, d.pcb, d.note
+    if not note or not d.note_picture:
+        return ["the note for the board maker is missing from the factory files"]
+    net = n.of("L6", "2")
+    line = [t for t in b.tracks if t.net == net]
+    width, spots = {t.width for t in line}, {(round(x, 3), round(-y, 3)) for t in line for x, y in (t.a, t.b)}
+    told = {(float(x), float(y)) for x, y in re.findall(r"X (-?[\d.]+) Y (-?[\d.]+)", note.get("Position, mm", ""))}
+    beside = min(segment_gap(t, Track("GND", "F.Cu", 0.0, p, q)) for name, layer, poly in b.fills if (name, layer) == ("GND", "F.Cu") for p, q in zip(poly, poly[1:] + poly[:1]) for t in line)
+    alike = {t.net for t in b.tracks if t.layer == "F.Cu" and t.width in width} - {n.of("U1", "L31"), n.of("L6", "1"), net, n.of("ANT1", "1")}
+    says = lambda row, *words: all(w in note.get(row, "") for w in words)
+    return expect((says("Signal layer", "L1", "F_Cu") and {t.layer for t in line} == {"F.Cu"}, "the note names the wrong layer"), (says("Reference layer", "L2", "In1_Cu"), "the note names the wrong ground layer"),
+                  (says("Impedance type", "Coplanar", "single-ended"), "the note does not say what kind of line it is"), (says("Impedance, ohm", "50") and says("Tolerance", "10 %"), "the note asks for another impedance"),
+                  ({float(note.get("Trace width, mm", 0))} == width, f"the note says {note.get('Trace width, mm')} mm, the line is {sorted(width)} mm wide"),
+                  (abs(float(note.get("Gap to ground beside it, mm", 0)) - beside) < 0.01, f"the note gives another gap than the {beside:.3f} mm on the board"),
+                  (told == spots, "the note gives another position than the board"), (note.get("Net name") == net, "the note gives another net name"), (says("Layer stack", "JLC06081H-2116"), "the note names another layer stack"),
+                  (not alike, f"{sorted(alike)} have the same width as the antenna line, so the maker could adjust the wrong track"))
+
+
 @check("Nothing but the antenna in its clearance", "Johanson 2450AT18D0100 rev 5.0: 4 x 6 mm free of copper on every layer, ground on both sides")
 def _(d):
     n, b, bad = d.card, d.pcb, []
@@ -922,8 +972,16 @@ FAULTS: List[Tuple[str, str, Callable[[Design], None]]] = [
      lambda d: d.pcb.tracks.append(next(t._replace(net="XC1", a=(t.a[0] + 0.35, t.a[1]), b=(t.a[0] + 0.35, t.a[1] + 0.1)) for t in d.pcb.tracks if t.net == "RF_50R"))),
     ("Fast lines change layer beside a ground via", "no ground vias near the flash clock",
      lambda d: d.pcb.vias.__setitem__(slice(None), [v for v in d.pcb.vias if v[0] != "GND" or all(math.dist(v[1:3], q[1:3]) > 1.5 for q in d.pcb.vias if q[0] == "NAND_SCK")])),
-    ("Antenna line over solid ground", "antenna line 0.19 mm wide, about 43 ohm", lambda d: d.pcb.tracks.__setitem__(slice(None), [t._replace(width=0.19) if t.net == "RF_50R" else t for t in d.pcb.tracks])),
+    ("Antenna line over solid ground", "antenna line 0.25 mm wide, about 40 ohm", lambda d: d.pcb.tracks.__setitem__(slice(None), [t._replace(width=0.25) if t.net == "RF_50R" else t for t in d.pcb.tracks])),
     ("Antenna line over solid ground", "ground plane under the line removed", lambda d: d.pcb.fills.__setitem__(slice(None), [f for f in d.pcb.fills if f[1] != "In1.Cu"])),
+    ("Layer stack is one that the board maker offers", "the layer mix of the first Rev D, which JLCPCB does not offer",
+     lambda d: d.pcb.stack.__setitem__(slice(None), [(0.035, 0.0), (0.1, 4.4), (0.0175, 0.0), (0.14, 4.4), (0.0175, 0.0), (0.14, 4.4), (0.0175, 0.0), (0.14, 4.4), (0.0175, 0.0), (0.1, 4.4), (0.035, 0.0)])),
+    ("Layer stack is one that the board maker offers", "board drawn 0.80 mm thick, as in the first Rev D", lambda d: setattr(d.pcb, "thickness", 0.80)),
+    ("Board maker is told which line is the antenna line", "factory files without the note, as in the first Rev D", lambda d: d.note.clear()),
+    ("Board maker is told which line is the antenna line", "a note that still says 0.15 mm", lambda d: d.note.update({"Trace width, mm": "0.15"})),
+    ("Board maker is told which line is the antenna line", "the line moved by 1 mm after the note was written",
+     lambda d: d.pcb.tracks.__setitem__(slice(None), [t._replace(a=(t.a[0] + 1, t.a[1]), b=(t.b[0] + 1, t.b[1])) if t.net == "RF_50R" else t for t in d.pcb.tracks])),
+    ("Board maker is told which line is the antenna line", "a supply track as wide as the antenna line", lambda d: d.pcb.tracks.append(Track("DECR", "F.Cu", 0.18, (24.21, 7.6), (24.21, 5.1)))),
     ("Nothing but the antenna in its clearance", "a track through the clearance", lambda d: d.pcb.tracks.append(Track("GND", "In3.Cu", 0.2, (29.0, 3.0), (34.0, 3.0)))),
     ("Nothing but the antenna in its clearance", "ground track running on past the antenna's pad", lambda d: d.pcb.tracks.append(Track("GND", "F.Cu", 0.5, (33.4, 1.85), (32.2, 1.85)))),
     ("Nothing but the antenna in its clearance", "ground poured under the antenna", lambda d: d.pcb.fills.append(("GND", "B.Cu", [(30.0, 1.0), (33.0, 1.0), (33.0, 5.0), (30.0, 5.0)]))),
@@ -994,7 +1052,7 @@ def _files_match(folder: Path, stem: str, tmp: Path) -> List[str]:
     def body(p: Path) -> str:
         skip = ("(source ", "(date ") if p.suffix == ".net" else (";", "G04 Created by")
         return "\n".join(l for l in p.read_text(encoding="utf-8").splitlines() if "CreationDate" not in l and not l.strip().startswith(skip))
-    names = {p.name for p in kept.iterdir() if p.suffix != ".gbrjob"}
+    names = {p.name for p in kept.iterdir() if p.suffix != ".gbrjob"} - {Path(n).name for n in NOTE if n.startswith(f"ecad/{stem}/")}      # the note has its own check
     fresh = {p.name for p in tmp.iterdir() if p.suffix != ".gbrjob"}
     return [f"{stem}: {n} is missing or extra" for n in sorted(names ^ fresh)] + [f"{stem}: {n} is out of date" for n in sorted(names & fresh) if body(kept / n) != body(tmp / n)] + _netlist_matches(folder, stem, exports, tmp, body)
 
@@ -1064,7 +1122,7 @@ def only_a_shop_says_so() -> str:
 
 
 GATE_FILES = ("ecad/voxcard_main/voxcard_main.kicad_pcb", "ecad/voxdock/voxdock.kicad_pcb", "ecad/voxcard_main/voxcard_main.kicad_sch", "ecad/voxdock/voxdock.kicad_sch", "ecad/voxcard_main/exports/voxcard_main.net",
-              "ecad/voxdock/exports/voxdock.net", "ecad/voxcard_main/voxcard_main_bom.csv", "ecad/voxdock/voxdock_bom.csv", STATUS, "ecad/voxcard_main/voxcard_main_pnp.csv", "ecad/voxdock/voxdock_pnp.csv", "docs/rev_d_fit_check.json", "scripts/check_rev_d.py")
+              "ecad/voxdock/exports/voxdock.net", "ecad/voxcard_main/voxcard_main_bom.csv", "ecad/voxdock/voxdock_bom.csv", STATUS, "ecad/voxcard_main/voxcard_main_pnp.csv", "ecad/voxdock/voxdock_pnp.csv", *NOTE, "docs/rev_d_fit_check.json", "scripts/check_rev_d.py")
 
 
 def case_result() -> List[dict]:

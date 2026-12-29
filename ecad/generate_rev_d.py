@@ -5,7 +5,8 @@
     python3 ecad/generate_rev_d.py --only main     one board (main or dock)
 
 Needs KiCad 10 and uv. Steps: revd/circuits.py -> schematic -> ERC -> netlist -> layout -> auto-route -> DRC
-(with schematic parity) -> Gerbers, drill, BOM, placement, STEP. Stops at the first step that fails.
+(with schematic parity) -> Gerbers, drill, note on the antenna line for the board maker, BOM, placement, STEP. Stops at the
+first step that fails.
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 KICAD_PYTHON = os.environ.get("KICAD_PYTHON", "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3")
-REV, DATE = "D", "2026-12-28"
+REV, DATES = "D", {"main": "2026-12-29", "dock": "2026-12-28"}
 BOARDS = {"main": ("voxcard_main", "VoxCard", "A1"), "dock": ("voxdock", "VoxDock", "A3")}
 
 
@@ -46,7 +47,7 @@ def schematic(which: str) -> None:
     footprints.write_pretty(d / f"{nick}.pretty", not main)
     for kind, tag, uri in (("sym", "sym_lib_table", f"{nick}.kicad_sym"), ("fp", "fp_lib_table", f"{nick}.pretty")):
         (d / f"{kind}-lib-table").write_text(f'({tag}\n  (version 7)\n  (lib (name "{nick}") (type "KiCad") (uri "${{KIPRJMOD}}/{uri}") (options "") (descr "Rev {REV} library"))\n)\n', encoding="utf-8")
-    sch.write(circuits.main() if main else circuits.dock(), parts.MAIN if main else parts.DOCK, nick, lib, d / f"{stem}.kicad_sch", REV, DATE, paper)
+    sch.write(circuits.main() if main else circuits.dock(), parts.MAIN if main else parts.DOCK, nick, lib, d / f"{stem}.kicad_sch", REV, DATES[which], paper)
     rules.write_project(d / f"{stem}.kicad_pro", which)
     report = d / "exports" / f"{stem}_erc.json"
     cli("sch", "erc", "--severity-all", "--format", "json", "-o", str(report), str(d / f"{stem}.kicad_sch"))
@@ -124,6 +125,9 @@ def fabrication(which: str, renders: bool = True) -> None:
         for j in jobs:
             if j[1] == "render":
                 job(j)
+    if which == "main":
+        from revd import maker_note
+        maker_note.write(Path(pcb), x / "gerbers")
     # Assembler's placement file and the bill of materials.
     rows = list(csv.DictReader((x / "pos.csv").open(encoding="utf-8")))
     (x / "pos.csv").unlink()

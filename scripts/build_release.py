@@ -77,7 +77,7 @@ CARD = [
     Look(r"Battery_Foam", "Battery foam", "Very soft open foam", "0.3 mm of room for the battery to swell.", 14),
     Look(r"LiPo_Battery", "Battery", "Lithium-polymer, about 210 mAh", "2 mm thin, with its own protection circuit and temperature sensor. A custom cell.", 8),
     Look(r"Vibration_Motor", "Vibration motor", "Vybronics VCLP0820B004L", "A short pulse says that recording has started.", 8),
-    Look(r"Main_PCB_6L_FR4", "Circuit board", "6 layers, 37 x 48 x 0.80 mm", "All parts are on this side. The dock contacts are underneath.", 12),
+    Look(r"Main_PCB_6L_FR4", "Circuit board", "6 layers, 37 x 48 x 0.83 mm", "All parts are on this side. The dock contacts are underneath.", 12),
     Look(r"U1_nRF5340", "Processor and Bluetooth", "Nordic nRF5340", "Runs from 1.8 V.", 12),
     Look(r"U2_nPM1300", "Power and charging", "Nordic nPM1300", "Charges the battery, makes 1.8 V and 3.0 V, reads the record button.", 12),
     Look(r"U3_GD5F8GM8", "Flash memory", "GigaDevice GD5F8GM8REYIG", "1 GB, room for about 128 hours of recordings.", 12),

@@ -92,9 +92,11 @@ def main() -> None:
     h, t, e = b.first_gap, b.copper_t, b.epsilon
     rules = json.loads((ROOT / "ecad/voxcard_main/voxcard_main.kicad_pro").read_text(encoding="utf-8"))
     gap = next(k["clearance"] for k in rules["net_settings"]["classes"] if k["name"] == "RF line")
-    jobs: List[Tuple[str, tuple]] = [("test: thin line in air, width twice its height; the Hammerstad-Jensen formula gives 89.0", (0.4, 0.2, 0.001, 1.0, None)), ("as drawn", (w, h, t, e, gap)), ("board material 4.0 instead of %.1f" % e, (w, h, t, 4.0, gap)),
+    jobs: List[Tuple[str, tuple]] = [("test: thin line in air, width twice its height; the Hammerstad-Jensen formula gives 89.0", (0.4, 0.2, 0.001, 1.0, None)), ("as drawn", (w, h, t, e, gap)), ("board material 10 % lower", (w, h, t, 0.9 * e, gap)), ("board material 10 % higher", (w, h, t, 1.1 * e, gap)),
                                      ("insulation 10 % thinner", (w, 0.9 * h, t, e, gap)), ("insulation 10 % thicker", (w, 1.1 * h, t, e, gap)), ("line etched 0.02 mm narrower", (w - 0.02, h, t, e, gap)),
-                                     ("line 0.02 mm wider", (w + 0.02, h, t, e, gap)), ("Rev C's width, 0.19 mm", (0.19, h, t, e, gap))]
+                                     ("line 0.02 mm wider", (w + 0.02, h, t, e, gap)),
+                                     ("insulation 10 % thinner and line 0.02 mm wider", (w + 0.02, 0.9 * h, t, e, gap)), ("insulation 10 % thicker and line 0.02 mm narrower", (w - 0.02, 1.1 * h, t, e, gap)),
+                                     ("Rev C, 0.19 mm wide on its own 0.10 mm of insulation", (0.19, 0.10, 0.035, 4.4, 0.25))]
     with ProcessPoolExecutor(3) as pool:
         z = list(pool.map(impedance, *zip(*[j[1] for j in jobs])))
     print(f"line {w} mm wide, {h} mm above ground, copper {t} mm, material {e}, ground {gap} mm either side")

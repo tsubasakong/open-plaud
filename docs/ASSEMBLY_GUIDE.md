@@ -21,16 +21,22 @@ Send everything in the `gerbers` folder of each board as one zip:
 |---|---|---|
 | Size | 37 × 48 mm | 41 × 17.5 mm |
 | Layers | 6 | 2 |
-| Thickness | 0.80 mm | 1.60 mm |
-| Layer stack | as in [ARCHITECTURE.md](ARCHITECTURE.md#the-cards-circuit-board) | standard |
-| Copper | 35 µm outside, 17.5 µm inside | 35 µm |
+| Thickness | choose 0.8 mm. With this layer stack it comes out at 0.83 mm | 1.60 mm |
+| Layer stack | `JLC06081H-2116` of the maker JLCPCB ([layer by layer](ARCHITECTURE.md#the-cards-circuit-board)) | standard |
+| Material | Nan Ya NP-155F, which JLCPCB's impedance calculator [assumes](https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator) | standard FR-4 |
+| Copper | 35 µm (1 oz) outside, 15 µm (0.5 oz) inside | 35 µm (1 oz) |
 | Surface | ENIG gold. Hard gold on the four dock contacts for cards that will be docked daily | ENIG gold |
-| Vias | 0.30 mm with 0.15 mm hole, filled and plated over | standard |
+| Vias | 0.30 mm with 0.15 mm hole, filled and plated over ("Epoxy Filled & Capped") | standard |
 | Smallest track and gap | 0.09 mm | 0.15 mm |
-| Impedance | 50 Ω ± 10 % for the 0.15 mm antenna line on the top layer, over the ground on inner layer 1 | none |
+| Impedance | control to ± 10 %, for the antenna line only: 50 Ω, 0.18 mm wide, on the top layer over the ground on inner layer 1 | none |
 
-Ask the maker to confirm the card's layer stack **before** paying. If they use other insulation thicknesses, the
-antenna line needs another width: change `RF_W` in [rules.py](../ecad/revd/rules.py) and generate the board again.
+The card's column uses the names on JLCPCB's [order form](https://cart.jlcpcb.com/quote) of 29 December 2026. The only thing
+missing there is hard gold on single contacts, so ask for it if you want it. **Nobody at JLCPCB has looked at the files yet.**
+So have the production file sent to you, and look at it before you approve it.
+
+- **Antenna line.** It needs 50 Ω, and the maker adjusts its width for that. A [picture](../ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.jpg) and a [spreadsheet](../ecad/voxcard_main/exports/gerbers/voxcard_main_impedance.xlsx) in the card's `gerbers` folder say which line it is. Leave both in the zip. In the production file no other track may have changed. Switch on "Impedance Test Report" as well: the maker then sends what it measured.
+- **Break-off strips.** JLCPCB's standard assembly needs boards of at least 70 × 70 mm and [adds strips to smaller ones](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq). For the card, write this under "PCB Remark": "No V-cut. Use small perforated tabs (mouse bites), only on the left edge and on the lower third of the right edge, seen from the parts side with the antenna at the top right. Keep their holes outside the board outline." The reason: a V-shaped groove needs [0.4 mm without copper](https://jlcpcb.com/blog/v-cut-panelization-standards) beside it, and the card's copper begins 0.25 mm from the edge. The antenna and the vibration sensor sit at the top edge, and the switches on the right one. File the stumps flat, or the board will not go into the case.
+- **Another maker.** The width of the antenna line depends on the insulation below it. If the layers are not the same, enter them in [rules.py](../ecad/revd/rules.py) and in [check_rev_d.py](../scripts/check_rev_d.py), find the width `RF_W` with [line_impedance.py](../sim/rf/line_impedance.py), and generate the board again.
 
 For assembly, send the parts list and the placement file: card
 ([parts](../ecad/voxcard_main/voxcard_main_bom.csv), [placement](../ecad/voxcard_main/voxcard_main_pnp.csv)), dock
@@ -55,7 +61,7 @@ For assembly, send the parts list and the placement file: card
 - Print the seven `print_*.stl` files in [mcad/exports](../mcad/exports) in resin or MJF nylon, in layers of 0.05 mm or finer. The tray and lid come out in one piece here; in metal they need the glued plastic corner.
 - Everything else, from the battery to the rubber feet, is in [case_parts.csv](../mcad/case_parts.csv) with sizes.
 - The battery is a custom order. For the first cards, a stock 2.0 × 30 × 40 mm cell of about 180 mAh should do. Nobody has tried one. It needs its own protection circuit, and with that it may be at most 42 mm long and 2.0 mm thick. Glue a separate 10 kΩ thermistor (B 3380) to its edge. One wire of it goes to the pad `T`, the other to `B−`.
-- Measure the boards when they arrive. They should be 0.75 to 0.90 mm thick. At 0.90 mm the tallest parts just touch the lid, and below 0.75 mm the washers no longer hold the board.
+- **Measure how thick the card's boards are when they arrive.** JLCPCB may deliver 0.73 to 0.93 mm, and in the 3D model all of that fits. At 0.93 mm the record switch just touches the lid. The thickness decides what you cut the four washers from: 0.3 mm silicone sheet for a board of 0.83 mm or more, **0.4 mm sheet for a thinner one.** With the wrong sheet a thin board sits loose.
 - Measure the printed tray. From floor to rim it has to be 2.40 mm deep, because the motor needs up to 2.3 mm.
 
 ## 3. Test each board before it goes into a case
@@ -89,7 +95,7 @@ For assembly, send the parts list and the placement file: card
 3. **Under the board.** Lay in the insulating film. It has a hole where the vibration sensor (`U6`) will sit. Glue the sensor shim into that hole, straight onto the tray, with a thin layer of epoxy. Put another thin layer on top just before the board goes in. Soft glue or tape would swallow the phone's vibration. After this the board stays in the tray for good, so finish every measurement on its underside first.
 4. **Board.** Set it over the four pillars, parts facing up. Hold it down beside the pillars, for example with small clamps, until the epoxy is hard. Do not press on the sensor. Drop the button and slider into their slots from above.
 5. **Battery.** Fix it with thin double-sided tape and lay the foam on top. Lead the wires through the opening in the rib. Solder the motor first, red to `M+` and blue to `M−`, then the battery: `B−`, `T`, and `B+` last. Keep the bare ends covered until then. Run the test program once more before the lid goes on: test 5 must end with `[PASS]`, and you must feel the motor buzz.
-6. **On the board.** Put on the four washers, the thermal pad on the power chip (`U2`), the silicone pad behind the contacts, and a gasket on each microphone. **The gasket's hole goes over the sound port, which is 0.97 mm off the middle.** Nothing may be pushed into the port.
+6. **On the board.** Put on the four washers, cut from the sheet that fits the board's thickness (section 2), the thermal pad on the power chip (`U2`), the silicone pad behind the contacts, and a gasket on each microphone. **The gasket's hole goes over the sound port, which is 0.97 mm off the middle.** Nothing may be pushed into the port.
 7. **Lid.** Put in the light pipe, or a drop of clear UV resin. Hook in the antenna corner first, then lay the lid down. The washers, the pads and the foam are a little thicker than their gaps, so it stands up by a few tenths of a millimetre at first. Press along its rim until it lies flat. By a rough calculation that takes the weight of 2 to 5 kg. Then tighten the six M1.2 screws by hand, crosswise.
 
 If the lid rocks, or needs clearly more than that, stop and find out what is in the way. Do not pull it down with the

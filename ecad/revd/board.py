@@ -65,12 +65,12 @@ def seed_text(six_layer: bool, thickness: float) -> str:
               '(36 "B.SilkS" user "B.Silkscreen") (37 "F.SilkS" user "F.Silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (40 "Dwgs.User" user "User.Drawings") '
               '(41 "Cmts.User" user "User.Comments") (44 "Edge.Cuts" user) (45 "Margin" user) (46 "B.CrtYd" user "B.Courtyard") (47 "F.CrtYd" user "F.Courtyard") (48 "B.Fab" user) (49 "F.Fab" user))')
     cu = lambda n, t: f'(layer "{n}" (type "copper") (thickness {t}))'
-    di = lambda n, k, t, m="FR4": f'(layer "dielectric {n}" (type "{k}") (thickness {t}) (material "{m}") (epsilon_r 4.4) (loss_tangent 0.02))'
+    di = lambda n, k, t, e=4.4, m="FR4": f'(layer "dielectric {n}" (type "{k}") (thickness {t}) (material "{m}") (epsilon_r {e}) (loss_tangent 0.02))'
     top = '(layer "F.SilkS" (type "Top Silk Screen")) (layer "F.Paste" (type "Top Solder Paste")) (layer "F.Mask" (type "Top Solder Mask") (thickness 0.01)) '
     bot = ' (layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01)) (layer "B.Paste" (type "Bottom Solder Paste")) (layer "B.SilkS" (type "Bottom Silk Screen")) (copper_finish "ENIG")'
     if six_layer:
-        mid = " ".join([cu("F.Cu", 0.035), di(1, "prepreg", 0.10), cu("In1.Cu", 0.0175), di(2, "core", 0.14), cu("In2.Cu", 0.0175), di(3, "prepreg", 0.14),
-                        cu("In3.Cu", 0.0175), di(4, "core", 0.14), cu("In4.Cu", 0.0175), di(5, "prepreg", 0.10), cu("B.Cu", 0.035)])
+        below = [cu(f"In{i}.Cu", rules.COPPER_INSIDE) for i in range(1, 5)] + [cu("B.Cu", rules.COPPER_OUTSIDE)]
+        mid = " ".join([cu("F.Cu", rules.COPPER_OUTSIDE)] + [x for i, row in enumerate(rules.INSULATION) for x in (di(i + 1, *row), below[i])])
     else:
         mid = " ".join([cu("F.Cu", 0.035), di(1, "core", round(thickness - 0.09, 3)), cu("B.Cu", 0.035)])
     return (f'(kicad_pcb (version 20240108) (generator "voxcard_revd") (generator_version "10.0") (general (thickness {thickness})) (paper "A4") {layers} '

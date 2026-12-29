@@ -6,7 +6,7 @@
 	(paper "A1")
 	(title_block
 		(title "VoxCard main board")
-		(date "2026-12-28")
+		(date "2026-12-29")
 		(rev "D")
 		(company "VoxCard open hardware")
 	)
