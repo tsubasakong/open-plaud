@@ -163,13 +163,15 @@ def facts() -> Dict[str, str]:
     bend = [r["stays elastic up to, N"] for k, r in read(BENDING)["results"].items() if k.startswith("bending")]
     radio = read(ANTENNA)["share radiated at 2.44 GHz"]
     maker = radio["Antenna maker's test board"]
-    calls = next(iter(read(PICKUP)["results"]["share of the draws in which the call can be understood"].values()))  # the sensor on the board comes first
+    pickup = read(PICKUP)["results"]
+    calls = next(iter(pickup["share of the draws in which the call can be understood"].values()))  # the sensor on the board comes first
+    fast = next(shares for case, shares in pickup["if something is worse"].items() if case.startswith("clock of 1.28 MHz"))  # if the processor cannot record at 768 kHz
     with (ROOT / STATUS).open(encoding="utf-8", newline="") as record:
         looked_up = date.fromisoformat(min(r["Read on"] for r in csv.DictReader(record)))
-    chance = lambda volume: " to ".join(f"{100 * c:.0f}" for k, c in sorted(calls.items(), key=lambda kc: kc[1]) if k.startswith(volume)) + " %"
+    chance = lambda shares, volume: " to ".join(f"{100 * c:.0f}" for k, c in sorted(shares.items(), key=lambda kc: kc[1]) if k.startswith(volume)) + " %"
     return {"checks": f"{sum(not r['problems'] for r in gate['checks'])} of {len(gate['checks'])}", "planted": f"{sum(f['caught'] for f in planted)} of {len(planted)}",
             "heat": f"{heat['warmest point of the case']:.0f} °C", "battery_heat": f"{heat['battery, warmest']:.0f} °C", "printed_heat": f"{int(printed['warmest point of the case'] + 0.5)} °C", "bend": f"{min(bend)} N", "radio": f"{100 * radio['Rev D card']:.0f} %",
-            "radio_maker": f"{100 * maker:.0f} %", "calls_usual": chance("usual"), "calls_quiet": chance("quiet"), "looked_up": f"{looked_up.day} {looked_up:%B %Y}"}
+            "radio_maker": f"{100 * maker:.0f} %", "calls_usual": chance(calls, "usual"), "calls_quiet": chance(calls, "quiet"), "calls_usual_fast": chance(fast, "usual"), "calls_quiet_fast": chance(fast, "quiet"), "looked_up": f"{looked_up.day} {looked_up:%B %Y}"}
 
 
 def pack() -> dict:

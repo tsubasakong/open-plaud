@@ -341,6 +341,9 @@
         <a href="https://github.com/tsubasakong/open-plaud/blob/main/trial/README.md" target="_blank" rel="noopener">try the vibration sensor on a phone</a>
         first, then order test boards, but no metal cases. Do not build Rev C: a review found that it would not have worked.
       </p>
+      <p class="hero-sub">
+        <strong>Ask everyone before you record them.</strong> In many places the law requires it.
+      </p>
       <div class="hero-actions">
         <a class="btn primary" href="downloads/VoxCard-RevD-Design-Files.zip" download>↓ Download the design files</a>
         <a class="btn" href="https://github.com/tsubasakong/open-plaud" target="_blank" rel="noopener">View on GitHub</a>
@@ -886,7 +889,7 @@
       { img: "assets/voxcard_thermal_contour.png", title: "Heat while charging", badge: `+${F.heat}`, desc: `Metal case in the dock, 210 mA into an empty battery, still air. The battery itself gets ${F.battery_heat} warmer than the room, so charging has to slow down in a room above about 34 °C. A printed case does not spread the heat. There one spot would get ${F.printed_heat} warmer, so the first cards must charge more slowly.` },
       { img: "assets/voxcard_bending_contour.png", title: "Bending", badge: `springs back from ${F.bend}`, desc: "Metal case, 100 N in the middle of a 75 mm span, about the weight of 10 kg. A firm thumb press on the lid is the weak point: it can still reach the battery." },
       { img: "assets/antenna_efficiency.png", title: "Radio power that leaves the card", badge: F.radio, desc: `The antenna maker measured ${F.radio_maker} on its own test board. The case takes almost nothing away, the small circuit board does.` },
-      { img: "assets/phone_call_pickup.png", title: "Phone calls", badge: "not tried yet", desc: `What a phone's earpiece is thought to deliver, and what the vibration sensor needs. By this estimate, and in a quiet place, a caller can be understood in ${F.calls_usual} of the cases at the usual call volume, and in ${F.calls_quiet} when the phone is set quiet.` }
+      { img: "assets/phone_call_pickup.png", title: "Phone calls", badge: "not tried yet", desc: `What a phone's earpiece is thought to deliver, and what the vibration sensor needs. By this estimate, and in a quiet place, a caller can be understood in ${F.calls_usual} of the cases at the usual call volume, and in ${F.calls_quiet} when the phone is set quiet. That needs a slow sound clock, which the processor's maker does not list. Otherwise it may be only ${F.calls_usual_fast} and ${F.calls_quiet_fast}.` }
     ],
     supplies: [
       { img: "assets/spice_supplies.png", title: "1.8 V and 3.0 V supplies", desc: "Ripple and coil current at full load. The power chip's own control loop is not part of the simulation." },

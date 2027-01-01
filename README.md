@@ -10,7 +10,11 @@ simulations and checks here were all made by one.
 > [!WARNING]
 > **Rev D is designed and checked on the computer. It has not been built, and there is no product firmware.**
 > If you want to help find the mistakes, [try the vibration sensor on a phone](trial/README.md) first, then order test boards, but no metal cases yet.
-> The download `v0.3.0-rev-c` is an older design that would not have worked. Do not build it.
+> Rev A, B and C are older designs that would not have worked. Do not build them.
+
+**[Download the Rev D design files](https://github.com/tsubasakong/open-plaud/releases/tag/v0.4.0-rev-d)**, all in one ZIP file.
+
+**Ask everyone before you record them.** In many places the law requires it.
 
 ![VoxCard in its dock](mcad/exports/voxdock_with_card.png)
 
@@ -39,7 +43,7 @@ Nothing below has been measured. How far to trust each number is in the
 | Recording time | 15 to 37 hours |
 | Storage | 1 GB, room for about 128 hours |
 | Radio power that leaves the card | 35 %, against 72 % on the antenna maker's own test board |
-| Chance that a caller can be understood in a phone call | rough estimate for a quiet place: 68 to 84 % at the usual call volume, 21 to 46 % when the phone is set quiet |
+| Chance that a caller can be understood in a phone call | rough estimate for a quiet place: 68 to 84 % at the usual call volume, 21 to 46 % when the phone is set quiet. That needs a slow sound clock, 768 kHz, which the processor's maker does not list. Otherwise it may be only 45 to 68 % and 8 to 29 % |
 | Warmest spot while charging | 12 °C above the room with the metal case. The printed case of the first cards does not spread the heat, so they have to charge more slowly |
 | Force before the card stays bent | at least 122 N, about 12 kg |
 

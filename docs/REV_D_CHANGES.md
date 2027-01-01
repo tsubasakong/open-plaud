@@ -89,7 +89,7 @@ have drowned nearly every phone call. It was replaced before any board was order
 |---|---|---|
 | Sensor (`U6`) | ST LSM6DSV16X, a motion sensor | Goertek SDV01-003, made for picking up a voice through a solid body |
 | Movement it needs for clear speech | 3.6 mg | 0.17 mg |
-| Chance that a caller can be understood, [estimated](VERIFICATION_REPORT.md#9-phone-calls) | at most 3 % at the usual call volume, 1 to 9 % when loud | 68 to 84 % and 91 to 96 % |
+| Chance that a caller can be understood, [estimated](VERIFICATION_REPORT.md#9-phone-calls) | at most 3 % at the usual call volume, 1 to 9 % when loud | 68 to 84 % and 91 to 96 %. If the processor cannot record at 768 kHz, it may be only 45 to 68 % and 77 to 89 % |
 | Connected | on its own SPI port, five wires | on the microphones' data wire. A new switch (`U9`) gives the clock either to the right microphone or to the sensor |
 | Recorded in a phone call | the caller only | the caller, and your own voice through the left microphone |
 | Current in sleep | about 12 µA | about 9 µA, because the sensor's supply is switched off. The [new flash chip](#changed-again-the-flash-memory) has brought it to about 7 µA |
